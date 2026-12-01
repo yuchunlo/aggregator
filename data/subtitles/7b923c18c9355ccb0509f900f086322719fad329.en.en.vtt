@@ -1,0 +1,82 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:01.750
+I have a new puzzle of the month for all of you.
+
+00:00:02.100 --> 00:00:03.846
+Imagine you have a hundred families
+
+00:00:03.846 --> 00:00:05.350
+all out having a casual picnic.
+
+00:00:05.900 --> 00:00:07.296
+Each one has a basket that
+
+00:00:07.296 --> 00:00:08.900
+contains some number of apples,
+
+00:00:09.350 --> 00:00:11.500
+some number of pears, and some number of kumquats.
+
+00:00:12.948 --> 00:00:14.594
+A large bear comes in aiming
+
+00:00:14.594 --> 00:00:16.298
+to steal a lot of the baskets,
+
+00:00:16.498 --> 00:00:18.775
+and the bear is big enough that it's able
+
+00:00:18.775 --> 00:00:20.998
+to carry 51 but no more of those baskets.
+
+00:00:21.448 --> 00:00:24.027
+The question is, can he be guaranteed that it's
+
+00:00:24.027 --> 00:00:26.553
+possible to choose 51 of the baskets in such a
+
+00:00:26.553 --> 00:00:28.971
+way that he gets at least half of all of the
+
+00:00:28.971 --> 00:00:31.247
+apples, at least half of all of the pears,
+
+00:00:31.598 --> 00:00:33.397
+and at least half of all of the kumquats?
+
+00:00:33.876 --> 00:00:35.828
+So that is, either you need to prove
+
+00:00:35.828 --> 00:00:37.676
+that no matter what the allocation
+
+00:00:37.676 --> 00:00:39.576
+of fruit is into all of the baskets,
+
+00:00:39.976 --> 00:00:42.094
+there's a guarantee that you can pull out 51
+
+00:00:42.094 --> 00:00:44.213
+with this property, or you have to construct
+
+00:00:44.213 --> 00:00:46.426
+a counter-example and show why it's impossible.
+
+00:00:47.176 --> 00:00:49.504
+And I should add, this is actually notably harder
+
+00:00:49.504 --> 00:00:51.787
+than a lot of the other puzzles I've been giving
+
+00:00:51.787 --> 00:00:54.023
+throughout the year. It was given in the second
+
+00:00:54.023 --> 00:00:56.025
+to last round of the 2005 Russian Olympiad,
+
+00:00:56.326 --> 00:00:58.726
+and in that context nobody managed to solve it.
+
