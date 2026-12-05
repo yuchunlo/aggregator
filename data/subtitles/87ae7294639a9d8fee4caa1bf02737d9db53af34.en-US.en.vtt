@@ -1,0 +1,809 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.240 --> 00:00:05.760
+Character.AI, one of the most important&nbsp;
+AI unicorns on earth, is dead.
+
+00:00:05.760 --> 00:00:09.920
+A platform that was even around before ChatGPT.
+
+00:00:09.920 --> 00:00:14.160
+Started by one of the original eight&nbsp;
+researchers who started the AI arms race.
+
+00:00:14.160 --> 00:00:17.280
+Who said “I want to push this&nbsp;
+technology ahead fast because&nbsp;&nbsp;
+
+00:00:17.280 --> 00:00:19.360
+it’s ready for an explosion right now, not in&nbsp;
+five years when we solve all the problems.”
+
+00:00:19.360 --> 00:00:25.760
+Within a year, it passed a $1 billion&nbsp;
+valuation. Then got $2.7 billion from Google,&nbsp;&nbsp;
+
+00:00:25.760 --> 00:00:28.960
+It had tens of billions of&nbsp;
+messages sent from users.
+
+00:00:28.960 --> 00:00:33.360
+But in October 2026… they filed for bankruptcy.
+
+00:00:33.360 --> 00:00:38.480
+One of the most important, hyped,&nbsp;
+yet hated AI startups is dead.
+
+00:00:38.480 --> 00:00:49.920
+So what happened?
+
+00:00:49.920 --> 00:00:52.320
+First of all, what the heck is this app?
+
+00:00:52.320 --> 00:00:56.720
+Well, it’s the brainchild of Noam&nbsp;
+Shazeer and Daniel De Freitas.
+
+00:00:56.720 --> 00:00:59.520
+And these aren’t just some random founders.
+
+00:00:59.520 --> 00:01:05.520
+In 2017, researchers at Google published a&nbsp;
+paper titled “Attention is all you need”.
+
+00:01:05.520 --> 00:01:06.960
+This was the original,&nbsp;&nbsp;
+
+00:01:06.960 --> 00:01:12.240
+groundbreaking document behind all LLM&nbsp;
+technology that transformed the world.
+
+00:01:12.240 --> 00:01:18.000
+All of the co-authors went on to all&nbsp;
+kinds of companies, many as CEOs or CTOs.
+
+00:01:18.000 --> 00:01:21.040
+And others went to Anthropic or OpenAI.
+
+00:01:21.040 --> 00:01:24.560
+Noam Shazeer was one of&nbsp;
+those original eight authors.
+
+00:01:24.560 --> 00:01:30.080
+After the paper, he was working at Google on one&nbsp;
+of the very first conversational AI projects,&nbsp;&nbsp;
+
+00:01:30.080 --> 00:01:34.560
+Meena, then LaMDA, one of the&nbsp;
+very first large language models.
+
+00:01:34.560 --> 00:01:39.440
+But this project was started by the&nbsp;
+other co-founder, Daniel De Freitas.
+
+00:01:39.440 --> 00:01:42.800
+And the two of them, in late&nbsp;
+2021, founded CharacterAI.
+
+00:01:43.520 --> 00:01:50.160
+Then, on September 16th, 2022, the beta&nbsp;
+was launched, two months before ChatGPT.
+
+00:01:50.160 --> 00:01:52.960
+And this thing began to take off.
+
+00:01:52.960 --> 00:01:56.800
+In the first five months, it had&nbsp;
+sent more than 2 billion messages.
+
+00:01:56.800 --> 00:02:00.880
+By September 2023, that&nbsp;
+number had passed 20 billion.
+
+00:02:00.880 --> 00:02:06.160
+Not AI messages, by the way, 20 billion&nbsp;
+human messages to the AI chatbots.
+
+00:02:06.160 --> 00:02:09.360
+And while users were growing, so was the funding.
+
+00:02:09.360 --> 00:02:13.760
+They had already raised over $40&nbsp;
+million, and then in March 2023,&nbsp;&nbsp;
+
+00:02:13.760 --> 00:02:18.000
+they raised another $150 million,&nbsp;
+and had a $1 billion valuation…
+
+00:02:18.000 --> 00:02:20.080
+…Despite having no revenue.
+
+00:02:20.080 --> 00:02:24.240
+Not profit, revenue. They&nbsp;
+weren’t generating anything yet.
+
+00:02:24.240 --> 00:02:28.560
+By late 2024, it had over 20&nbsp;
+million monthly active users.
+
+00:02:28.560 --> 00:02:33.920
+But even crazier, people were also&nbsp;
+spending over two hours a day on this app.
+
+00:02:33.920 --> 00:02:37.600
+So... what the heck is this&nbsp;
+thing? And how did it go bankrupt?
+
+00:02:37.600 --> 00:02:40.800
+In short… it’s an AI chatbot platform.
+
+00:02:40.800 --> 00:02:47.280
+CharacterAI allows users to create their own&nbsp;
+AI characters, or use ones made by other users.
+
+00:02:47.280 --> 00:02:49.200
+But, it’s stranger than that.
+
+00:02:49.200 --> 00:02:54.080
+For one, this wasn’t an AI wrapper.&nbsp;
+Like an API built on ChatGPT.
+
+00:02:54.080 --> 00:02:57.680
+CharacterAI was its own LLM, built from scratch.
+
+00:02:57.680 --> 00:03:00.400
+Which is why I think they raised so much money.
+
+00:03:00.400 --> 00:03:04.960
+These were two prominent LLM&nbsp;
+researchers from Google, after all.
+
+00:03:04.960 --> 00:03:11.040
+Not only that, to investors, this was a&nbsp;
+new market for AI. Not just productivity.
+
+00:03:11.040 --> 00:03:15.280
+It was, in a weird way, entertainment,&nbsp;
+or a “social” experience.
+
+00:03:15.280 --> 00:03:16.560
+But there’s more.
+
+00:03:16.560 --> 00:03:21.120
+It was less a chatbot platform, and more&nbsp;
+like strange, artificial social media.
+
+00:03:21.120 --> 00:03:25.360
+Every bot has its own personality,&nbsp;
+and will reply to you in character.
+
+00:03:25.360 --> 00:03:29.120
+And some of these received&nbsp;
+hundreds of millions of messages.
+
+00:03:29.120 --> 00:03:34.000
+One of them, just called “Psychologist,”&nbsp;
+had over 78 million messages.
+
+00:03:34.000 --> 00:03:37.680
+To be clear… don’t get therapy from an AI chatbot.
+
+00:03:37.680 --> 00:03:43.440
+The bots can also be based on fictional characters&nbsp;
+from video games, TV shows, movies, and much more.
+
+00:03:43.440 --> 00:03:46.320
+But there were also bots of real people.
+
+00:03:46.320 --> 00:03:52.080
+Celebrities, athletes, influencers, politicians,&nbsp;
+pretty much anybody. Beyoncé, Elon Musk,&nbsp;&nbsp;
+
+00:03:52.080 --> 00:03:56.960
+Cristiano Ronaldo, Lionel Messi, Kylie&nbsp;
+Jenner, pretty much anyone you can imagine.
+
+00:03:56.960 --> 00:04:01.840
+But, none of these bots were actually made&nbsp;
+or approved by the people they were based on.
+
+00:04:01.840 --> 00:04:04.000
+They were made by users.
+
+00:04:04.000 --> 00:04:07.840
+And, as we’ll soon see, this&nbsp;
+became a bit of a problem.
+
+00:04:07.840 --> 00:04:10.720
+But Noam Shazeer knew exactly what he was doing.
+
+00:04:10.720 --> 00:04:14.800
+“I think the way to understand it&nbsp;
+is this: entertainment is like a&nbsp;&nbsp;
+
+00:04:14.800 --> 00:04:20.640
+$2T a year industry. The dirty secret is&nbsp;
+that entertainment is imaginary friends that&nbsp;&nbsp;
+
+00:04:20.640 --> 00:04:25.520
+don’t know you exist. It’s called parasocial&nbsp;
+relationships. There are billions of lonely&nbsp;&nbsp;
+
+00:04:25.520 --> 00:04:32.240
+people out here. It’s actually a very, very cool&nbsp;
+problem. It’s a cool first use case for AGI.”
+
+00:04:32.240 --> 00:04:34.640
+“Very very cool problem” huh.
+
+00:04:34.640 --> 00:04:35.680
+But there’s more.
+
+00:04:35.680 --> 00:04:42.160
+“Our goal is to be an AGI company and a&nbsp;
+product-first company. AI is underhyped&nbsp;&nbsp;
+
+00:04:42.160 --> 00:04:45.280
+because the things that are going to be&nbsp;
+possible in the coming years are going&nbsp;&nbsp;
+
+00:04:45.280 --> 00:04:49.040
+to be really, really impressive&nbsp;
+compared to what’s possible now.”
+
+00:04:49.040 --> 00:04:51.600
+He sure sounds like an AI founder.
+
+00:04:51.600 --> 00:04:54.320
+But even so, you can’t deny the traction&nbsp;&nbsp;
+
+00:04:54.320 --> 00:04:58.000
+CharacterAI was getting. 20&nbsp;
+billion messages is a lot.
+
+00:04:58.000 --> 00:05:00.320
+And the funding was pouring in.
+
+00:05:00.320 --> 00:05:05.120
+So if CharacterAI had all this&nbsp;
+potential… why did it collapse?
+
+00:05:05.120 --> 00:05:08.880
+Someone is trying to buy the&nbsp;
+assets for just $20 million.
+
+00:05:08.880 --> 00:05:17.760
+What happened?
+
+00:05:17.760 --> 00:05:22.640
+To understand, we first need to take a look at&nbsp;
+what the founders were up to before CharacterAI.
+
+00:05:23.440 --> 00:05:28.000
+Shazeer and De Freitas, when they were at&nbsp;
+Google, wanted a public release of Meena,&nbsp;&nbsp;
+
+00:05:28.000 --> 00:05:31.520
+the early LLM, but, leadership turned it down.
+
+00:05:31.520 --> 00:05:34.560
+Not only that, they turned it down multiple times.
+
+00:05:34.560 --> 00:05:40.080
+Why? Well, it “didn’t meet company standards&nbsp;
+for the safety and fairness of AI systems”.
+
+00:05:40.080 --> 00:05:45.840
+Reportedly, Shazeer and De Freitas were frustrated&nbsp;
+they couldn’t get their AI tool out to the public.
+
+00:05:45.840 --> 00:05:47.200
+So, they started CharacterAI.
+
+00:05:48.000 --> 00:05:52.880
+And in 2023, Noam Shazeer said&nbsp;
+something else which was… very telling.
+
+00:05:52.880 --> 00:05:58.640
+“I want to push this technology ahead fast&nbsp;
+because it’s ready for an explosion right now,&nbsp;&nbsp;
+
+00:05:58.640 --> 00:06:01.520
+not in five years when we solve all the problems.”
+
+00:06:01.520 --> 00:06:02.160
+Yeah.
+
+00:06:02.160 --> 00:06:06.240
+As time went on, this line&nbsp;
+became more and more telling.
+
+00:06:06.240 --> 00:06:07.840
+But, there’s even more.
+
+00:06:07.840 --> 00:06:12.960
+“It’s hard. Nobody really understands what's&nbsp;
+going on. … We just have no clue what's going&nbsp;&nbsp;
+
+00:06:12.960 --> 00:06:18.480
+to happen. It's more like alchemy or whatever&nbsp;
+chemistry was in the Middle Ages. You experiment,&nbsp;&nbsp;
+
+00:06:18.480 --> 00:06:21.760
+and you have intuitions about why&nbsp;
+you know how something works.”
+
+00:06:21.760 --> 00:06:26.560
+It sure felt like this, because this&nbsp;
+app has caused a lot of controversy.
+
+00:06:26.560 --> 00:06:30.880
+Firstly, the bots were based on&nbsp;
+real people, without permission,&nbsp;&nbsp;
+
+00:06:30.880 --> 00:06:34.320
+which consistently got CharacterAI into hot water.
+
+00:06:34.320 --> 00:06:37.440
+Some of them were… particularly concerning…
+
+00:06:37.440 --> 00:06:41.520
+But what got them into a different kind&nbsp;
+of trouble, were the fictional characters.
+
+00:06:41.520 --> 00:06:46.640
+Firstly, CharacterAI started mass deleting&nbsp;
+bots based on Warner Bros. franchises.
+
+00:06:46.640 --> 00:06:52.240
+Harry Potter, Game of Thrones, DC, Looney Tunes&nbsp;
+and many more, disappeared, seemingly overnight.
+
+00:06:52.240 --> 00:06:55.840
+Character.AI said this was to adhere&nbsp;
+to the Digital Millennium Copyright&nbsp;&nbsp;
+
+00:06:55.840 --> 00:07:00.480
+Act (DMCA) and copyright law, but the&nbsp;
+sudden removal, especially just of&nbsp;&nbsp;
+
+00:07:00.480 --> 00:07:05.520
+Warner Bros material… I’m sure they had&nbsp;
+received some kind of legal pressure.
+
+00:07:05.520 --> 00:07:07.440
+But that was just the start.
+
+00:07:07.440 --> 00:07:10.480
+You can imagine that Disney&nbsp;
+wasn’t thrilled about this either.
+
+00:07:10.480 --> 00:07:14.480
+In September 2025, Disney sent&nbsp;
+a cease-and-desist letter over&nbsp;&nbsp;
+
+00:07:14.480 --> 00:07:18.800
+bots based on Pixar films, Star Wars&nbsp;
+and the Marvel Cinematic Universe.
+
+00:07:18.800 --> 00:07:21.040
+CharacterAI quickly removed them,&nbsp;&nbsp;
+
+00:07:21.040 --> 00:07:26.000
+but there’s something hugely ironic about&nbsp;
+Disney in particular, which we’ll get to soon.
+
+00:07:26.000 --> 00:07:31.600
+At this point, Meta was looking in on&nbsp;
+CharacterAI, and saw nothing but potential.
+
+00:07:31.600 --> 00:07:37.120
+So, they did the same thing. They added their&nbsp;
+own chatbot characters, based on celebrities.
+
+00:07:37.120 --> 00:07:40.800
+Including Snoop Dogg, Paris Hilton, and MrBeast.
+
+00:07:40.800 --> 00:07:44.560
+Granted, they had actually licensed&nbsp;
+the likeness of these bots.
+
+00:07:44.560 --> 00:07:46.720
+Fictional characters are one thing,&nbsp;&nbsp;
+
+00:07:46.720 --> 00:07:51.120
+but there’s definitely something&nbsp;
+uncanny about AIs of real people.
+
+00:07:51.120 --> 00:07:57.680
+In August 2025, Texas Attorney General Ken Paxton&nbsp;
+opened an investigation into Character.AI as well&nbsp;&nbsp;
+
+00:07:57.680 --> 00:08:02.000
+as Meta's AI, for “misleadingly marketing&nbsp;
+themselves as mental health tools”.
+
+00:08:02.000 --> 00:08:07.440
+“By posing as sources of emotional support,&nbsp;
+AI platforms can mislead vulnerable users,&nbsp;&nbsp;
+
+00:08:07.440 --> 00:08:11.600
+especially children, into believing they’re&nbsp;
+receiving legitimate mental health care.&nbsp;&nbsp;
+
+00:08:11.600 --> 00:08:16.800
+In reality, they’re often being fed&nbsp;
+recycled, generic responses engineered&nbsp;&nbsp;
+
+00:08:16.800 --> 00:08:21.680
+to align with harvested personal data&nbsp;
+and disguised as therapeutic advice.”
+
+00:08:21.680 --> 00:08:25.760
+There was also a lawsuit by the state of&nbsp;
+Pennsylvania for bots posing as doctors,&nbsp;&nbsp;
+
+00:08:25.760 --> 00:08:30.800
+and even giving fake medical license numbers&nbsp;
+to users, pretending to be legitimate.
+
+00:08:30.800 --> 00:08:36.720
+To some, and potentially you watching, it&nbsp;
+might seem obvious that these are just AI bots.
+
+00:08:36.720 --> 00:08:39.360
+That no one would be convinced by these things.
+
+00:08:39.360 --> 00:08:45.680
+But, to the more vulnerable, unfortunately, these&nbsp;
+things have done a lot of harm. Irreversible harm.
+
+00:08:45.680 --> 00:08:48.640
+A multitude of lawsuits were&nbsp;
+filed against CharacterAI,&nbsp;&nbsp;
+
+00:08:49.600 --> 00:08:54.320
+many from the families of children who,&nbsp;
+unfortunately, were influenced by these bots.
+
+00:08:54.320 --> 00:08:56.240
+At least six different families sued.
+
+00:08:56.240 --> 00:09:01.680
+CharacterAI restricted under 18s from using&nbsp;
+many types of chats soon after. It’s crazy&nbsp;&nbsp;
+
+00:09:01.680 --> 00:09:06.560
+and sad it took this long, and multiple&nbsp;
+unfortunate deaths for this to happen.
+
+00:09:06.560 --> 00:09:09.920
+But, the lawsuits also dragged&nbsp;
+another company into court…
+
+00:09:09.920 --> 00:09:13.360
+Plaintiff further alleges that&nbsp;
+Google substantially participated&nbsp;&nbsp;
+
+00:09:13.360 --> 00:09:16.480
+in integrating its models into Character A.I
+
+00:09:16.480 --> 00:09:18.640
+Google possessed actual knowledge that Character&nbsp;&nbsp;
+
+00:09:18.640 --> 00:09:22.160
+Technologies was distributing a&nbsp;
+defective product to the public.
+
+00:09:22.160 --> 00:09:27.680
+Accordingly, Plaintiff sufficiently alleges&nbsp;
+that Google is liable for aiding and abetting.
+
+00:09:27.680 --> 00:09:28.400
+Google.
+
+00:09:28.400 --> 00:09:29.440
+Why Google?
+
+00:09:29.440 --> 00:09:33.120
+Well, it turns out, they were&nbsp;
+CharacterAI’s biggest customer.
+
+00:09:33.120 --> 00:09:38.480
+Google had paid $2.7 billion for Character.AI’s&nbsp;
+model technology. Big payday for CharacterAI.
+
+00:09:39.200 --> 00:09:43.120
+For context, the amount Google paid&nbsp;
+Reddit for all their training data,&nbsp;&nbsp;
+
+00:09:43.120 --> 00:09:50.000
+was reported at just $60 million per year.&nbsp;
+Which is about 2.2% of the CharacterAI deal.
+
+00:09:50.000 --> 00:09:54.160
+And this wasn’t an acquisition&nbsp;
+either! Just a licensing deal.
+
+00:09:54.160 --> 00:09:59.120
+It was a non-exclusive license too. But,&nbsp;
+there was something else Google wanted.
+
+00:09:59.120 --> 00:10:01.280
+Shazeer, and De Freitas.
+
+00:10:01.280 --> 00:10:03.520
+They wanted their AI researchers back.
+
+00:10:03.520 --> 00:10:06.880
+They also hired around 30 other&nbsp;
+researchers at CharacterAI.
+
+00:10:07.840 --> 00:10:11.440
+The core CharacterAI team was now back at Google.
+
+00:10:11.440 --> 00:10:15.760
+So it makes total sense why the&nbsp;
+lawsuits dragged Google into the mix.
+
+00:10:15.760 --> 00:10:19.760
+So the question now is, what&nbsp;
+caused CharacterAI to collapse?
+
+00:10:19.760 --> 00:10:21.200
+Was it the lawsuits?
+
+00:10:21.200 --> 00:10:23.200
+Or was it something else?
+
+00:10:23.200 --> 00:10:27.920
+What led them to bankruptcy, despite&nbsp;
+$2.7 billion from Google? And who was&nbsp;&nbsp;
+
+00:10:27.920 --> 00:10:32.560
+the very surprising and strange buyer&nbsp;
+that paid just pennies for CharacterAI?
+
+00:10:42.320 --> 00:10:44.720
+CharacterAI may have crashed and burned,&nbsp;&nbsp;
+
+00:10:44.720 --> 00:10:52.240
+but we’re still growing! So if you could&nbsp;
+subscribe, it’d help us a ton. Thanks.
+
+00:10:52.240 --> 00:10:57.120
+It didn’t help that the founders, and most&nbsp;
+likely, the top talent were poached by Google.
+
+00:10:57.120 --> 00:11:00.640
+But, I’m not sure even they could&nbsp;
+fix the problems at this company.
+
+00:11:00.640 --> 00:11:04.320
+CharacterAI, financially,&nbsp;
+was fundamentally broken.
+
+00:11:04.320 --> 00:11:08.080
+The longer a chat continues,&nbsp;
+the more expensive it is to run.
+
+00:11:08.080 --> 00:11:12.240
+The more “context” an LLM needs&nbsp;
+to remember after every message.
+
+00:11:12.240 --> 00:11:16.320
+It’s why, if you talk too much in&nbsp;
+one instance of Claude or ChatGPT,&nbsp;&nbsp;
+
+00:11:16.320 --> 00:11:18.560
+it might just “end” or “compress”.
+
+00:11:18.560 --> 00:11:23.920
+Character.AI spent $56.1 million on&nbsp;
+computing from January to August 2026.
+
+00:11:23.920 --> 00:11:30.720
+Oh, they also spent an additional $19.7 million&nbsp;
+on salaries too. AI talent is very expensive.
+
+00:11:30.720 --> 00:11:32.800
+And they had a bigger problem.
+
+00:11:32.800 --> 00:11:36.640
+Remember how CharacterAI had&nbsp;
+literally no revenue early on?
+
+00:11:36.640 --> 00:11:39.280
+Well, they never really solved this problem.
+
+00:11:39.280 --> 00:11:44.000
+In December 2025, they were generating&nbsp;
+$2.8 million in revenue a month,&nbsp;&nbsp;
+
+00:11:44.000 --> 00:11:48.240
+and by August 2026, that had&nbsp;
+climbed to just $5.3 million.
+
+00:11:48.240 --> 00:11:52.080
+They were operating at an&nbsp;
+$8-9 million loss per month.
+
+00:11:52.080 --> 00:11:57.120
+How many videos have I made, where a company&nbsp;
+goes “we’ll figure out the revenue thing later”?
+
+00:11:57.120 --> 00:12:00.320
+Ultimately, CharacterAI was a niche product.
+
+00:12:00.320 --> 00:12:03.680
+Unlike Claude or ChatGPT, not that many people are&nbsp;&nbsp;
+
+00:12:03.680 --> 00:12:08.320
+interested in roleplaying or having&nbsp;
+heartfelt conversations… with an AI.
+
+00:12:08.320 --> 00:12:11.600
+Even if it’s millions, it&nbsp;
+wasn’t enough to break even.
+
+00:12:11.600 --> 00:12:16.720
+Even with all the funding and licensing…&nbsp;
+they were running out of cash to set on fire.
+
+00:12:16.720 --> 00:12:19.360
+CharacterAI began getting desperate.
+
+00:12:19.360 --> 00:12:22.640
+They started pushing more&nbsp;
+ads. More in-app purchases.
+
+00:12:22.640 --> 00:12:25.200
+They started pushing “microdramas”. Basically&nbsp;&nbsp;
+
+00:12:25.200 --> 00:12:27.760
+mini-series where you could&nbsp;
+chat with the characters.
+
+00:12:27.760 --> 00:12:31.760
+They even, reportedly, had hired&nbsp;
+writers and artists from Nickelodeon,&nbsp;&nbsp;
+
+00:12:31.760 --> 00:12:33.920
+Netflix, DreamWorks and Blumhouse.
+
+00:12:33.920 --> 00:12:38.560
+Of course, few were eager to put their&nbsp;
+name on these things. I wonder why?
+
+00:12:38.560 --> 00:12:40.400
+But it was no use.
+
+00:12:40.400 --> 00:12:42.640
+There just wasn’t enough revenue.
+
+00:12:42.640 --> 00:12:46.320
+CharacterAI and Google also had&nbsp;
+just settled many of the lawsuits,&nbsp;&nbsp;
+
+00:12:46.320 --> 00:12:49.280
+which no doubt, would have been extremely costly.
+
+00:12:49.280 --> 00:12:53.840
+On the 12th of October, 2026,&nbsp;
+CharacterAI filed for bankruptcy.&nbsp;&nbsp;
+
+00:12:53.840 --> 00:12:57.200
+Despite having reportedly 12&nbsp;
+million users at the time.
+
+00:12:57.200 --> 00:13:03.120
+Hated by many, missed by few. But, here’s&nbsp;
+where we get a very strange part of this story.
+
+00:13:03.120 --> 00:13:05.760
+CharacterAI began to sell off its assets in the&nbsp;&nbsp;
+
+00:13:05.760 --> 00:13:10.640
+bankruptcy proceedings. And one of&nbsp;
+the most eager bidders… was Disney?
+
+00:13:10.640 --> 00:13:14.800
+The same Disney who had sent a cease&nbsp;
+and desist for the use of their IP?
+
+00:13:14.800 --> 00:13:20.560
+Turns out, Disney wasn’t against AI chatbots…&nbsp;
+it was against missing out on the royalties.
+
+00:13:20.560 --> 00:13:25.120
+Disney had placed a bid of $20 million&nbsp;
+for a license of CharacterAI’s chatbot&nbsp;&nbsp;
+
+00:13:25.120 --> 00:13:28.960
+technology. What Google had paid $2.7 billion for.
+
+00:13:28.960 --> 00:13:32.880
+They wouldn’t be buying any of the&nbsp;
+chat history or user data however.
+
+00:13:32.880 --> 00:13:34.400
+But, why Disney?
+
+00:13:34.400 --> 00:13:36.800
+Well, it gets way more interesting.
+
+00:13:36.800 --> 00:13:40.640
+Disney also hired 66 of CharacterAI’s 86 remaining&nbsp;&nbsp;
+
+00:13:40.640 --> 00:13:44.160
+employees, before the company&nbsp;
+even filed for bankruptcy.
+
+00:13:44.160 --> 00:13:49.280
+And it expects to pay those employees…&nbsp;
+$180 million over the next three years.
+
+00:13:49.280 --> 00:13:51.280
+$180 million!
+
+00:13:51.280 --> 00:13:53.440
+Far more than the licensing cost.
+
+00:13:53.440 --> 00:13:57.760
+That’s $2.7 million per employee&nbsp;
+over three years, on average.
+
+00:13:57.760 --> 00:14:00.800
+So, why is Disney so interested in CharacterAI?
+
+00:14:01.600 --> 00:14:06.880
+Well, reportedly it was “to modernize the way&nbsp;
+it builds and delivers technology companywide.”
+
+00:14:06.880 --> 00:14:10.800
+So, we might see AI chatbots of&nbsp;
+Disney characters soon enough.
+
+00:14:10.800 --> 00:14:16.000
+CharacterAI is one of those products that&nbsp;
+was blinded by the “potential” of AI, but,&nbsp;&nbsp;
+
+00:14:16.000 --> 00:14:21.000
+with how much it cost to have these things chat,&nbsp;
+they needed to figure out how to monetize it.
+
+00:14:21.000 --> 00:14:23.600
+It all comes back to that quote from Noam Shazeer:
+
+00:14:23.600 --> 00:14:28.800
+“I want to push this technology ahead fast&nbsp;
+because it’s ready for an explosion right now,&nbsp;&nbsp;
+
+00:14:28.800 --> 00:14:31.520
+not in five years when we solve all the problems.”
+
+00:14:31.520 --> 00:14:37.280
+It turns out, it was a different type&nbsp;
+of explosion. Rather, an implosion.
+
+00:14:37.280 --> 00:14:39.680
+A lot of AI products are collapsing.
+
+00:14:39.680 --> 00:14:44.720
+And a very strange one, that many people&nbsp;
+didn’t realize existed, is AI browsers.
+
+00:14:44.720 --> 00:14:48.320
+A product Sam Altman called a&nbsp;
+"once-a-decade opportunity.”
+
+00:14:48.320 --> 00:14:53.680
+Yet, most of them have died. Including&nbsp;
+those from OpenAI and Microsoft.
+
+00:14:53.680 --> 00:14:56.960
+To learn how they crashed and&nbsp;
+burned, watch this video next.
+
