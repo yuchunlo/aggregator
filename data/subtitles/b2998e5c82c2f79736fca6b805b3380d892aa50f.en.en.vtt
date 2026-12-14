@@ -1,0 +1,64 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:01.700
+It's time for a new puzzle of the month,
+
+00:00:01.950 --> 00:00:03.349
+the last one for 2026.
+
+00:00:03.988 --> 00:00:06.837
+Sixteen tiny ants are placed randomly on a circle,
+
+00:00:07.337 --> 00:00:08.762
+and the circumference of the
+
+00:00:08.762 --> 00:00:10.138
+circle is exactly one meter.
+
+00:00:10.738 --> 00:00:12.138
+One of the ants is going to be special,
+
+00:00:12.338 --> 00:00:13.187
+we'll color it red,
+
+00:00:13.687 --> 00:00:16.380
+and each ant begins facing either clockwise or
+
+00:00:16.380 --> 00:00:19.188
+counterclockwise chosen with a 50-50 probability.
+
+00:00:19.688 --> 00:00:22.537
+At time t=0, they each march forward at
+
+00:00:22.537 --> 00:00:23.738
+1 centimeter per second.
+
+00:00:24.188 --> 00:00:25.188
+And for the sake of this puzzle,
+
+00:00:25.337 --> 00:00:27.278
+let's assume that the ants are essentially
+
+00:00:27.278 --> 00:00:29.037
+just occupying a single point of space.
+
+00:00:29.556 --> 00:00:31.671
+The key rule is that whenever two ants
+
+00:00:31.671 --> 00:00:33.786
+meet head to head, they both instantly
+
+00:00:33.786 --> 00:00:35.956
+turn around and go the other way around.
+
+00:00:36.406 --> 00:00:38.101
+Here's the question: What's the
+
+00:00:38.101 --> 00:00:39.956
+probability that after 100 seconds,
+
+00:00:40.456 --> 00:00:43.156
+the red ant finds itself exactly where it began?
+
