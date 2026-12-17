@@ -1,0 +1,1462 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:01.724
+Throughout this year I've been posting
+
+00:00:01.724 --> 00:00:03.626
+monthly puzzles as part of a collaboration
+
+00:00:03.626 --> 00:00:05.750
+with MoMath and the mathematician Peter Winkler,
+
+00:00:06.000 --> 00:00:07.491
+and I want to share with you one of
+
+00:00:07.491 --> 00:00:08.900
+my favorites from the whole batch,
+
+00:00:09.300 --> 00:00:11.252
+one that has a completely delightful
+
+00:00:11.252 --> 00:00:13.100
+and completely unexpected solution.
+
+00:00:13.950 --> 00:00:16.759
+Suppose you have 10 points somewhere on the plane
+
+00:00:16.759 --> 00:00:19.400
+and you want to cover them all with unit disks.
+
+00:00:19.750 --> 00:00:21.800
+That is, each disk has a radius of 1,
+
+00:00:22.150 --> 00:00:24.200
+and the one rule is the disks have to be
+
+00:00:24.200 --> 00:00:26.250
+disjoint; there can never be any overlap.
+
+00:00:27.060 --> 00:00:29.507
+The question is, can you always do this,
+
+00:00:29.507 --> 00:00:32.371
+or is it possible to construct some adversarial
+
+00:00:32.371 --> 00:00:34.998
+set of 10 points such that any possible way
+
+00:00:34.998 --> 00:00:37.385
+of trying to cover them with unit disks
+
+00:00:37.385 --> 00:00:40.310
+inevitably forces some of those disks to overlap?
+
+00:00:40.960 --> 00:00:42.510
+So just to get a little intuition,
+
+00:00:43.010 --> 00:00:44.549
+10 sufficiently close points
+
+00:00:44.549 --> 00:00:46.460
+could easily be covered by one disk,
+
+00:00:47.160 --> 00:00:48.985
+10 really far away points could
+
+00:00:48.985 --> 00:00:51.210
+easily be covered by 10 distinct disks.
+
+00:00:51.828 --> 00:00:53.118
+And in the comment section when
+
+00:00:53.118 --> 00:00:54.328
+I asked this puzzle initially,
+
+00:00:54.828 --> 00:00:56.847
+I saw some people trying to describe
+
+00:00:56.847 --> 00:00:58.812
+using 9 points like this to force 3
+
+00:00:58.812 --> 00:01:00.778
+disks to be closely packed together,
+
+00:01:01.178 --> 00:01:02.718
+which would mean the 10th in the middle
+
+00:01:02.718 --> 00:01:04.878
+can't get covered without overlap, except,
+
+00:01:05.078 --> 00:01:05.928
+at least for this example,
+
+00:01:06.178 --> 00:01:07.356
+you can get around that by
+
+00:01:07.356 --> 00:01:08.928
+shifting around the disks like this.
+
+00:01:09.378 --> 00:01:11.204
+I think the most common question I saw in
+
+00:01:11.204 --> 00:01:13.378
+comments was whether the disks are open or closed,
+
+00:01:13.678 --> 00:01:15.728
+meaning do they include the boundary or not.
+
+00:01:16.178 --> 00:01:17.540
+At the end here I'll talk about how
+
+00:01:17.540 --> 00:01:18.828
+actually it doesn't really matter,
+
+00:01:18.828 --> 00:01:19.705
+but
+
+00:01:19.705 --> 00:01:20.948
+for the sake of choosing one,
+
+00:01:21.048 --> 00:01:21.898
+let's say they're open.
+
+00:01:22.498 --> 00:01:23.729
+That is, the boundary is not
+
+00:01:23.729 --> 00:01:24.748
+part of the disk itself,
+
+00:01:25.148 --> 00:01:26.588
+so if you have two of them that are
+
+00:01:26.588 --> 00:01:28.148
+tangent like this, just barely kissing,
+
+00:01:28.598 --> 00:01:30.298
+we don't consider that to be overlapping.
+
+00:01:30.898 --> 00:01:32.948
+Okay, now before I dive into the solution,
+
+00:01:33.148 --> 00:01:34.524
+which is just truly out of
+
+00:01:34.524 --> 00:01:35.748
+left field in this case,
+
+00:01:36.198 --> 00:01:37.772
+please feel abundantly encouraged
+
+00:01:37.772 --> 00:01:38.698
+to pause and ponder,
+
+00:01:39.098 --> 00:01:40.997
+and give the puzzle a go if you haven't already.
+
+00:01:42.100 --> 00:01:43.826
+Given some collection of 10 points
+
+00:01:43.826 --> 00:01:45.699
+that your adversary presents you with,
+
+00:01:46.050 --> 00:01:48.269
+one strategy you could use to try covering
+
+00:01:48.269 --> 00:01:50.333
+them would be to start with the densest
+
+00:01:50.333 --> 00:01:52.449
+possible packing of circles that you can,
+
+00:01:52.949 --> 00:01:54.949
+arranged in a hexagonal lattice like this.
+
+00:01:55.399 --> 00:01:57.237
+For a particular position of the lattice
+
+00:01:57.237 --> 00:01:59.300
+some of those points might fall into the gaps,
+
+00:01:59.699 --> 00:02:01.021
+but what you could try is kind
+
+00:02:01.021 --> 00:02:03.600
+of sliding the lattice around, repositioning it,
+
+00:02:03.949 --> 00:02:05.696
+to see whether some position ever
+
+00:02:05.696 --> 00:02:07.826
+gets all of the dots inside the circles.
+
+00:02:08.326 --> 00:02:09.826
+If you played around with this,
+
+00:02:10.026 --> 00:02:11.626
+you know, you get some random sets of dots,
+
+00:02:11.676 --> 00:02:12.831
+you somehow arrange to be
+
+00:02:12.831 --> 00:02:14.076
+able to slide things around,
+
+00:02:14.676 --> 00:02:16.572
+what you would find is that it does seem
+
+00:02:16.572 --> 00:02:18.376
+like no matter where the 10 points are,
+
+00:02:18.826 --> 00:02:20.323
+there always is some position for
+
+00:02:20.323 --> 00:02:21.776
+the lattice where it covers them.
+
+00:02:22.260 --> 00:02:24.485
+So even if play like this is suggestive,
+
+00:02:24.485 --> 00:02:26.494
+it's very hard to prove whether this
+
+00:02:26.494 --> 00:02:27.959
+is always going to be true.
+
+00:02:28.310 --> 00:02:29.684
+I mean, maybe this is true
+
+00:02:29.684 --> 00:02:31.160
+for random sets of 10 points,
+
+00:02:31.510 --> 00:02:33.586
+but maybe the very specific adversarial
+
+00:02:33.586 --> 00:02:35.662
+construction of 10 points strategically
+
+00:02:35.662 --> 00:02:37.583
+placed so that they always fall into
+
+00:02:37.583 --> 00:02:39.660
+one of these gaps is just very unlikely,
+
+00:02:39.760 --> 00:02:40.858
+and you're not going to get
+
+00:02:40.858 --> 00:02:41.760
+it through random play.
+
+00:02:42.060 --> 00:02:44.697
+And if you take a moment to try constructing
+
+00:02:44.697 --> 00:02:47.160
+such a set of 10 points, at least to me,
+
+00:02:47.160 --> 00:02:49.129
+it's hard to say how you even think about that.
+
+00:02:49.129 --> 00:02:49.924
+Where do you start?
+
+00:02:50.624 --> 00:02:51.724
+Now whenever you're stuck
+
+00:02:51.724 --> 00:02:52.823
+solving a problem in math,
+
+00:02:53.274 --> 00:02:55.183
+there is a time honored tradition
+
+00:02:55.183 --> 00:02:57.374
+that is sometimes unreasonably helpful.
+
+00:02:58.323 --> 00:03:00.530
+Procrastinate. Distract yourself by answering
+
+00:03:00.530 --> 00:03:02.114
+a completely different question.
+
+00:03:02.114 --> 00:03:04.273
+Or maybe not a completely different question
+
+00:03:04.273 --> 00:03:06.624
+but a different question about the present setup.
+
+00:03:07.060 --> 00:03:08.706
+At worst, it gives you a mental
+
+00:03:08.706 --> 00:03:10.610
+refresh while you're staying engaged,
+
+00:03:10.960 --> 00:03:12.360
+but at best it might just
+
+00:03:12.360 --> 00:03:13.760
+reveal a surprise insight.
+
+00:03:14.360 --> 00:03:16.510
+In our case, here's one question you might ask:
+
+00:03:16.610 --> 00:03:18.610
+for a particular point in the plane,
+
+00:03:19.060 --> 00:03:20.720
+if you just slide around these
+
+00:03:20.720 --> 00:03:22.060
+packed circles at random,
+
+00:03:22.660 --> 00:03:24.665
+what's the probability that the point
+
+00:03:24.665 --> 00:03:26.460
+ends up inside one of those disks?
+
+00:03:26.910 --> 00:03:29.221
+Here it's probably easiest to think about
+
+00:03:29.221 --> 00:03:31.478
+if we also draw this hexagonal grid such
+
+00:03:31.478 --> 00:03:34.010
+that each circle is inscribed
+
+00:03:34.010 --> 00:03:34.880
+in one of those hexagons.
+
+00:03:35.080 --> 00:03:37.286
+In this case the probability that your
+
+00:03:37.286 --> 00:03:39.266
+point lands inside one such circle
+
+00:03:39.266 --> 00:03:41.586
+would be the area of that circle divided
+
+00:03:41.586 --> 00:03:43.680
+by the area of its enclosing hexagon.
+
+00:03:43.980 --> 00:03:46.475
+Now technically if you want to be more precise
+
+00:03:46.475 --> 00:03:48.971
+about this you need to be clear about defining
+
+00:03:48.971 --> 00:03:51.255
+a distribution of random positions for the
+
+00:03:51.255 --> 00:03:51.680
+lattice.
+
+00:03:52.079 --> 00:03:54.764
+One option here is to consider some base position
+
+00:03:54.764 --> 00:03:57.126
+where one of the circles is centered at the
+
+00:03:57.126 --> 00:03:59.811
+origin and then consider this shift vector to the
+
+00:03:59.811 --> 00:04:02.504
+right, and this one 60 degrees away.
+
+00:04:02.504 --> 00:04:05.056
+And then think about all other shift
+
+00:04:05.056 --> 00:04:08.436
+vectors inside this parallelogram that they span.
+
+00:04:08.686 --> 00:04:10.144
+When I say choose a random
+
+00:04:10.144 --> 00:04:12.036
+position to slide the lattice into,
+
+00:04:12.436 --> 00:04:14.419
+what I'm really saying is choose a
+
+00:04:14.419 --> 00:04:16.289
+random shift vector uniformly in
+
+00:04:16.289 --> 00:04:18.386
+this region that shifts by that much.
+
+00:04:18.986 --> 00:04:21.136
+Since the lattice repeats in these two directions,
+
+00:04:21.586 --> 00:04:23.064
+this is sufficient to cover all
+
+00:04:23.064 --> 00:04:24.636
+possible positions of the lattice.
+
+00:04:25.172 --> 00:04:27.658
+Now, in either case, however you formalize it,
+
+00:04:27.658 --> 00:04:29.510
+the probability that a given point
+
+00:04:29.510 --> 00:04:31.522
+lies inside a circle, like I said,
+
+00:04:31.822 --> 00:04:33.447
+is the ratio of the area of
+
+00:04:33.447 --> 00:04:35.072
+that circle to this hexagon.
+
+00:04:35.272 --> 00:04:37.072
+So what are those two areas?
+
+00:04:37.822 --> 00:04:39.722
+The way I like to think about it is you
+
+00:04:39.722 --> 00:04:41.386
+could break up this hexagon into a
+
+00:04:41.386 --> 00:04:43.572
+collection of these six equilateral triangles,
+
+00:04:44.072 --> 00:04:46.322
+and then if you draw this radius of the circle,
+
+00:04:46.722 --> 00:04:48.622
+that radius, which we know is one,
+
+00:04:49.122 --> 00:04:50.922
+is the height of one of those triangles.
+
+00:04:51.316 --> 00:04:53.198
+From there, if you remember your
+
+00:04:53.198 --> 00:04:54.965
+facts about 30-60-90 triangles,
+
+00:04:55.366 --> 00:04:56.576
+or if you just use a little
+
+00:04:56.576 --> 00:04:57.916
+Pythagorean theorem on the fly,
+
+00:04:58.204 --> 00:05:00.204
+what we can find is that the base of one
+
+00:05:00.204 --> 00:05:02.204
+of these equilateral triangles is 2
+
+00:05:02.204 --> 00:05:04.204
+divided by the square root of 3.
+
+00:05:04.554 --> 00:05:05.854
+So the area of the triangle,
+
+00:05:06.104 --> 00:05:07.154
+one half base times height,
+
+00:05:07.604 --> 00:05:08.901
+is going to be 1 divided
+
+00:05:08.901 --> 00:05:10.054
+by the square root of 3.
+
+00:05:10.604 --> 00:05:12.574
+So the area of all 6 together is
+
+00:05:12.574 --> 00:05:14.604
+6 divided by the square root of 3.
+
+00:05:14.954 --> 00:05:16.495
+And this actually simplifies quite
+
+00:05:16.495 --> 00:05:17.904
+nicely as the square root of 12.
+
+00:05:18.304 --> 00:05:20.654
+And then for the circle, since its radius is 1,
+
+00:05:21.054 --> 00:05:23.254
+the area, πr^2, is just π.
+
+00:05:23.792 --> 00:05:26.027
+meaning the ratio between those 2 is
+
+00:05:26.027 --> 00:05:28.142
+π divided by the square root of 12,
+
+00:05:28.592 --> 00:05:31.042
+which is approximately 0.907.
+
+00:05:31.492 --> 00:05:34.492
+Now stepping back, is this useful for us?
+
+00:05:35.142 --> 00:05:37.592
+I don't know, and at the moment who really cares?
+
+00:05:37.942 --> 00:05:39.012
+We're still just distracting
+
+00:05:39.012 --> 00:05:40.192
+ourselves from the hard problem.
+
+00:05:40.742 --> 00:05:41.042
+However,
+
+00:05:41.142 --> 00:05:43.844
+this does tell us that any individual point
+
+00:05:43.844 --> 00:05:46.915
+is evidently quite likely to fall in the circles,
+
+00:05:46.915 --> 00:05:48.942
+like with over a 90% probability.
+
+00:05:49.424 --> 00:05:51.343
+In fact, if we return to thinking
+
+00:05:51.343 --> 00:05:53.374
+about 10 points instead of just one,
+
+00:05:53.674 --> 00:05:56.056
+this tells you how many you can expect to fall
+
+00:05:56.056 --> 00:05:58.387
+inside the circles if you just randomly slide
+
+00:05:58.387 --> 00:06:00.718
+around the lattice and aren't even deliberate
+
+00:06:00.718 --> 00:06:01.174
+about it.
+
+00:06:01.474 --> 00:06:03.848
+Naively, you might think that, okay,
+
+00:06:03.848 --> 00:06:06.659
+if each individual point has a 0.907 chance of
+
+00:06:06.659 --> 00:06:07.974
+falling into a circle,
+
+00:06:08.524 --> 00:06:10.651
+then on average the number of points
+
+00:06:10.651 --> 00:06:12.547
+out of all 10 of these that fall
+
+00:06:12.547 --> 00:06:14.674
+into circles should be 10 times that.
+
+00:06:14.674 --> 00:06:15.890
+So 9.07.
+
+00:06:16.464 --> 00:06:18.157
+Except one of you could rightfully
+
+00:06:18.157 --> 00:06:19.414
+look at this and complain,
+
+00:06:19.914 --> 00:06:21.464
+hang on, that's not how any of this works,
+
+00:06:21.814 --> 00:06:23.722
+surely you can't just add a bunch of
+
+00:06:23.722 --> 00:06:25.991
+probabilities like this and then get out an
+
+00:06:25.991 --> 00:06:26.764
+expected value.
+
+00:06:27.264 --> 00:06:27.614
+For example,
+
+00:06:27.664 --> 00:06:29.860
+this does nothing to take into account the
+
+00:06:29.860 --> 00:06:32.414
+possible correlation associated with these points.
+
+00:06:32.714 --> 00:06:35.065
+Points that are very close together will tend
+
+00:06:35.065 --> 00:06:37.314
+to be covered or uncovered at the same time.
+
+00:06:37.764 --> 00:06:39.764
+While that complaint seems reasonable,
+
+00:06:40.214 --> 00:06:41.737
+this is one of those rare times
+
+00:06:41.737 --> 00:06:43.164
+in math when the naive thought
+
+00:06:43.164 --> 00:06:44.975
+turns out to be true thanks to
+
+00:06:44.975 --> 00:06:46.710
+a magical fact from probability
+
+00:06:46.710 --> 00:06:48.824
+known as the linearity of expectations.
+
+00:06:49.574 --> 00:06:51.236
+This might be review for some of you,
+
+00:06:51.236 --> 00:06:53.424
+but just to make sure we're all on the same page,
+
+00:06:53.424 --> 00:06:54.824
+let me lay out some terminology.
+
+00:06:55.624 --> 00:06:57.624
+Let's say you have any random process,
+
+00:06:57.824 --> 00:06:59.959
+like rolling a die or flipping a coin,
+
+00:06:59.959 --> 00:07:02.531
+or in our case sliding the lattice to a random
+
+00:07:02.531 --> 00:07:03.024
+position.
+
+00:07:03.696 --> 00:07:05.416
+If you assign a number to each
+
+00:07:05.416 --> 00:07:07.246
+possible outcome of that process,
+
+00:07:07.396 --> 00:07:08.896
+we call it a random variable.
+
+00:07:09.546 --> 00:07:10.908
+So, for example, that could be
+
+00:07:10.908 --> 00:07:12.446
+the value on the die that you roll,
+
+00:07:12.746 --> 00:07:14.441
+or the number of dots inside the
+
+00:07:14.441 --> 00:07:16.546
+circles for our random lattice positions.
+
+00:07:17.136 --> 00:07:19.456
+The expected value of a random variable is
+
+00:07:19.456 --> 00:07:21.938
+basically the average value you'll see if you
+
+00:07:21.938 --> 00:07:24.636
+run this process many times and look at the value.
+
+00:07:24.886 --> 00:07:26.886
+In the simple example of a die roll,
+
+00:07:27.186 --> 00:07:29.243
+you could calculate this expected value by
+
+00:07:29.243 --> 00:07:31.586
+averaging over all possible values you might see,
+
+00:07:31.886 --> 00:07:33.736
+which here works out to be 3.5.
+
+00:07:34.136 --> 00:07:35.386
+This is a special case, though,
+
+00:07:35.436 --> 00:07:36.936
+where all outcomes are equally likely.
+
+00:07:37.136 --> 00:07:38.489
+The more general expression
+
+00:07:38.489 --> 00:07:39.986
+would look like a weighted sum,
+
+00:07:40.286 --> 00:07:41.701
+where you weight each possible
+
+00:07:41.701 --> 00:07:43.436
+value by the probability of seeing it.
+
+00:07:43.436 --> 00:07:44.338
+Again.
+
+00:07:43.534 --> 00:07:45.666
+So if you had a weighted die where lower numbers
+
+00:07:45.666 --> 00:07:47.580
+are more likely and higher numbers are less
+
+00:07:47.580 --> 00:07:49.684
+likely, that weighted average shifts lower.
+
+00:07:50.284 --> 00:07:52.834
+Generalizing even further for any random variable,
+
+00:07:53.234 --> 00:07:55.085
+the expected value looks like this.
+
+00:07:55.085 --> 00:07:57.554
+It's going to be a sum over all possible values
+
+00:07:57.554 --> 00:07:59.765
+of the probability of that value times the
+
+00:07:59.765 --> 00:08:00.434
+value itself.
+
+00:08:00.834 --> 00:08:01.784
+Or if things are continuous,
+
+00:08:02.134 --> 00:08:03.358
+you write a similar expression,
+
+00:08:03.358 --> 00:08:04.084
+but as an integral.
+
+00:08:04.656 --> 00:08:06.973
+The linearity of expectations says if you
+
+00:08:06.973 --> 00:08:09.566
+have two random variables and you add them up,
+
+00:08:09.566 --> 00:08:11.884
+the expected value of the sum is equal to
+
+00:08:11.884 --> 00:08:14.256
+the sum of the expected values of each one.
+
+00:08:14.856 --> 00:08:16.642
+Now at first glance this probably
+
+00:08:16.642 --> 00:08:17.956
+looks utterly reasonable,
+
+00:08:18.356 --> 00:08:19.836
+maybe even obvious. You can even
+
+00:08:19.836 --> 00:08:21.406
+gut check it with a simple example.
+
+00:08:21.906 --> 00:08:23.258
+A nice canonical one here is
+
+00:08:23.258 --> 00:08:24.656
+to imagine adding up two dice.
+
+00:08:24.806 --> 00:08:26.630
+This diagram on the left shows
+
+00:08:26.630 --> 00:08:27.806
+every possible pair,
+
+00:08:28.306 --> 00:08:30.306
+and if the dice are unweighted and independent,
+
+00:08:30.544 --> 00:08:32.744
+each possible pair has the same probability,
+
+00:08:33.294 --> 00:08:35.763
+and you can find the distribution for their
+
+00:08:35.763 --> 00:08:38.063
+sum by counting up how many combinations
+
+00:08:38.063 --> 00:08:40.644
+there are for each possible value of that sum.
+
+00:08:41.144 --> 00:08:42.775
+This gives you a kind of upside-down
+
+00:08:42.775 --> 00:08:43.744
+V-shaped distribution,
+
+00:08:43.944 --> 00:08:45.844
+something familiar to any game players,
+
+00:08:46.294 --> 00:08:48.044
+cleanly symmetric about the value 7.
+
+00:08:48.394 --> 00:08:50.929
+And indeed, adding up the expected values
+
+00:08:50.929 --> 00:08:54.944
+of each individual die, 3.5 plus 3.5, gives you 7,
+
+00:08:55.294 --> 00:08:56.414
+and in a case like this the
+
+00:08:56.414 --> 00:08:57.494
+linearity of expectations
+
+00:08:57.494 --> 00:08:59.260
+is really no surprise;
+
+00:08:59.260 --> 00:09:01.257
+it's exactly what you would expect.
+
+00:09:01.257 --> 00:09:03.475
+What makes this fact surprising is that
+
+00:09:03.475 --> 00:09:05.804
+it remains true even if the variables are
+
+00:09:05.804 --> 00:09:06.414
+correlated.
+
+00:09:06.814 --> 00:09:08.389
+For example, let's get these dice more
+
+00:09:08.389 --> 00:09:09.464
+entangled with each other.
+
+00:09:09.664 --> 00:09:11.735
+I'm going to visualize the distribution
+
+00:09:11.735 --> 00:09:13.600
+over every possible pair by putting
+
+00:09:13.600 --> 00:09:15.464
+a bar above each one on the diagram,
+
+00:09:16.014 --> 00:09:18.444
+which when they're unweighted and independent
+
+00:09:18.444 --> 00:09:20.873
+looks like a uniform distribution over all 36
+
+00:09:20.873 --> 00:09:23.514
+possibilities, but if they were more correlated,
+
+00:09:23.514 --> 00:09:25.489
+that distribution over all possible
+
+00:09:25.489 --> 00:09:27.804
+pairs might look something more like this.
+
+00:09:28.272 --> 00:09:30.358
+Here if we focus on all the values
+
+00:09:30.358 --> 00:09:32.622
+where that first die comes out as a 6,
+
+00:09:33.022 --> 00:09:35.222
+you'll see that it becomes much more likely
+
+00:09:35.222 --> 00:09:37.522
+for that second die to also have a high value.
+
+00:09:37.922 --> 00:09:38.872
+And on the flip side,
+
+00:09:39.172 --> 00:09:41.022
+if that first die was something very low,
+
+00:09:41.122 --> 00:09:43.773
+like a one, you'll see that that means the second
+
+00:09:43.773 --> 00:09:45.622
+die also is much more likely to be low.
+
+00:09:46.072 --> 00:09:48.481
+Now you can add a correlation like this in
+
+00:09:48.481 --> 00:09:50.833
+such a way that each individual die still
+
+00:09:50.833 --> 00:09:53.522
+has a 1/6 chance of showing each possible value.
+
+00:09:53.840 --> 00:09:55.709
+And hence each individual die
+
+00:09:55.709 --> 00:09:57.890
+still has an expected value of 3.5.
+
+00:09:58.352 --> 00:09:59.152
+Now to be clear,
+
+00:09:59.252 --> 00:10:00.652
+when you introduce this correlation,
+
+00:10:00.952 --> 00:10:03.648
+it absolutely has an effect on the distribution
+
+00:10:03.648 --> 00:10:05.669
+of all possible sums; for instance,
+
+00:10:05.669 --> 00:10:08.309
+getting a two or a twelve becomes notably more
+
+00:10:08.309 --> 00:10:08.702
+likely.
+
+00:10:09.352 --> 00:10:11.202
+And yet, despite that change,
+
+00:10:11.502 --> 00:10:13.783
+somehow the expected value of the sum is
+
+00:10:13.783 --> 00:10:15.952
+unaffected. It still comes out to be 7,
+
+00:10:16.152 --> 00:10:17.540
+apparently unaware that the dice
+
+00:10:17.540 --> 00:10:18.802
+are entangled with each other.
+
+00:10:19.344 --> 00:10:21.271
+The thing you have to understand is that
+
+00:10:21.271 --> 00:10:23.058
+almost everywhere else in probability
+
+00:10:23.058 --> 00:10:24.844
+where multiple variables are involved,
+
+00:10:25.294 --> 00:10:26.594
+if they're not independent,
+
+00:10:27.094 --> 00:10:28.584
+all of the math becomes way more
+
+00:10:28.584 --> 00:10:29.893
+complicated and all the nice
+
+00:10:29.893 --> 00:10:31.744
+properties that you want just break down.
+
+00:10:32.094 --> 00:10:34.994
+And yet, when it comes to adding expected values,
+
+00:10:35.344 --> 00:10:36.644
+the mathematical universe
+
+00:10:36.644 --> 00:10:37.994
+is refreshingly kind to us.
+
+00:10:38.712 --> 00:10:40.212
+If you are curious to pause and ponder,
+
+00:10:40.412 --> 00:10:41.801
+I'll leave up a quick derivation
+
+00:10:41.801 --> 00:10:42.812
+for this fact on screen.
+
+00:10:43.062 --> 00:10:44.728
+For the purposes of this video I
+
+00:10:44.728 --> 00:10:46.344
+just want to emphasize that the fact
+
+00:10:46.344 --> 00:10:48.162
+is a bit surprising and not obvious,
+
+00:10:48.562 --> 00:10:50.534
+which means you can use it to demonstrate
+
+00:10:50.534 --> 00:10:52.412
+other surprising and non-obvious things,
+
+00:10:52.762 --> 00:10:54.481
+and in particular we have the surprise
+
+00:10:54.481 --> 00:10:56.112
+of how it applies to our main puzzle.
+
+00:10:56.848 --> 00:10:59.098
+So look back at our dots and disks puzzle,
+
+00:10:59.598 --> 00:11:00.948
+where we're still procrastinating
+
+00:11:00.948 --> 00:11:02.339
+the actual puzzle and just kind of
+
+00:11:02.339 --> 00:11:03.848
+exploring this probabilistic question.
+
+00:11:04.498 --> 00:11:06.248
+We calculated the probability that
+
+00:11:06.248 --> 00:11:08.048
+a given point falls inside a circle
+
+00:11:08.048 --> 00:11:09.548
+for a random lattice position,
+
+00:11:09.948 --> 00:11:12.860
+and I said this vaguely suggests that for a given
+
+00:11:12.860 --> 00:11:15.598
+collection of 10 points in some fixed position,
+
+00:11:15.998 --> 00:11:18.148
+the expected number that will fall inside
+
+00:11:18.148 --> 00:11:20.298
+the circles for a random lattice position
+
+00:11:20.298 --> 00:11:22.448
+should be 10 times that probability value.
+
+00:11:22.640 --> 00:11:24.341
+Here's how you would actually use the
+
+00:11:24.341 --> 00:11:26.490
+linearity of expectations to make that rigorous.
+
+00:11:27.120 --> 00:11:29.710
+For each point you would imagine assigning
+
+00:11:29.710 --> 00:11:32.120
+a score of 1 if it sits inside a circle,
+
+00:11:32.520 --> 00:11:34.520
+and then 0 if it's outside that circle.
+
+00:11:34.920 --> 00:11:37.120
+This means for a random position of the lattice,
+
+00:11:37.520 --> 00:11:40.053
+the expected value of that score looks like
+
+00:11:40.053 --> 00:11:42.470
+0 times the probability that the point is
+
+00:11:42.470 --> 00:11:44.715
+missed by the circles plus 1 times the
+
+00:11:44.715 --> 00:11:47.420
+probability that it ends up inside the circles.
+
+00:11:47.970 --> 00:11:49.669
+Of course, this just simplifies as
+
+00:11:49.669 --> 00:11:51.320
+the probability of falling inside,
+
+00:11:51.670 --> 00:11:53.720
+which like we said was 0.907.
+
+00:11:53.872 --> 00:11:56.273
+But the reason to reframe it as an expected
+
+00:11:56.273 --> 00:11:58.566
+value like this is because it's a step to
+
+00:11:58.566 --> 00:12:01.185
+calculating the expected total number of points
+
+00:12:01.185 --> 00:12:01.622
+covered.
+
+00:12:02.272 --> 00:12:04.008
+You can think of that total number as
+
+00:12:04.008 --> 00:12:05.972
+being the sum of those 10 different scores,
+
+00:12:06.472 --> 00:12:08.822
+which is basically a sum of 10 random variables,
+
+00:12:09.022 --> 00:12:11.272
+and so from there if you want its expected value,
+
+00:12:11.572 --> 00:12:13.422
+you can break it apart like this because,
+
+00:12:13.672 --> 00:12:16.122
+as we've been discussing, expectation is linear.
+
+00:12:16.672 --> 00:12:18.446
+That's why the expected number of
+
+00:12:18.446 --> 00:12:20.272
+points covered can look like taking
+
+00:12:20.272 --> 00:12:22.195
+the expected value of each one
+
+00:12:22.195 --> 00:12:24.472
+individually and adding together the results.
+
+00:12:24.822 --> 00:12:26.904
+The big surprise is that this works even
+
+00:12:26.904 --> 00:12:29.392
+if the variables are correlated with each other,
+
+00:12:29.392 --> 00:12:31.322
+which they certainly are in this case.
+
+00:12:31.572 --> 00:12:33.355
+So this is all to say that naive
+
+00:12:33.355 --> 00:12:34.922
+hope is actually the reality.
+
+00:12:35.572 --> 00:12:37.870
+The expected number of points covered really is
+
+00:12:37.870 --> 00:12:40.072
+just 10 times that probability we calculated,
+
+00:12:40.572 --> 00:12:41.872
+giving us 9.07.
+
+00:12:42.704 --> 00:12:44.766
+Now I want to be very clear here: we're
+
+00:12:44.766 --> 00:12:46.931
+not just saying that this is the expected
+
+00:12:46.931 --> 00:12:48.684
+value for randomly chosen points.
+
+00:12:48.684 --> 00:12:51.004
+What we're saying is that for a fixed choice,
+
+00:12:51.204 --> 00:12:52.999
+any fixed choice of 10 points,
+
+00:12:52.999 --> 00:12:55.804
+if you choose a random translation of the lattice,
+
+00:12:56.304 --> 00:12:57.687
+this is the expected number of
+
+00:12:57.687 --> 00:12:59.204
+points falling inside the circles.
+
+00:13:00.176 --> 00:13:03.176
+Now, if you step back, some of you might complain,
+
+00:13:03.776 --> 00:13:03.976
+well,
+
+00:13:04.176 --> 00:13:06.176
+we're still just procrastinating the hard problem.
+
+00:13:06.426 --> 00:13:08.976
+The puzzle asked us a deterministic question,
+
+00:13:09.276 --> 00:13:11.003
+whether all possible arrangements
+
+00:13:11.003 --> 00:13:12.476
+of 10 points can be covered,
+
+00:13:12.876 --> 00:13:15.126
+or if there's even one adversarial example.
+
+00:13:15.376 --> 00:13:17.526
+So far we've just been talking in probabilities.
+
+00:13:17.826 --> 00:13:19.076
+How could that possibly be helpful?
+
+00:13:20.152 --> 00:13:22.002
+Except, if you think about it,
+
+00:13:22.402 --> 00:13:24.883
+what does it mean if for a random translation
+
+00:13:24.883 --> 00:13:27.310
+of the lattice like this the expected number
+
+00:13:27.310 --> 00:13:29.952
+of points inside the circles is bigger than 9?
+
+00:13:30.608 --> 00:13:32.308
+Well, if you unravel the definition,
+
+00:13:32.908 --> 00:13:34.901
+that expectation looks like taking
+
+00:13:34.901 --> 00:13:36.838
+the probability that n points are
+
+00:13:36.838 --> 00:13:38.945
+inside the circle times n and adding
+
+00:13:38.945 --> 00:13:41.508
+this up over all numbers from 0 up to 10.
+
+00:13:42.008 --> 00:13:44.432
+But if there was an adversarial choice of 10
+
+00:13:44.432 --> 00:13:46.908
+points that could never fit in all the circles,
+
+00:13:47.308 --> 00:13:48.790
+that would mean the probability
+
+00:13:48.790 --> 00:13:50.458
+that the count is 10 would be 0.
+
+00:13:50.908 --> 00:13:53.011
+But that would mean that this expected value
+
+00:13:53.011 --> 00:13:55.208
+could not possibly add up to be more than 9,
+
+00:13:55.458 --> 00:13:57.558
+when in reality we know that it's
+
+00:13:57.558 --> 00:13:58.128
+9.07,
+
+00:13:58.628 --> 00:14:00.696
+that is a contradiction; therefore
+
+00:14:00.696 --> 00:14:02.528
+no matter the choice of points,
+
+00:14:02.678 --> 00:14:04.228
+no matter how clever your adversary,
+
+00:14:04.678 --> 00:14:06.228
+there must be some position of
+
+00:14:06.228 --> 00:14:07.928
+this lattice that covers them all.
+
+00:14:08.688 --> 00:14:10.623
+I said at the start that it doesn't matter
+
+00:14:10.623 --> 00:14:12.288
+whether the disks are open or closed,
+
+00:14:12.688 --> 00:14:14.538
+and maybe at this point you can see why.
+
+00:14:14.888 --> 00:14:16.458
+If they were closed disks and they
+
+00:14:16.458 --> 00:14:17.938
+aren't allowed to kiss like this,
+
+00:14:18.188 --> 00:14:20.712
+all you have to do is let the lattice be ever so
+
+00:14:20.712 --> 00:14:22.772
+slightly more spaced out. In that case,
+
+00:14:22.772 --> 00:14:25.245
+the probability of a given point falling inside
+
+00:14:25.245 --> 00:14:27.768
+a disk for a random lattice position will drop a
+
+00:14:27.768 --> 00:14:30.533
+little lower, so the expected number of covered
+
+00:14:30.533 --> 00:14:32.938
+points will drop a little bit below 9.07.
+
+00:14:33.238 --> 00:14:35.688
+But as long as it remains bigger than 9,
+
+00:14:35.688 --> 00:14:37.508
+everything about this argument still holds.
+
+00:14:38.448 --> 00:14:40.448
+Now, this is extremely clever to me.
+
+00:14:40.548 --> 00:14:42.748
+Here we have a deterministic question,
+
+00:14:43.098 --> 00:14:45.023
+and yet somehow we made progress
+
+00:14:45.023 --> 00:14:46.831
+by making it probabilistic and
+
+00:14:46.831 --> 00:14:49.048
+asking about a certain expected value.
+
+00:14:49.548 --> 00:14:50.048
+Interestingly,
+
+00:14:50.248 --> 00:14:52.550
+it let us conclude that some choice of lattice
+
+00:14:52.550 --> 00:14:54.998
+position is going to give us the property we want,
+
+00:14:55.148 --> 00:14:57.239
+but it tells us nothing about how to actually
+
+00:14:57.239 --> 00:14:59.148
+construct it. It's very abstract that way.
+
+00:14:59.398 --> 00:15:00.966
+This is a tactic that's actually
+
+00:15:00.966 --> 00:15:02.392
+a pretty widely used approach
+
+00:15:02.392 --> 00:15:04.198
+across many different corners of math,
+
+00:15:04.198 --> 00:15:07.270
+known broadly as the probabilistic method;
+
+00:15:07.270 --> 00:15:09.694
+in particular, it was a favorite of Paul Erdős.
+
+00:15:10.294 --> 00:15:11.644
+It really does feel like magic
+
+00:15:11.644 --> 00:15:12.994
+the first time that you see it,
+
+00:15:13.244 --> 00:15:14.744
+but like so many other pieces
+
+00:15:14.744 --> 00:15:16.044
+of apparent magic in math,
+
+00:15:16.244 --> 00:15:18.518
+it's worth remembering as one more tool that you
+
+00:15:18.518 --> 00:15:20.328
+can have in your problem solving belt;
+
+00:15:20.328 --> 00:15:22.509
+potentially useful next time you find yourself
+
+00:15:22.509 --> 00:15:24.691
+stuck in a hole and needing to find a creative
+
+00:15:24.691 --> 00:15:25.294
+path forward.
+
+00:15:26.096 --> 00:15:28.028
+In our case, here's the key moral of the
+
+00:15:28.028 --> 00:15:29.046
+story I want you to remember.
+
+00:15:29.596 --> 00:15:31.706
+The fact that distracting ourselves by
+
+00:15:31.706 --> 00:15:33.816
+asking a completely different question
+
+00:15:33.816 --> 00:15:36.035
+about the same setup ultimately paid off
+
+00:15:36.035 --> 00:15:38.253
+is a reminder that curiosity for its own
+
+00:15:38.253 --> 00:15:40.796
+sake doesn't just bring us joy when we do math,
+
+00:15:41.146 --> 00:15:42.696
+it actually brings progress as well.
+
+00:15:46.040 --> 00:15:48.185
+This was one out of four puzzles from this year
+
+00:15:48.185 --> 00:15:50.240
+where you could use linearity of expectations.
+
+00:15:50.690 --> 00:15:52.102
+I wanted a few recurring themes
+
+00:15:52.102 --> 00:15:52.940
+in all the puzzles,
+
+00:15:53.240 --> 00:15:54.554
+and if you stay subscribed you'll
+
+00:15:54.554 --> 00:15:55.790
+see more of what I mean by that.
+
+00:15:56.190 --> 00:15:58.202
+The other three are not nearly as difficult
+
+00:15:58.202 --> 00:15:59.940
+to solve as this dots and disks puzzle.
+
+00:16:00.240 --> 00:16:01.965
+What I'll do is leave them up on screen now
+
+00:16:01.965 --> 00:16:03.690
+for any of you who want to pause and ponder,
+
+00:16:04.190 --> 00:16:06.363
+and in the Patreon post associated with this
+
+00:16:06.363 --> 00:16:08.440
+video I wrote up the solutions to each one.
+
+00:16:08.890 --> 00:16:10.738
+Also, if you are the kind of person who
+
+00:16:10.738 --> 00:16:12.540
+likes puzzles and technical challenges,
+
+00:16:12.784 --> 00:16:15.029
+one of the other things that I introduced
+
+00:16:15.029 --> 00:16:17.274
+this year was a virtual career fair where
+
+00:16:17.274 --> 00:16:19.518
+the kinds of people who watch 3Blue1Brown
+
+00:16:19.518 --> 00:16:21.710
+videos seek to hire more of the kinds of
+
+00:16:21.710 --> 00:16:23.634
+people who watch 3Blue1Brown videos.
+
+00:16:23.884 --> 00:16:25.848
+And I encouraged many of the organizations
+
+00:16:25.848 --> 00:16:27.584
+there to feature their own challenges.
+
+00:16:27.884 --> 00:16:30.034
+Think of these not so much as screening questions,
+
+00:16:30.284 --> 00:16:32.534
+after all what could be AI-proof these days,
+
+00:16:32.934 --> 00:16:34.769
+and instead as more of a way for you to
+
+00:16:34.769 --> 00:16:36.834
+see what each company's technical culture is.
+
+00:16:37.084 --> 00:16:38.259
+What kinds of challenges do
+
+00:16:38.259 --> 00:16:39.434
+the employees like to solve?
+
+00:16:39.632 --> 00:16:41.613
+What flavor of problem solving do they
+
+00:16:41.613 --> 00:16:44.040
+find valuable in their job? If you do solve one,
+
+00:16:44.040 --> 00:16:45.674
+and you enjoy thinking about it,
+
+00:16:45.674 --> 00:16:47.655
+I would treat it as a nice conversation
+
+00:16:47.655 --> 00:16:50.032
+starter that you can include in any application.
+
