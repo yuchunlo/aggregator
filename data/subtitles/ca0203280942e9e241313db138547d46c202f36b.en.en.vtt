@@ -1,0 +1,2824 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.300
+You ready for this?
+
+00:00:01.300 --> 00:00:05.460
+You are the AI leader warning about the extreme risks of AI.
+
+00:00:05.460 --> 00:00:07.700
+For example, misuse by bio-terrorists.
+
+00:00:07.700 --> 00:00:13.340
+From bio-weapons to job loss to wiping out all of humanity.
+
+00:00:13.340 --> 00:00:18.060
+If managed poorly, I even believe that AI could be a risk to humanity as a whole.
+
+00:00:18.060 --> 00:00:22.740
+And you're also the leader often building the most cutting-edge AI tools
+
+00:00:22.740 --> 00:00:26.340
+that are automating whole categories of work, creating a wet lab,
+
+00:00:26.340 --> 00:00:28.940
+which has led to this character on SNL.
+
+00:00:28.940 --> 00:00:30.860
+I urge you to urge me to stop.
+
+00:00:30.860 --> 00:00:36.780
+This is a crucial moment where the risk of wiping out all of humanity
+
+00:00:36.780 --> 00:00:44.220
+or dramatically improving the lives of everyone I love get way bigger or way smaller,
+
+00:00:44.220 --> 00:00:47.260
+depending on the choices that we make next.
+
+00:00:47.260 --> 00:00:51.020
+This is a conversation about those choices.
+
+00:00:51.020 --> 00:00:55.020
+Welcome to the Huge Conversation with Dario Amade.
+
+00:00:55.020 --> 00:01:07.560
+You've written a lot about this yourself and you reckon with that tension, but this audience we reach hundreds of millions of people.
+
+00:01:07.560 --> 00:01:13.560
+Let's assume that many of them will not have read your writing. What's the complicated version?
+
+00:01:13.560 --> 00:01:22.560
+I would go back to when I first started in this field, right? So something like 12 years ago, you know, I was a biophysicist.
+
+00:01:22.560 --> 00:01:29.080
+So I'd worked in neuroscience, I'd worked in proteomics to look for cancer biomarkers.
+
+00:01:29.080 --> 00:01:35.120
+And the reason I originally entered the field of AI was that I looked at what we were doing
+
+00:01:35.120 --> 00:01:38.080
+in biology, just the complexity of it all.
+
+00:01:38.080 --> 00:01:42.040
+Think of the trillions of, you know, variants of immune proteins or something like that.
+
+00:01:42.040 --> 00:01:47.080
+Like it's just, a lot of it is beyond human comprehension, but beyond human scale.
+
+00:01:47.080 --> 00:01:52.020
+And I was just starting to see the beginnings of progress in AI.
+
+00:01:52.020 --> 00:01:57.460
+And I said, I think AI is eventually going to be the perfect technology to make sense
+
+00:01:57.460 --> 00:02:04.300
+of human biology and help to accelerate the cures for diseases and all of that.
+
+00:02:04.300 --> 00:02:07.760
+And so that was what originally drove me to the field.
+
+00:02:07.760 --> 00:02:11.840
+But as soon as I entered it, and you know, I'd read science fiction, I'd read all
+
+00:02:11.840 --> 00:02:13.600
+kinds of commentary.
+
+00:02:13.600 --> 00:02:20.680
+The idea that these systems are unpredictable, that they're not programmed like a computer.
+
+00:02:20.680 --> 00:02:24.400
+It's more like growing a plant than building a bridge, right?
+
+00:02:24.400 --> 00:02:26.360
+You know the general direction it's going to go.
+
+00:02:26.360 --> 00:02:28.080
+You know the ingredients.
+
+00:02:28.080 --> 00:02:31.600
+But the thing sort of organizes itself and builds itself.
+
+00:02:31.600 --> 00:02:38.580
+And so I think it's that duality that makes them both powerful and makes them more difficult
+
+00:02:38.580 --> 00:02:42.780
+to control in a way that we have to think about how we build them.
+
+00:02:42.780 --> 00:02:49.180
+That as we make these systems more powerful, they get generally smarter, they put together
+
+00:02:49.180 --> 00:02:54.380
+a picture of the world, and that allows them to do all kinds of things.
+
+00:02:54.380 --> 00:02:58.500
+But at the same time, again, it makes them very cognitively powerful, which means they
+
+00:02:58.500 --> 00:03:05.660
+can be misused, and it means that they're unpredictable.
+
+00:03:05.660 --> 00:03:09.900
+And so this is kind of a theme that went through all of my thinking, right?
+
+00:03:09.900 --> 00:03:16.980
+I was one of the first to develop the AI scaling laws, which is the idea that as you put more
+
+00:03:16.980 --> 00:03:25.440
+computation and more data and larger neural networks to train your models, that they
+
+00:03:25.440 --> 00:03:33.140
+get better at every possible cognitive task from translation to writing code to summarizing
+
+00:03:33.140 --> 00:03:39.900
+documents to understanding human biology to basically everything under the sun.
+
+00:03:39.900 --> 00:03:44.780
+And the idea that as we continue scaling this up, of course, the positive uses get bigger
+
+00:03:44.780 --> 00:03:45.780
+and bigger, right?
+
+00:03:45.780 --> 00:03:47.520
+You can cure diseases.
+
+00:03:47.520 --> 00:03:50.980
+You can write software apps in one click.
+
+00:03:50.980 --> 00:03:53.440
+You can read a company's financial statements.
+
+00:03:53.440 --> 00:03:57.740
+You can make it cheaper to design chips or solar cells or energy.
+
+00:03:57.740 --> 00:04:00.660
+But at the same time, each of those has a destructive version, right?
+
+00:04:00.660 --> 00:04:02.320
+You can make drones.
+
+00:04:02.320 --> 00:04:05.420
+You can make biological weapons.
+
+00:04:05.420 --> 00:04:10.980
+And the models, of course, themselves have this unpredictability that makes it hard to
+
+00:04:10.980 --> 00:04:16.060
+fully control how people use them and hard to fully control what they themselves do.
+
+00:04:16.060 --> 00:04:20.780
+And so I looked at it and I said, well, this is going to be maybe the most powerful technology
+
+00:04:20.780 --> 00:04:21.780
+ever, right?
+
+00:04:21.780 --> 00:04:26.580
+I first imagined that around maybe 20, 2018 or so.
+
+00:04:26.580 --> 00:04:29.940
+I looked at what we call the scaling curves.
+
+00:04:29.940 --> 00:04:34.180
+And I looked at models we had made and they weren't very impressive.
+
+00:04:34.180 --> 00:04:40.160
+You could use them to translate a single English sentence into a single French sentence.
+
+00:04:40.160 --> 00:04:41.780
+But I said, look at the trend.
+
+00:04:41.780 --> 00:04:45.120
+Not many people wanted to look at the trend, but I said, look at the trend.
+
+00:04:45.120 --> 00:04:49.820
+And I had this view before anyone else that I myself was not even sure of that these
+
+00:04:49.820 --> 00:04:54.420
+will be the driver of the majority of economic activity in the future.
+
+00:04:54.420 --> 00:05:00.900
+But what comes with that is an incredible responsibility and an incredible dilemma, which is that it's
+
+00:05:00.900 --> 00:05:04.040
+all about how you use them.
+
+00:05:04.040 --> 00:05:09.300
+And so the way I kind of thought about it is the recipe for building these things is
+
+00:05:09.300 --> 00:05:10.300
+simple.
+
+00:05:10.300 --> 00:05:13.700
+It's like, you know, it's like with the steam engine or, you know, the industrial
+
+00:05:13.700 --> 00:05:14.700
+revolution.
+
+00:05:14.700 --> 00:05:19.580
+Once you know the formula for like, you know, you can make an engine, you can
+
+00:05:19.580 --> 00:05:22.780
+make a train, you know, you can make steel.
+
+00:05:22.780 --> 00:05:27.720
+The whole industrial revolution with all its, you know, with all its cures for disease,
+
+00:05:27.720 --> 00:05:30.460
+with all its weapons, with all, it's all going to come.
+
+00:05:30.460 --> 00:05:31.960
+You can't stop it.
+
+00:05:31.960 --> 00:05:36.560
+But you do have some hope of controlling the direction, right?
+
+00:05:36.560 --> 00:05:42.220
+Where you can say, okay, the capabilities are going to be there, but we get to decide
+
+00:05:42.220 --> 00:05:44.380
+what the use cases are.
+
+00:05:44.380 --> 00:05:49.720
+And that is what I've tried to do and what Anthropic has tried to do.
+
+00:05:49.720 --> 00:05:55.740
+And it's something we call the race to the top, which is the idea, look, this is a competitive
+
+00:05:55.740 --> 00:06:02.280
+marketplace like markets work, you know, pretty well if their if their goal is well directed,
+
+00:06:02.280 --> 00:06:03.280
+right.
+
+00:06:03.280 --> 00:06:08.360
+And so the market's going to be pretty efficient at producing these powerful models.
+
+00:06:08.360 --> 00:06:12.520
+But how do we get it to produce good use cases if we're not careful, people will be
+
+00:06:12.520 --> 00:06:16.160
+racing against each other to produce negative use cases.
+
+00:06:16.160 --> 00:06:21.800
+And we've seen some of that with some of the ways social media has been abused.
+
+00:06:21.800 --> 00:06:29.320
+And so I looked at this and said, is there a way to not just show that a better way exists,
+
+00:06:29.320 --> 00:06:35.600
+to not just practice that better way as anthropic, as one company, but to drive the whole rest
+
+00:06:35.600 --> 00:06:38.080
+of the industry to do the same thing?
+
+00:06:38.080 --> 00:06:40.360
+And it is remarkable.
+
+00:06:40.360 --> 00:06:44.000
+People do want to do the right thing, even when the market incentives don't point
+
+00:06:44.000 --> 00:06:45.360
+towards it.
+
+00:06:45.360 --> 00:06:51.320
+And so just going out there and saying, this is what we're going to do, and recruiting
+
+00:06:51.320 --> 00:06:55.960
+people in order to do this, coming up with new areas like mechanistic interpretability,
+
+00:06:55.960 --> 00:07:01.560
+which is the ability to see inside AI systems so we can almost like an X-ray or an MRI so
+
+00:07:01.560 --> 00:07:04.920
+we can look inside and understand why they are doing what they are doing.
+
+00:07:04.920 --> 00:07:09.160
+As soon as we started to work on that, other companies started to work on it as well.
+
+00:07:09.160 --> 00:07:13.360
+And every time I recruit someone to work for Anthropoc, I still do this today.
+
+00:07:13.360 --> 00:07:19.200
+I say, you know, if you came to Anthropic because we did safety better or we engaged
+
+00:07:19.200 --> 00:07:24.640
+in more responsible practices, tell the companies you turned down exactly why.
+
+00:07:24.640 --> 00:07:26.720
+And man, it doesn't matter how self-interested you are.
+
+00:07:26.720 --> 00:07:30.760
+If you hear that from someone you're trying to recruit enough times, like whether you
+
+00:07:30.760 --> 00:07:34.040
+care or not, you're going to change your behavior.
+
+00:07:34.040 --> 00:07:40.280
+And so we've seen a lot of that and I think we as Anthropic have tried to sort
+
+00:07:40.280 --> 00:07:43.240
+of, you know, there's this train.
+
+00:07:43.240 --> 00:07:45.520
+We need to make sure it doesn't crash.
+
+00:07:45.520 --> 00:07:47.120
+We don't really think we can slow it down.
+
+00:07:47.120 --> 00:07:48.120
+There's a lot of momentum.
+
+00:07:48.120 --> 00:07:50.080
+I mean, maybe we can a little.
+
+00:07:50.080 --> 00:07:52.840
+But the main thing we can do is we can steer it.
+
+00:07:52.840 --> 00:07:57.040
+And we can try and we can try and steer it towards its destination and, you know, away
+
+00:07:57.040 --> 00:08:00.480
+from obstacles that it could crash into.
+
+00:08:00.480 --> 00:08:05.160
+And so when I call for the industry to slow down, what I'm saying is, you know,
+
+00:08:05.160 --> 00:08:07.040
+we are in fact slowing ourselves down.
+
+00:08:07.040 --> 00:08:11.520
+Like we, you know, I put out this, you know, pace a second, pacing the frontier
+
+00:08:11.520 --> 00:08:17.360
+essay where I said here all the measures we're taking and here are some and they're kind of a prototype for
+
+00:08:17.360 --> 00:08:22.720
+stronger measures that we would like to see in legislation. So I'm not asking anyone to slow me down.
+
+00:08:22.720 --> 00:08:26.240
+We're slowing ourselves down. We're just asking everyone else to do the same thing.
+
+00:08:26.880 --> 00:08:33.600
+And that's the core principle of how Anthropic operates on. First, we try to make sure we're
+
+00:08:33.600 --> 00:08:38.880
+doing the right thing ourselves. We're operating in a responsible way while driving forward
+
+00:08:38.880 --> 00:08:40.640
+and bringing the benefits.
+
+00:08:40.640 --> 00:08:47.000
+And then we try to look for ways for the industry and the world as a whole to also do the right
+
+00:08:47.000 --> 00:08:48.000
+thing.
+
+00:08:48.000 --> 00:08:49.360
+That's the resolution of the whole paradox.
+
+00:08:49.360 --> 00:08:50.360
+That's all there is to it.
+
+00:08:50.360 --> 00:08:55.960
+I think the tension that you yourself call out and that people call out is, it sounds
+
+00:08:55.960 --> 00:09:01.120
+like what you're not saying is we need to control it first like the one ring.
+
+00:09:01.120 --> 00:09:02.640
+We need to lead by example.
+
+00:09:02.640 --> 00:09:03.760
+That's right.
+
+00:09:03.760 --> 00:09:06.480
+In order to lead by example, you need to be leading.
+
+00:09:06.480 --> 00:09:11.120
+And in order to be leading, you are accelerating the industry that you are in.
+
+00:09:11.120 --> 00:09:13.400
+And I'm curious, that's been your strategy for a while.
+
+00:09:13.400 --> 00:09:15.280
+You put out the race to the top.
+
+00:09:15.280 --> 00:09:20.000
+Are other companies and governments reacting the way that you hope they would?
+
+00:09:20.000 --> 00:09:23.080
+And if they're not, does that make you revisit that strategy at all?
+
+00:09:23.080 --> 00:09:25.480
+I don't see it as a binary.
+
+00:09:25.480 --> 00:09:30.360
+I see it a little bit like a thermostat or a dial, which is the race to the top,
+
+00:09:30.360 --> 00:09:34.000
+we ran it from second place and third place at the beginning of the company.
+
+00:09:34.000 --> 00:09:36.120
+And it works to some extent there.
+
+00:09:36.120 --> 00:09:39.100
+But it works even better when you're ahead.
+
+00:09:39.100 --> 00:09:43.640
+And when you're ahead, if you do something, the other companies feel more pressure to
+
+00:09:43.640 --> 00:09:46.540
+do it because you're a more significant actor.
+
+00:09:46.540 --> 00:09:51.560
+You can also take actions that slow yourself down and give up some of the lead, which
+
+00:09:51.560 --> 00:09:53.000
+we've done a number of times.
+
+00:09:53.000 --> 00:09:55.520
+I did it in the Pacing the Frontier essay.
+
+00:09:55.520 --> 00:10:01.960
+I did it when we made a special program for the Mythos model, the cybersecurity-enabled
+
+00:10:01.960 --> 00:10:03.280
+Mythos model.
+
+00:10:03.280 --> 00:10:07.760
+We could have just put that out commercially to everyone, and that thing would have been
+
+00:10:07.760 --> 00:10:11.040
+minting money and we could have crushed our competitors with it.
+
+00:10:11.040 --> 00:10:15.200
+We chose not to do that or we chose to delay doing that and gave up a lot of commercial
+
+00:10:15.200 --> 00:10:18.240
+advantage in the process.
+
+00:10:18.240 --> 00:10:22.480
+There are a number of cases where I think we've ceded commercial advantage or ceded
+
+00:10:22.480 --> 00:10:28.640
+some of our commercial advantage in order to do what we think needs to be done.
+
+00:10:28.640 --> 00:10:35.280
+In terms of more broadly, how is the strategy working for the world?
+
+00:10:35.280 --> 00:10:37.440
+How do I think the strategy is working?
+
+00:10:37.440 --> 00:10:43.920
+I think it's actually working very well, but sometimes it's indirect and subtle.
+
+00:10:43.920 --> 00:10:50.280
+One thing I'll notice is that there's been a move among some of our competitors.
+
+00:10:50.280 --> 00:10:55.800
+I would say most of all open AI, but some of the other players as well, towards more
+
+00:10:55.800 --> 00:10:58.120
+focus on safety.
+
+00:10:58.120 --> 00:11:04.660
+And that move, while not built in this way, kind of coincided with anthropic pulling into
+
+00:11:04.660 --> 00:11:07.200
+first place.
+
+00:11:07.200 --> 00:11:15.420
+And one interpretation of it would be, hey, companies taking this posture on safety is
+
+00:11:15.420 --> 00:11:20.760
+a very effective thing to do as evidenced by the fact that it seems to be causing a
+
+00:11:20.760 --> 00:11:22.240
+company to win.
+
+00:11:22.240 --> 00:11:25.900
+Just like if you have a product and it drives a lot of revenue growth and a lot of people
+
+00:11:25.900 --> 00:11:34.040
+adopt it, you will find that other companies copy that product. If you have an orientation,
+
+00:11:34.040 --> 00:11:40.280
+a set of values and a philosophy and it looks like you're winning with it, others will copy
+
+00:11:40.280 --> 00:11:44.400
+that, those set of orientation and those values and that philosophy. And I think we've
+
+00:11:44.400 --> 00:11:47.920
+seen a lot of that. Now, there were other factors. There were these incidents that
+
+00:11:47.920 --> 00:11:51.840
+I think the political climate has changed somewhat. But it's hard to tell what's
+
+00:11:51.840 --> 00:11:55.820
+causing what, right? And I think all of these things are interrelated and all of them play
+
+00:11:55.820 --> 00:11:56.820
+a role.
+
+00:11:56.820 --> 00:12:03.900
+One of the places where I get pretty frustrated with the conversation in public about AI is
+
+00:12:03.900 --> 00:12:09.420
+when people frame this as there's X percent chance that Y will happen. There's a 10 percent
+
+00:12:09.420 --> 00:12:12.420
+chance that AI is going to wipe us all out and a 10 percent chance that it's going
+
+00:12:12.420 --> 00:12:17.780
+to cure cancer. And the reason why that frustrates me, I think, is because it takes
+
+00:12:17.780 --> 00:12:25.300
+away all of my agency and all of our agency to make either that way more likely or way
+
+00:12:25.300 --> 00:12:27.220
+less likely in the meantime.
+
+00:12:27.220 --> 00:12:29.420
+I think that that is on the one hand very reasonable.
+
+00:12:29.420 --> 00:12:33.820
+I think that people feel a lot right now that they don't have that agency that frankly
+
+00:12:33.820 --> 00:12:38.500
+all of the control is with yourself or politicians or someone else but not them.
+
+00:12:38.500 --> 00:12:43.140
+And also because perhaps we focus so much on those, I'm just going to flip a coin,
+
+00:12:43.140 --> 00:12:46.780
+would you flip that coin that we don't actually take the time to walk through like, okay,
+
+00:12:46.780 --> 00:12:50.520
+are the things exactly what are the specific things that would take me more toward one
+
+00:12:50.520 --> 00:12:55.340
+route versus another and how can I be part of that which is what this whole show is supposed
+
+00:12:55.340 --> 00:12:56.340
+to be about.
+
+00:12:56.340 --> 00:12:57.780
+So I'd love to do that with you.
+
+00:12:57.780 --> 00:13:04.620
+So I could not agree more with this criticism where people asked me for these probabilities
+
+00:13:04.620 --> 00:13:09.740
+in the past and sometimes I was like I don't know and I try to give a number but I was
+
+00:13:09.740 --> 00:13:14.500
+always pretty dissatisfied with it because as you say it kind of sounds like the
+
+00:13:14.500 --> 00:13:18.700
+Joker from Batman like rolling a dice or something, you know, like there's just something like
+
+00:13:18.700 --> 00:13:22.940
+bizarre about it, right? Where it's like, oh, I don't know what's going to happen like,
+
+00:13:22.940 --> 00:13:23.940
+you know.
+
+00:13:23.940 --> 00:13:29.940
+Right. It feels so much like what we're doing is predicting generalized human behavior as
+
+00:13:29.940 --> 00:13:32.420
+opposed to saying here's what you would do to make it more or less likely.
+
+00:13:32.420 --> 00:13:36.460
+Exactly. And it doesn't just take away everyone else's agency. Like me saying that seems
+
+00:13:36.460 --> 00:13:41.820
+to take away my agency and the company's agency as well, right? Where if you unpack
+
+00:13:41.820 --> 00:13:46.920
+Of course there's some likelihood that something happens, but it's like the company has a series
+
+00:13:46.920 --> 00:13:47.920
+of decisions.
+
+00:13:47.920 --> 00:13:48.920
+Yes.
+
+00:13:48.920 --> 00:13:54.840
+And you might think there's a 10% chance because we're totally crazy and we're not going to
+
+00:13:54.840 --> 00:13:55.840
+listen to any risks.
+
+00:13:55.840 --> 00:14:00.320
+Or you might think there's a 10% chance because we can't detect the risks or because
+
+00:14:00.320 --> 00:14:03.840
+it doesn't come from us, it comes from other players or because we're caught in a race
+
+00:14:03.840 --> 00:14:09.080
+like you've got to unpack it, you've got to figure out how to think about it.
+
+00:14:09.080 --> 00:14:14.240
+And so the way I've always thought about it is, look, forget these probabilities of what's
+
+00:14:14.240 --> 00:14:17.800
+going to happen in five years, 10 model generations from now.
+
+00:14:17.800 --> 00:14:23.400
+All that we have to consider, all that's in front of us is what to do about the next model.
+
+00:14:23.400 --> 00:14:26.600
+What are the safety precautions of the next model?
+
+00:14:26.600 --> 00:14:28.920
+How powerful will the next model be?
+
+00:14:28.920 --> 00:14:31.480
+What risk does it pose and how severe?
+
+00:14:31.480 --> 00:14:34.200
+What are the safeguards we're taking against those risks?
+
+00:14:34.200 --> 00:14:38.480
+And then we look at that model and we say, how do we feel about it and how much
+
+00:14:38.480 --> 00:14:43.740
+risk is associated with that model. And my view is that the approach anthropic will
+
+00:14:43.740 --> 00:14:48.940
+take is that we will assess that. And to the best of our ability, there's always some residual
+
+00:14:48.940 --> 00:14:53.660
+chance of being wrong. If we feel that risk is very low, we will train the model. If
+
+00:14:53.660 --> 00:14:58.420
+we do not feel that risk is very low, then we will delay training the model as long
+
+00:14:58.420 --> 00:15:02.400
+as we need to do something we've done. We delayed recently the next generation
+
+00:15:02.400 --> 00:15:06.360
+of model by six weeks because we didn't feel good about the security behind it.
+
+00:15:06.360 --> 00:15:11.780
+worried it would be stolen by dangerous actors and we worried to some extent also about our
+
+00:15:11.780 --> 00:15:16.520
+precision of being able to align it. And we'll delay it more if we're not happy with
+
+00:15:16.520 --> 00:15:24.480
+the preparations we've put in place after that six-week period. And so if we can't
+
+00:15:24.480 --> 00:15:29.320
+make this thing safe, the delays will get longer and longer until we say, man, we don't
+
+00:15:29.320 --> 00:15:33.520
+know how to make the next model, and then we'll stop and sell the things we have.
+
+00:15:33.520 --> 00:15:38.280
+But if instead it looks to us like, okay, this one's safe, this one's safe, this one's
+
+00:15:38.280 --> 00:15:43.080
+safe, we have a good answer all along, then we'll continue training the models and they'll
+
+00:15:43.080 --> 00:15:44.520
+be safe.
+
+00:15:44.520 --> 00:15:50.320
+And again, the 10% is really weird because it just aligns all that decision, right?
+
+00:15:50.320 --> 00:15:53.520
+It's like, oh, you know, Dario will make some decision.
+
+00:15:53.520 --> 00:15:54.680
+I'm not going to make some decision.
+
+00:15:54.680 --> 00:15:59.080
+I'm going to make the decision that keeps us safe and that is going to keep these
+
+00:15:59.080 --> 00:16:00.860
+numbers low.
+
+00:16:00.860 --> 00:16:04.060
+And then I don't control the decisions of others.
+
+00:16:04.060 --> 00:16:07.900
+Like I don't control what China is going to do or what Metta is going to do.
+
+00:16:07.900 --> 00:16:09.220
+I don't know.
+
+00:16:09.220 --> 00:16:12.460
+I couldn't give a probability to those things.
+
+00:16:12.460 --> 00:16:15.540
+We have some ability to affect their behavior.
+
+00:16:15.540 --> 00:16:21.020
+But as you say, it's easier to talk about the individual factors and say, what is in
+
+00:16:21.020 --> 00:16:22.700
+our control?
+
+00:16:22.700 --> 00:16:24.540
+What decisions are we making?
+
+00:16:24.540 --> 00:16:26.940
+And what decisions are made by other players?
+
+00:16:26.940 --> 00:16:29.100
+And to what effect can we affect them?
+
+00:16:29.100 --> 00:16:36.420
+And it's just an easier way to think about the world.
+
+00:16:36.420 --> 00:16:40.580
+For a long time, Anthropoc had pledged to not release AI models if you can't guarantee
+
+00:16:40.580 --> 00:16:42.900
+proper risk mitigations in advance.
+
+00:16:42.900 --> 00:16:44.860
+But in February, you dropped that pledge.
+
+00:16:44.860 --> 00:16:47.540
+And at the time, your chief science officer said, quote,
+
+00:16:47.540 --> 00:16:49.700
+we didn't really feel with the rapid advance of AI
+
+00:16:49.700 --> 00:16:54.740
+that it made sense for us to make unilateral commitments if competitors are blazing ahead.
+
+00:16:54.740 --> 00:16:57.180
+What does that mean for the way that you're thinking about this now?
+
+00:16:57.180 --> 00:16:59.220
+And what does that mean for the race to the top?
+
+00:16:59.220 --> 00:17:04.060
+Yeah, so this was, we didn't drop all unilateral commitments.
+
+00:17:04.060 --> 00:17:06.140
+We had something called the Responsible Scaling Plan,
+
+00:17:06.140 --> 00:17:07.380
+the RSP.
+
+00:17:07.380 --> 00:17:09.780
+And originally, it was designed around something
+
+00:17:09.780 --> 00:17:13.780
+that said, if models reach a certain threshold of capability,
+
+00:17:13.780 --> 00:17:15.660
+we put certain mitigations in place.
+
+00:17:15.660 --> 00:17:18.220
+It wasn't a general pledge to keep risk low,
+
+00:17:18.220 --> 00:17:21.060
+nor did we drop a general pledge to keep risk low.
+
+00:17:21.060 --> 00:17:23.660
+It was more like there are certain gates,
+
+00:17:23.660 --> 00:17:29.180
+and there are certain safeguards you have to put in place
+
+00:17:29.180 --> 00:17:30.860
+at those gates.
+
+00:17:30.860 --> 00:17:33.540
+We sort of found that prescribing all of that ahead
+
+00:17:33.540 --> 00:17:37.420
+of time, particularly when no other company was doing it,
+
+00:17:37.420 --> 00:17:41.420
+led to situations where it was hard to guess ahead of time
+
+00:17:41.420 --> 00:17:43.420
+what the right safeguards were.
+
+00:17:43.420 --> 00:17:47.020
+And so we replaced this with something we called roadmaps
+
+00:17:47.020 --> 00:17:48.300
+and risk reports.
+
+00:17:48.300 --> 00:17:49.180
+That was our new RSP.
+
+00:17:49.180 --> 00:17:49.980
+We didn't drop it.
+
+00:17:49.980 --> 00:17:52.180
+We changed the form of the pledge.
+
+00:17:52.180 --> 00:17:55.060
+And the pledge was changed to basically, we're actually
+
+00:17:55.060 --> 00:17:58.940
+putting out a risk report today, or it'll be a week ago
+
+00:17:58.940 --> 00:18:01.860
+when this thing airs, that just lays out
+
+00:18:01.860 --> 00:18:03.300
+what is the level of risk?
+
+00:18:03.300 --> 00:18:04.940
+What are the risks we've accepted?
+
+00:18:04.940 --> 00:18:06.340
+And what are the risks we stopped?
+
+00:18:06.340 --> 00:18:10.660
+So instead of thinking of it in terms of dropping a pledge,
+
+00:18:10.660 --> 00:18:14.540
+we've turned this into a kind of transparency
+
+00:18:14.540 --> 00:18:16.300
+and public accountability exercise,
+
+00:18:16.300 --> 00:18:18.420
+instead of a gating exercise.
+
+00:18:18.420 --> 00:18:21.660
+And I would like to go back to the gating exercise
+
+00:18:21.660 --> 00:18:23.620
+at an industry-wide level.
+
+00:18:23.620 --> 00:18:27.660
+And in my recent Pacing the Frontier essay,
+
+00:18:27.660 --> 00:18:29.700
+I laid out some forms of that gaining
+
+00:18:29.700 --> 00:18:32.220
+that could apply to everyone, and that, you know,
+
+00:18:32.220 --> 00:18:35.700
+therefore would put us in a position where, you know,
+
+00:18:35.700 --> 00:18:37.740
+kind of everyone pays the same price.
+
+00:18:37.740 --> 00:18:40.580
+Because some things impose a very high price
+
+00:18:40.580 --> 00:18:42.300
+if no one else is paying them.
+
+00:18:42.300 --> 00:18:45.060
+And so we just want everyone to pay this price.
+
+00:18:45.060 --> 00:18:47.140
+And I actually think there's a good chance
+
+00:18:47.140 --> 00:18:49.900
+that in the next three months or the next six months,
+
+00:18:49.900 --> 00:18:52.140
+Something like this is established everywhere.
+
+00:18:52.140 --> 00:18:54.320
+And I think that would be very good.
+
+00:18:54.320 --> 00:18:56.340
+You've used various AI safety levels.
+
+00:18:56.340 --> 00:18:58.380
+You've used the responsible scaling plan.
+
+00:18:58.380 --> 00:19:00.660
+What seems consistent is, hey,
+
+00:19:00.660 --> 00:19:02.980
+we're on this exponential curve.
+
+00:19:02.980 --> 00:19:05.500
+There are key moments in model releases,
+
+00:19:05.500 --> 00:19:06.740
+but there are also key moments
+
+00:19:06.740 --> 00:19:09.820
+in societal inflection points and usage.
+
+00:19:09.820 --> 00:19:11.380
+One of my other frustrations maybe is,
+
+00:19:11.380 --> 00:19:13.180
+it feels like there are people who know
+
+00:19:13.180 --> 00:19:15.940
+where we really are now and the rest of us.
+
+00:19:15.940 --> 00:19:18.660
+Like how would you position us on that chart right now?
+
+00:19:18.660 --> 00:19:22.700
+Yeah, so I mean, I think we're pretty close to the models
+
+00:19:22.700 --> 00:19:25.060
+being really, really good at everything.
+
+00:19:25.060 --> 00:19:28.980
+We're not there yet, and the frontier is kind of uneven.
+
+00:19:28.980 --> 00:19:33.900
+We've gone ahead most quickly in areas like coding,
+
+00:19:33.900 --> 00:19:37.140
+and in areas like math, and in areas
+
+00:19:37.140 --> 00:19:39.380
+like quantitative analysis.
+
+00:19:39.380 --> 00:19:41.180
+There are kind of areas where you can, you know,
+
+00:19:41.180 --> 00:19:43.860
+they're objective and verifiable.
+
+00:19:43.860 --> 00:19:46.020
+But areas that are less verifiable
+
+00:19:46.020 --> 00:19:52.100
+improving just as quickly, but they're a year or two behind the curve.
+
+00:19:52.100 --> 00:19:55.300
+In the next year, we're going to get to the point where the models are going to be really,
+
+00:19:55.300 --> 00:19:58.700
+really strong across the sciences, right?
+
+00:19:58.700 --> 00:20:01.660
+Not just math and computer science, but everywhere.
+
+00:20:01.660 --> 00:20:06.420
+And biology, which we're going to talk about, is really central to that.
+
+00:20:06.420 --> 00:20:08.100
+That's the area I have the most passion about.
+
+00:20:08.100 --> 00:20:10.800
+That's why I entered the field in the first place.
+
+00:20:10.800 --> 00:20:18.000
+I think people are going to be stunned by what the models are able to do in biology,
+
+00:20:18.000 --> 00:20:22.480
+similar to how they were stunned by what the models could do in math and coding and
+
+00:20:22.480 --> 00:20:25.120
+how much better they got in so little time.
+
+00:20:25.120 --> 00:20:31.880
+Other areas like applied physics, like for making solar cells, energy materials, semiconductor
+
+00:20:31.880 --> 00:20:36.880
+and chip design, the quality there I think is also going to be great.
+
+00:20:36.880 --> 00:20:43.680
+So we're on the steep part of the exponential now, and we've reached superhuman ability
+
+00:20:43.680 --> 00:20:47.440
+in a few areas, and we're about to reach in a number of other areas.
+
+00:20:47.440 --> 00:20:51.120
+So let's talk about those areas right now, and then we'll play them out a little.
+
+00:20:51.120 --> 00:20:54.960
+Let's talk about the ways people are going to be stunned in biology.
+
+00:20:54.960 --> 00:20:57.560
+Could you tell me about genome gazing?
+
+00:20:57.560 --> 00:20:58.920
+What is it, and how does it work?
+
+00:20:58.920 --> 00:20:59.920
+Yes.
+
+00:20:59.920 --> 00:21:00.920
+So this is a super interesting.
+
+00:21:00.920 --> 00:21:04.000
+I didn't anticipate this at all in advance, but I have a team that's smarter than
+
+00:21:04.000 --> 00:21:05.000
+I am.
+
+00:21:05.000 --> 00:21:07.400
+Maybe go back to the 1990s for the first time
+
+00:21:07.400 --> 00:21:09.520
+when the human genome was sequenced.
+
+00:21:09.520 --> 00:21:11.880
+And of course, it was this incredible discovery
+
+00:21:11.880 --> 00:21:13.640
+for science, you found everything.
+
+00:21:13.640 --> 00:21:16.000
+And of course, then we sequenced genomes of all kinds
+
+00:21:16.000 --> 00:21:17.760
+of other animals as well.
+
+00:21:17.760 --> 00:21:20.960
+There's a little bit of complexity to it where,
+
+00:21:20.960 --> 00:21:23.000
+I don't know, let's say you wanna trace
+
+00:21:23.000 --> 00:21:26.800
+just the evolutionary ancestry of a particular gene
+
+00:21:26.800 --> 00:21:27.720
+or how things evolved.
+
+00:21:27.720 --> 00:21:31.120
+Or you wanna understand the function of various genes
+
+00:21:31.120 --> 00:21:34.480
+or how it complexes with, how it builds proteins,
+
+00:21:34.480 --> 00:21:36.520
+how they complex with other proteins.
+
+00:21:36.520 --> 00:21:42.160
+There's a combination of a massive amount of information
+
+00:21:42.160 --> 00:21:46.000
+you have to look through and requiring human judgment.
+
+00:21:46.000 --> 00:21:47.880
+You can use these.
+
+00:21:47.880 --> 00:21:50.200
+There are all kinds of tools we've had for decades.
+
+00:21:50.200 --> 00:21:53.120
+Like if I want to measure homology or genome
+
+00:21:53.120 --> 00:21:55.320
+alignment or something, I can run
+
+00:21:55.320 --> 00:21:57.280
+all kinds of automated algorithms.
+
+00:21:57.280 --> 00:21:59.600
+But at the end of the day, there's
+
+00:21:59.600 --> 00:22:06.840
+this inherently intelligence laden, human judgment laden task, which is like, boy, humans are
+
+00:22:06.840 --> 00:22:11.840
+not that good at like looking at base perish or sequences of amino acids and understanding
+
+00:22:11.840 --> 00:22:16.360
+how they work or connecting them to some needle in a haystack that some other thing I saw
+
+00:22:16.360 --> 00:22:18.160
+in some other organism.
+
+00:22:18.160 --> 00:22:23.360
+And you know, you look at things like CRISPR where connections are drawn between things
+
+00:22:23.360 --> 00:22:26.640
+that could have been drawn decades before.
+
+00:22:26.640 --> 00:22:32.380
+You know, it's almost like we don't know anything about making cars and we stumble upon like
+
+00:22:32.380 --> 00:22:37.560
+an auto body shop with a bunch of old parts.
+
+00:22:37.560 --> 00:22:42.920
+And we're like a kid playing around trying to assemble them into something we can use
+
+00:22:42.920 --> 00:22:45.340
+and something we can actually drive.
+
+00:22:45.340 --> 00:22:46.340
+And it's super complex.
+
+00:22:46.340 --> 00:22:48.900
+We don't understand it very well.
+
+00:22:48.900 --> 00:22:54.260
+And so we try to find things, but they're a tiny fraction of what there is to be
+
+00:22:54.260 --> 00:22:55.260
+found.
+
+00:22:55.260 --> 00:23:00.220
+with CRISPR. You know, I just remember Feng Zeng was one of the inventors of CRISPR, you
+
+00:23:00.220 --> 00:23:04.180
+know, telling the story where he said, you know, I was working on gene editing and, you
+
+00:23:04.180 --> 00:23:08.740
+know, they had these seminars and so I went to this seminar on like, you know, the bacterial
+
+00:23:08.740 --> 00:23:13.620
+innate immune system, which you would think would have nothing to do with genome editing.
+
+00:23:13.620 --> 00:23:17.620
+And he heard about the system that had been known for, you know, decades, this
+
+00:23:17.620 --> 00:23:22.100
+whole CRISPR-Cas9 system that's like, oh, this is how bacteria defend themselves.
+
+00:23:22.100 --> 00:23:27.160
+It's how bacteria defend themselves, but the way in which they defend themselves is by cutting up genes and and
+
+00:23:27.940 --> 00:23:33.380
+Substituting something else and and and so he looked at this and he said wow that that sounds like something useful to me
+
+00:23:33.820 --> 00:23:36.580
+and he put these two things together and
+
+00:23:37.700 --> 00:23:41.100
+It takes a genius to do that, right?
+
+00:23:41.100 --> 00:23:46.580
+That that was a Nobel Prize winning discovery that you know and you know there were of course many parts to you know
+
+00:23:46.580 --> 00:23:53.080
+It's Jennifer Doudna and many people involved in CRISPR, but each had one of these sort of genius-related discoveries.
+
+00:23:53.080 --> 00:24:02.580
+But if you look at the entire genome and the entire evolutionary tree and all the parts of, you know, structural and molecular biology that are involved in it,
+
+00:24:02.580 --> 00:24:07.580
+we've only found a tiny fraction of what can be found. And so, enter clod.
+
+00:24:07.580 --> 00:24:13.580
+Clod is now good enough that you can put it through and it finds all these things.
+
+00:24:13.580 --> 00:24:20.260
+As often happened in previous areas, like with math or with coding, the models, they're
+
+00:24:20.260 --> 00:24:24.860
+basically terrible when you start and they get good enough to find one thing that's like
+
+00:24:24.860 --> 00:24:25.860
+not too interesting.
+
+00:24:25.860 --> 00:24:29.540
+And then they get one good enough to find one or two things that are kind of interesting.
+
+00:24:29.540 --> 00:24:33.460
+And they reach an inflection point where they found hundreds or thousands of things
+
+00:24:33.460 --> 00:24:36.340
+that are super, super interesting.
+
+00:24:36.340 --> 00:24:40.020
+And so one of the early things we found is, and this we've already talked about
+
+00:24:40.020 --> 00:24:45.860
+publicly before. There's something called the vault protein. It's basically, I think
+
+00:24:45.860 --> 00:24:49.820
+it's 78, I don't know if I have the number right, copies of the same protein that kind
+
+00:24:49.820 --> 00:24:55.980
+of, they form like a structure that's shaped like a vault, like a spherical vault that's
+
+00:24:55.980 --> 00:25:00.100
+clearly meant to contain some material and transport it probably in and out of the
+
+00:25:00.100 --> 00:25:08.580
+cell. And we had been aware, science had been aware of vault proteins only in
+
+00:25:08.580 --> 00:25:13.900
+eukaryotic organisms, right? Only in higher organisms. But a lot of the experiments are
+
+00:25:13.900 --> 00:25:18.060
+done on prokaryotic organisms. You can get a faster generation time. You can actually
+
+00:25:18.060 --> 00:25:22.060
+do science on them much more quickly. People have been looking at them, prokaryotic genomes
+
+00:25:22.060 --> 00:25:25.820
+are not that big. There's a lot of them, but they're not that big. And so, Claude
+
+00:25:25.820 --> 00:25:33.660
+was able to just search through. And again, no simple algorithm that's not in AI can
+
+00:25:33.660 --> 00:25:38.380
+tell what you're looking for. You know, yeah, you might be looking for high homology to
+
+00:25:38.380 --> 00:25:44.020
+a certain sequence. You might be, you know, you might be looking for certain patterns
+
+00:25:44.020 --> 00:25:48.660
+or motifs, but there's a fuzziness to it all. You really would have to have a human
+
+00:25:48.660 --> 00:25:52.660
+look through it, and that's hard to do. So, Claude can do it much faster. And Claude
+
+00:25:52.660 --> 00:25:56.660
+looked through and Claude found, I think it's something like we're up to eight or
+
+00:25:56.660 --> 00:26:03.640
+nine examples of the vault protein in prokaryotic organisms. Another one. So, sharks,
+
+00:26:03.640 --> 00:26:05.520
+have a very strong sense of smell.
+
+00:26:05.520 --> 00:26:07.520
+I didn't know the biology behind this at all.
+
+00:26:07.520 --> 00:26:10.840
+There was a mystery, which was that apparently,
+
+00:26:10.840 --> 00:26:12.880
+the number of olfactory receptors
+
+00:26:12.880 --> 00:26:16.880
+that were known in sharks was smaller and less numerous
+
+00:26:16.880 --> 00:26:19.080
+than it was for many other organisms.
+
+00:26:19.080 --> 00:26:21.040
+So there's this mystery, sharks have a very good sense
+
+00:26:21.040 --> 00:26:22.360
+of smell, but if you look at, you know,
+
+00:26:22.360 --> 00:26:26.280
+do they have the biological hardware to implement that,
+
+00:26:26.280 --> 00:26:28.120
+we don't seem to have found it.
+
+00:26:28.120 --> 00:26:31.800
+And then Claude came across and found this plethora
+
+00:26:31.800 --> 00:26:36.760
+of completely different types of receptors that were unknown and says, wow, sharks have
+
+00:26:36.760 --> 00:26:39.560
+a bunch of these and we don't see them anywhere else.
+
+00:26:39.560 --> 00:26:46.020
+We haven't validated it experimentally yet, but that's a very strong hypothesis for why
+
+00:26:46.020 --> 00:26:50.360
+sharks have such a strong sense of smell.
+
+00:26:50.360 --> 00:26:56.760
+We have found examples of proteins being assembled without genes.
+
+00:26:56.760 --> 00:27:00.400
+So the central dog with molecular biology is you have DNA.
+
+00:27:00.400 --> 00:27:05.000
+DNA is made into messenger RNA, messenger RNA is copied into proteins.
+
+00:27:05.000 --> 00:27:10.260
+It turns out in some organisms, and Claude was able to kind of piece this together by
+
+00:27:10.260 --> 00:27:13.720
+looking through genomes, that doesn't happen.
+
+00:27:13.720 --> 00:27:18.760
+Little pieces of RNA are kind of assembled from different places, from like little
+
+00:27:18.760 --> 00:27:23.080
+snippets of DNA just get transcribed into RNA, and then they all come together.
+
+00:27:23.080 --> 00:27:29.000
+Then by some machinery, I don't know the details, that gets assembled into
+
+00:27:29.000 --> 00:27:31.040
+that gets stumbled into protein.
+
+00:27:31.040 --> 00:27:36.360
+So, there's all of these kind of strange things.
+
+00:27:36.360 --> 00:27:38.840
+And one thing I should say about the genome-gazing
+
+00:27:38.840 --> 00:27:42.080
+is it occupies a very strange position
+
+00:27:42.080 --> 00:27:46.760
+in almost like the process and lexicon of science,
+
+00:27:46.760 --> 00:27:50.880
+which is that normally you have a hypothesis
+
+00:27:50.880 --> 00:27:54.840
+and you might do something computationally
+
+00:27:54.840 --> 00:27:56.320
+or look it up and that strengthens the hypothesis,
+
+00:27:56.320 --> 00:27:58.440
+but then you actually need to do tests,
+
+00:27:58.440 --> 00:28:00.000
+You need to do experiments.
+
+00:28:00.000 --> 00:28:02.320
+And man, something's either over the bar or it's not.
+
+00:28:02.320 --> 00:28:04.200
+You're claiming to discover or you're not.
+
+00:28:04.200 --> 00:28:06.960
+And if you claim a discovery and it's not there, boy, that's bad.
+
+00:28:06.960 --> 00:28:09.480
+This has put us in an interesting position
+
+00:28:09.480 --> 00:28:13.040
+where we have thousands of things
+
+00:28:13.040 --> 00:28:17.320
+that Claude pretty strongly suspects to be true
+
+00:28:17.320 --> 00:28:19.040
+just by looking through the genome.
+
+00:28:19.040 --> 00:28:21.400
+That's like, that looks like a very suspicious signature.
+
+00:28:21.400 --> 00:28:23.680
+Firstly, things like the vault protein.
+
+00:28:23.680 --> 00:28:25.840
+And yet, we don't have the experimental resources
+
+00:28:25.840 --> 00:28:27.200
+to validate them.
+
+00:28:27.200 --> 00:28:34.280
+When we do validate them, we found the latest versions of Claude have a likelihood of successful
+
+00:28:34.280 --> 00:28:39.000
+validation of like 75 or 80%, which is pretty damn high.
+
+00:28:39.000 --> 00:28:41.920
+So these things are in this interesting position.
+
+00:28:41.920 --> 00:28:48.880
+They're not verified to be true, but statistically speaking, they're pretty strong guesses.
+
+00:28:48.880 --> 00:28:51.440
+And we now have thousands of these.
+
+00:28:51.440 --> 00:28:56.120
+And what we're releasing as part of the release we're doing next week is a few hundred
+
+00:28:56.120 --> 00:28:58.280
+of the strongest ones.
+
+00:28:58.280 --> 00:29:02.920
+And we leave it to the scientific community to judge, but it's an interesting thing because
+
+00:29:02.920 --> 00:29:05.120
+we're not claiming these are discoveries.
+
+00:29:05.120 --> 00:29:06.960
+These are not scientific papers.
+
+00:29:06.960 --> 00:29:10.200
+They wouldn't pass a standard of peer review.
+
+00:29:10.200 --> 00:29:13.280
+But they're not random speculation either.
+
+00:29:13.280 --> 00:29:16.480
+They're a bit like conjectures in math.
+
+00:29:16.480 --> 00:29:22.200
+And so this genome gazing turns out to be this new tool to discover all these
+
+00:29:22.200 --> 00:29:28.360
+results just waiting for experimental validation, some of which we believe are quite significant.
+
+00:29:28.360 --> 00:29:30.560
+And so, that's genome gazing.
+
+00:29:30.560 --> 00:29:34.880
+I can talk a little about how we're releasing it and what we're doing, but that's the basic
+
+00:29:34.880 --> 00:29:35.880
+idea.
+
+00:29:35.880 --> 00:29:39.560
+So I should interpret this as anthropic passing the baton to some degree.
+
+00:29:39.560 --> 00:29:43.480
+This is, we have all these hypotheses, these conjectures, we are offering them
+
+00:29:43.480 --> 00:29:48.400
+to the scientific community and our hope is that they take them and they run with
+
+00:29:48.400 --> 00:29:50.560
+them and they either prove or disprove them.
+
+00:29:50.560 --> 00:29:51.560
+That is the goal here.
+
+00:29:51.560 --> 00:29:55.640
+We don't want scientific credit for these ideas.
+
+00:29:55.640 --> 00:29:57.120
+We're doing this.
+
+00:29:57.120 --> 00:29:59.920
+I don't need to have a career as a scientist.
+
+00:29:59.920 --> 00:30:02.440
+People working here don't need to have careers as scientists.
+
+00:30:02.440 --> 00:30:06.080
+We're trying to just abstractly advance knowledge here.
+
+00:30:06.080 --> 00:30:08.600
+So these don't need to be nature papers where
+
+00:30:08.600 --> 00:30:10.360
+we're authors on them.
+
+00:30:10.360 --> 00:30:12.040
+And we're not claiming that we've
+
+00:30:12.040 --> 00:30:14.440
+done enough to establish that credit.
+
+00:30:14.440 --> 00:30:17.960
+We just have a bunch of things
+
+00:30:17.960 --> 00:30:21.400
+that we suspect are probably true.
+
+00:30:21.400 --> 00:30:27.160
+but can't prove to the standards that need to go through scientific review.
+
+00:30:27.160 --> 00:30:34.600
+But we think that folks with expertise in the appropriate areas and with the appropriate
+
+00:30:34.600 --> 00:30:41.000
+lab equipment and lab throughput can verify these things and can also take them further.
+
+00:30:41.000 --> 00:30:47.000
+What we're doing is we basically have a website where we describe all the documentation
+
+00:30:47.000 --> 00:30:51.900
+that we've made with Claude, that leads Claude to suspect that these things are probably
+
+00:30:51.900 --> 00:30:54.920
+true, or many of them are true.
+
+00:30:54.920 --> 00:30:58.360
+And we basically say, basically anyone have at it.
+
+00:30:58.360 --> 00:31:05.040
+And we're pairing that with a grant program where we offer $100 million.
+
+00:31:05.040 --> 00:31:09.040
+So it's going to take us a while to spin up this grant program.
+
+00:31:09.040 --> 00:31:14.760
+But we are basically aiming to give out $100 million of grants to prove out some
+
+00:31:14.760 --> 00:31:16.440
+of these hypotheses.
+
+00:31:16.440 --> 00:31:18.640
+And the credit goes to the scientists who are proving it.
+
+00:31:18.640 --> 00:31:21.000
+The lab can write the paper in nature.
+
+00:31:21.000 --> 00:31:24.000
+All they have to do is one line in the paper somewhere they have to say, they have to
+
+00:31:24.000 --> 00:31:25.360
+link to the Claude conjecture.
+
+00:31:25.360 --> 00:31:26.360
+That's all.
+
+00:31:26.360 --> 00:31:30.840
+Our hope is just that this is a new way of doing science and that there's a complementary
+
+00:31:30.840 --> 00:31:38.160
+role that AI, that Claude has here and that human scientists have.
+
+00:31:38.160 --> 00:31:42.620
+And we don't know if the form of collaboration or the form of complementarity that we're
+
+00:31:42.620 --> 00:31:48.220
+laying out is necessarily the right one. We have to experiment. But I think we've found
+
+00:31:48.220 --> 00:31:54.620
+something extraordinary. We've found an extraordinary way of doing science and we want to try it
+
+00:31:54.620 --> 00:31:59.860
+out and iterate on it and see if we can make science more efficient overall and progress
+
+00:31:59.860 --> 00:32:00.860
+faster.
+
+00:32:00.860 --> 00:32:04.660
+Obviously, in preparing for this interview, I've learned a lot about your backstory and
+
+00:32:04.660 --> 00:32:08.020
+why you do what you do. I know that you have a very strong personal connection to
+
+00:32:08.020 --> 00:32:12.260
+health. Could you tell that story and potentially how it motivates what you're doing right
+
+00:32:12.260 --> 00:32:13.260
+You know?
+
+00:32:13.260 --> 00:32:15.260
+Yeah.
+
+00:32:15.260 --> 00:32:18.320
+So, you know, my father was sick for many years.
+
+00:32:18.320 --> 00:32:26.940
+He had a combination of a mysterious circulatory condition and only discovered later, he had
+
+00:32:26.940 --> 00:32:32.300
+hepatitis C, which was a form of hepatitis only discovered in, I think, only characterized
+
+00:32:32.300 --> 00:32:34.100
+in 1991, something like that.
+
+00:32:34.100 --> 00:32:39.540
+The treatments available at the time were very heavy inside effects and had maybe,
+
+00:32:39.540 --> 00:32:47.700
+know, like a 50% success rate of eradicating the virus. And, you know, at the time we understood
+
+00:32:47.700 --> 00:32:54.260
+what he had, you know, he was already too sick to be a good candidate for those treatments.
+
+00:32:54.980 --> 00:33:01.300
+Within, you know, within a few years after he died, he died in 2007, a new generation of
+
+00:33:01.300 --> 00:33:06.420
+treatments came out where the success rate went up to, you know, something like 90-95%.
+
+00:33:06.420 --> 00:33:11.740
+percent, the duration of treatment went down from something like 26 weeks to something
+
+00:33:11.740 --> 00:33:13.520
+like 8 or 12 weeks.
+
+00:33:13.520 --> 00:33:16.020
+The side effects went down along with it.
+
+00:33:16.020 --> 00:33:22.500
+Who knows, but probably the new generation of treatments would have worked for him.
+
+00:33:22.500 --> 00:33:27.300
+That experience, and I could see that those new treatments were already being tested,
+
+00:33:27.300 --> 00:33:31.780
+were already in the pipeline when he died, really brought it home to me in human terms
+
+00:33:31.780 --> 00:33:35.740
+of, wow, the pace at which this progress happens.
+
+00:33:35.740 --> 00:33:43.460
+is super important, isn't it? It really matters exactly when these things are developed and
+
+00:33:43.460 --> 00:33:51.340
+that they're safe, that they have good safety profiles, that clinical trials are run quickly
+
+00:33:51.340 --> 00:33:56.180
+enough to make this work, that the whole process is run in the right way and that we understand
+
+00:33:56.180 --> 00:34:01.060
+basic biology better. And so that really had a deep effect on me and was one of
+
+00:34:01.060 --> 00:34:06.420
+of the things that, you know, cause me to go first into biology and then in AI.
+
+00:34:06.420 --> 00:34:12.860
+I think this really gets at one of the biggest themes that struck me in thinking about this,
+
+00:34:12.860 --> 00:34:18.220
+which is how you decide what should go out into the world and what should not.
+
+00:34:18.220 --> 00:34:24.340
+I mean, I think hypothetically or maybe not so hypothetically, let's say you are
+
+00:34:24.340 --> 00:34:29.580
+building a better model that you know can lead to potentially X live saved with Y
+
+00:34:29.580 --> 00:34:32.980
+buy a research if you release it.
+
+00:34:32.980 --> 00:34:40.600
+But Z increased risk that someone builds some kind of bio weapon if you do that.
+
+00:34:40.600 --> 00:34:46.500
+Right now you're the one lying in bed at night thinking about that.
+
+00:34:46.500 --> 00:34:50.460
+And I just found myself imagining what that would be like.
+
+00:34:50.460 --> 00:34:55.060
+How do you begin to decide what you should put out into the world and what you should
+
+00:34:55.060 --> 00:34:56.060
+not?
+
+00:34:56.060 --> 00:34:57.940
+So, a couple of thoughts on that.
+
+00:34:57.940 --> 00:35:06.060
+I mean, first, I think in general, we're guided by a sense of wanting to address the
+
+00:35:06.060 --> 00:35:07.060
+risks first.
+
+00:35:07.060 --> 00:35:09.980
+If something is not safe, we don't want to put it out.
+
+00:35:09.980 --> 00:35:12.380
+Medicines operate in the same way as well.
+
+00:35:12.380 --> 00:35:20.340
+If something has a bad profile of safety, if it's kind of, again, rolling the dice
+
+00:35:20.340 --> 00:35:25.140
+and you might kill someone, you might save them, generally, medicine takes a dim view
+
+00:35:25.140 --> 00:35:27.180
+towards things like that.
+
+00:35:27.180 --> 00:35:32.380
+too dim of you, but it definitely takes a dim view. I think we adopt that general attitude
+
+00:35:33.180 --> 00:35:36.860
+as well, but that's at the level of the abstract. There's still a lot of
+
+00:35:37.500 --> 00:35:45.740
+kind of concrete trade-offs to be made. I agree. It's very difficult. I'm presented with decisions
+
+00:35:45.740 --> 00:35:52.060
+every day. There's all this stuff around cryptography, and I can't get into the
+
+00:35:52.060 --> 00:35:57.260
+the details of cryptography for obvious reasons. But there's a question of how much cryptography
+
+00:35:57.260 --> 00:36:02.760
+research do you do? And if you don't do it, are you just putting your head in the sand
+
+00:36:02.760 --> 00:36:07.400
+and then it comes out in some openly available model where it just breaks everything all
+
+00:36:07.400 --> 00:36:12.620
+at once and people have zero time to respond and there's a hack-pocalypse. But if you
+
+00:36:12.620 --> 00:36:18.180
+do do it, then you yourself become a security risk and are you keeping it secure enough?
+
+00:36:18.180 --> 00:36:22.780
+And if you give it only to the NSA, that can be bad.
+
+00:36:22.780 --> 00:36:25.020
+If you just release it to everyone,
+
+00:36:25.020 --> 00:36:27.120
+that can be irresponsible in a different way.
+
+00:36:27.120 --> 00:36:30.220
+If you try to release it in stages, what are the stages
+
+00:36:30.220 --> 00:36:33.100
+and how long do they take and who do you show it to first?
+
+00:36:33.100 --> 00:36:34.700
+So it puts you in a position where
+
+00:36:34.700 --> 00:36:39.380
+you have to make these very difficult decisions.
+
+00:36:39.380 --> 00:36:42.300
+And we just make them as best we can,
+
+00:36:42.300 --> 00:36:43.780
+but I always find it difficult.
+
+00:36:43.780 --> 00:36:45.820
+Like, I don't want to make the wrong decision
+
+00:36:45.820 --> 00:36:50.180
+and have been responsible for a terrible thing happening.
+
+00:36:50.180 --> 00:36:54.060
+And my deeper reflection on it is, at the end of the day,
+
+00:36:54.060 --> 00:36:56.220
+I think many of these decisions should be made
+
+00:36:56.220 --> 00:36:57.220
+by the government.
+
+00:36:57.220 --> 00:37:00.100
+Like, it should be made by people who sign up
+
+00:37:00.100 --> 00:37:01.940
+to make decisions on behalf of society,
+
+00:37:01.940 --> 00:37:03.780
+not just on behalf of one company.
+
+00:37:03.780 --> 00:37:06.380
+And so that's one reason why we've advocated
+
+00:37:06.380 --> 00:37:11.340
+for appropriate legislative safeguards on the technology,
+
+00:37:11.340 --> 00:37:13.420
+is to put this back in the hands of government
+
+00:37:13.420 --> 00:37:14.780
+instead of companies.
+
+00:37:14.780 --> 00:37:16.420
+But no matter how much we do that,
+
+00:37:16.420 --> 00:37:18.540
+and certainly before we've done that,
+
+00:37:18.540 --> 00:37:20.940
+some of these decisions are still gonna fall in our hands.
+
+00:37:20.940 --> 00:37:24.400
+And I find that troubling, and yet,
+
+00:37:24.400 --> 00:37:26.420
+look, we can only do the best we can.
+
+00:37:26.420 --> 00:37:29.700
+We have to do risk assessment the best we can do it.
+
+00:37:29.700 --> 00:37:31.980
+That's all we can hope for.
+
+00:37:31.980 --> 00:37:35.420
+Yeah, you've been pretty vocal about your discomfort
+
+00:37:35.420 --> 00:37:39.100
+with this level of decision-making and control
+
+00:37:39.100 --> 00:37:41.820
+in the hands of private actors,
+
+00:37:41.820 --> 00:37:43.660
+all hands, including your own.
+
+00:37:43.660 --> 00:37:46.540
+you had this really interesting exchange with Ezra Klein
+
+00:37:46.540 --> 00:37:49.540
+in 2024 where I'm paraphrasing here.
+
+00:37:49.540 --> 00:37:54.260
+You said basically, at some point, as you just said,
+
+00:37:54.260 --> 00:37:55.960
+it might make sense for this not to be
+
+00:37:55.960 --> 00:37:57.560
+in the hands of private actors anymore.
+
+00:37:57.560 --> 00:38:00.500
+And Ezra Klein just said, well, sure,
+
+00:38:00.500 --> 00:38:02.980
+but that sounds a lot like Lord Grant Mechastity,
+
+00:38:02.980 --> 00:38:04.060
+but not yet.
+
+00:38:04.060 --> 00:38:06.780
+And you said, no, no, I mean,
+
+00:38:06.780 --> 00:38:08.540
+yes, Lord Grant Mechastity, but not yet,
+
+00:38:08.540 --> 00:38:10.300
+but not when I'm old and gray.
+
+00:38:10.300 --> 00:38:12.060
+That you were saying, no, no,
+
+00:38:12.060 --> 00:38:16.900
+This is, I'm talking near term, this is, and you said 2025 to 2028.
+
+00:38:17.220 --> 00:38:19.580
+We're now about to be in 2027.
+
+00:38:20.500 --> 00:38:24.060
+Given everything that's happened over the last few years, how has your
+
+00:38:24.060 --> 00:38:25.860
+thinking evolved on that?
+
+00:38:26.280 --> 00:38:26.680
+Yeah.
+
+00:38:26.700 --> 00:38:31.220
+I mean, I think that something like this could be necessary in some form.
+
+00:38:31.220 --> 00:38:34.140
+And indeed I've repeated it many times since then.
+
+00:38:34.140 --> 00:38:38.420
+And those repetitions have grown more, more urgent.
+
+00:38:38.780 --> 00:38:39.260
+Right.
+
+00:38:39.260 --> 00:38:45.100
+You know, I would say I've said many times that there needs to be some kind of government
+
+00:38:45.100 --> 00:38:50.460
+oversight of this technology, but the tricky issue of this, you know, it's like a hot potato,
+
+00:38:50.460 --> 00:38:58.700
+right? It's dangerous in anyone's hands. So, an individual company can abuse this and isn't
+
+00:38:58.700 --> 00:39:02.780
+really in a position to make these decisions. Several companies working together had the
+
+00:39:02.780 --> 00:39:08.460
+same problem. An individual government can abuse the technology. This was about our,
+
+00:39:08.460 --> 00:39:12.780
+you know, our disagreement with the Department of War, where we worried that our models would
+
+00:39:12.780 --> 00:39:18.620
+be misused for mass surveillance and fully autonomous weapons. We don't want a government
+
+00:39:18.620 --> 00:39:27.340
+to form a tyranny based on this very powerful AI. So, you know, if no actor is trustworthy,
+
+00:39:27.980 --> 00:39:33.100
+you kind of need some kind of coalition or some kind of balance. And so I think there has
+
+00:39:33.100 --> 00:39:40.540
+has got to be some kind of balance of responsibilities and checks and balances and balance of power
+
+00:39:40.540 --> 00:39:46.580
+between various different companies and various different governments.
+
+00:39:46.580 --> 00:39:51.060
+And I don't quite know what the architecture looks like, but I think it's time for it
+
+00:39:51.060 --> 00:39:52.060
+soon.
+
+00:39:52.060 --> 00:39:58.540
+Like, again, I don't know, does it just look like regulation and oversight or does
+
+00:39:58.540 --> 00:40:03.500
+Does it look like putting the technology in some deeper way in the hands of governments?
+
+00:40:03.500 --> 00:40:07.920
+I would not be comfortable handing it over, just solely putting it in the hands of any
+
+00:40:07.920 --> 00:40:11.260
+one government any more than that would be comfortable just putting it in the hands
+
+00:40:11.260 --> 00:40:12.260
+of an anthropic.
+
+00:40:12.260 --> 00:40:18.860
+Like those, in many ways, those have somewhat different problems but fundamentally the
+
+00:40:18.860 --> 00:40:19.860
+same problem.
+
+00:40:19.860 --> 00:40:23.660
+There needs to be some kind of mix of legitimate institutions.
+
+00:40:23.660 --> 00:40:25.660
+So I don't know what it looks like.
+
+00:40:25.660 --> 00:40:31.500
+I don't know if it means going to the UN and everyone overseeing.
+
+00:40:31.500 --> 00:40:33.980
+That's kind of a silly thought.
+
+00:40:33.980 --> 00:40:36.960
+The UN includes lots of countries I wouldn't trust at all.
+
+00:40:36.960 --> 00:40:42.780
+But it kind of gets at the difficulty of the problem and the fact that we can't trust
+
+00:40:42.780 --> 00:40:44.620
+anyone after no matter who they are.
+
+00:40:44.620 --> 00:40:48.540
+Yeah, there's a handoff scenario.
+
+00:40:48.540 --> 00:40:51.140
+There's also a loss of control scenario.
+
+00:40:51.140 --> 00:40:55.540
+I do want to talk a little bit about cryptography and what you can share because I think
+
+00:40:55.540 --> 00:40:57.380
+it's going to be on everyone's minds right now.
+
+00:40:57.380 --> 00:41:00.940
+And then I want to get back to more questions about,
+
+00:41:00.940 --> 00:41:05.220
+as we move farther up the exponential curve,
+
+00:41:05.220 --> 00:41:08.060
+I think we get into questions of control
+
+00:41:08.060 --> 00:41:09.420
+that don't just include humans,
+
+00:41:09.420 --> 00:41:12.740
+but also include the AIs themselves itself.
+
+00:41:12.740 --> 00:41:14.340
+And so I want to talk about that.
+
+00:41:14.340 --> 00:41:19.420
+On encryption, there's this huge swirl of news right now.
+
+00:41:19.420 --> 00:41:22.420
+And I think based on my understanding,
+
+00:41:22.420 --> 00:41:24.300
+please correct me if any of this is wrong,
+
+00:41:24.300 --> 00:41:27.380
+is that there are two separate things going on right now.
+
+00:41:27.380 --> 00:41:29.720
+The first is anthropic release an algorithm
+
+00:41:29.720 --> 00:41:32.380
+that has to do with breaking encryption
+
+00:41:32.380 --> 00:41:34.460
+on communications and banking
+
+00:41:34.460 --> 00:41:35.740
+and things that we care about,
+
+00:41:35.740 --> 00:41:36.940
+which is a very scary headline,
+
+00:41:36.940 --> 00:41:39.940
+but the algorithm, I believe,
+
+00:41:39.940 --> 00:41:41.820
+runs on a quantum computer
+
+00:41:41.820 --> 00:41:43.940
+that requires so much compute
+
+00:41:43.940 --> 00:41:45.600
+that our current quantum computers
+
+00:41:45.600 --> 00:41:47.660
+are not capable of actually running it right now
+
+00:41:47.660 --> 00:41:51.980
+and would take a cosmically long time to run still.
+
+00:41:51.980 --> 00:41:53.460
+Have I gotten that part right?
+
+00:41:53.460 --> 00:41:58.460
+It's basically, yeah, it is a break in a particular type
+
+00:41:59.180 --> 00:42:01.260
+of post-quantum cryptography.
+
+00:42:01.260 --> 00:42:02.860
+The kind people are switching to,
+
+00:42:02.860 --> 00:42:04.780
+not the kind that they want to switch to,
+
+00:42:04.780 --> 00:42:06.660
+not the one they use right now.
+
+00:42:06.660 --> 00:42:09.940
+But it is a break that is currently not practical.
+
+00:42:09.940 --> 00:42:12.700
+But it suggests in the longer term
+
+00:42:12.700 --> 00:42:14.660
+that at least some of these algorithms
+
+00:42:15.940 --> 00:42:18.180
+that we thought of as this is stronger
+
+00:42:18.180 --> 00:42:19.700
+and we're gonna switch to,
+
+00:42:19.700 --> 00:42:22.260
+it's kind of a clue that they may not be as strong
+
+00:42:22.260 --> 00:42:23.820
+we thought that they were.
+
+00:42:23.820 --> 00:42:28.380
+Which is why it's confusing to me, at least, watching this from the outside.
+
+00:42:28.380 --> 00:42:34.580
+The second big thing going on is the NSA announces that it got some news from some AI companies
+
+00:42:34.580 --> 00:42:38.380
+that Anthropic and OpenAI have confirmed that it was now you guys.
+
+00:42:38.380 --> 00:42:44.300
+The warnings that they were giving about fixing encryption systems on existing systems
+
+00:42:44.300 --> 00:42:46.140
+are now urgent.
+
+00:42:46.140 --> 00:42:48.900
+And you've also updated the usage policy for CLAWD.
+
+00:42:48.900 --> 00:42:53.460
+You're banning it from helping people find new ways to break widely used encryption systems.
+
+00:42:53.460 --> 00:42:54.760
+Can you tell me what you can?
+
+00:42:54.760 --> 00:42:57.820
+What should I actually be worried about here and what should I not?
+
+00:42:57.820 --> 00:43:10.200
+So what I would say, and I can't be super specific, what I would say is that current
+
+00:43:10.200 --> 00:43:19.160
+encryption systems, you know, it takes so much compute to break them that, you know,
+
+00:43:19.160 --> 00:43:23.240
+you would need a computer the size of a universe to do it in some cases.
+
+00:43:23.240 --> 00:43:27.560
+And so they have kind of like a margin of safety, like you can lose a certain amount
+
+00:43:27.560 --> 00:43:32.400
+of security while these things continue to be secure.
+
+00:43:32.400 --> 00:43:39.360
+And so what I would say is that, you know, the sky isn't falling at least at this
+
+00:43:39.360 --> 00:43:43.560
+moment, like there's nothing that's like everything's broken.
+
+00:43:43.560 --> 00:43:47.920
+But we have seen some things, and I hope
+
+00:43:47.920 --> 00:43:50.800
+and they just told us that they have also seen some things
+
+00:43:50.800 --> 00:43:55.080
+that suggest to us a general trend
+
+00:43:55.080 --> 00:44:02.280
+that some of these codes are not as strong or as difficult
+
+00:44:02.280 --> 00:44:05.760
+to break as we thought before.
+
+00:44:05.760 --> 00:44:12.800
+And in the immediate term, that doesn't really change very much.
+
+00:44:12.800 --> 00:44:16.240
+But you look at it and you say, if we were to continue
+
+00:44:16.240 --> 00:44:21.200
+to make discoveries of this type, if this weren't to one off,
+
+00:44:21.200 --> 00:44:25.960
+then before too long, we would have reason for concern.
+
+00:44:25.960 --> 00:44:28.200
+And so it's looking ahead to the future,
+
+00:44:28.200 --> 00:44:31.440
+saying this isn't an emergency right away.
+
+00:44:31.440 --> 00:44:33.880
+There's not an immediate threat to the public.
+
+00:44:33.880 --> 00:44:37.720
+But we're concerned about the trend of where this is going.
+
+00:44:37.720 --> 00:44:41.160
+And maybe this is all there is to it.
+
+00:44:41.160 --> 00:44:48.240
+And then maybe it's just one thing or two things.
+
+00:44:48.240 --> 00:44:51.480
+But we look at this in any reasonable person
+
+00:44:51.480 --> 00:44:54.320
+would look at it and say, again, there's
+
+00:44:54.320 --> 00:44:56.320
+no reason to panic today.
+
+00:44:56.320 --> 00:44:59.680
+But it suggests some facts about the underlying math
+
+00:44:59.680 --> 00:45:02.480
+that they might not be as secure as we think.
+
+00:45:02.480 --> 00:45:05.520
+and that we, you know, we or someone else
+
+00:45:05.520 --> 00:45:07.720
+could find something in the future
+
+00:45:07.720 --> 00:45:10.020
+that really is an emergency.
+
+00:45:11.480 --> 00:45:14.960
+I think the care with which you're choosing your words
+
+00:45:14.960 --> 00:45:17.480
+is part of a deeper theme for me,
+
+00:45:17.480 --> 00:45:22.480
+which is it feels and it has felt for quite a long time.
+
+00:45:22.560 --> 00:45:24.480
+Like there is a small group of people
+
+00:45:24.480 --> 00:45:28.480
+who know what's really going on and the rest of us don't.
+
+00:45:28.480 --> 00:45:32.240
+And I'm reminded, you know, to hopefully bring
+
+00:45:32.240 --> 00:45:36.120
+a little levity maybe, it feels like that old onion article
+
+00:45:36.120 --> 00:45:39.320
+where the title is, life jackets issued to all Americans
+
+00:45:39.320 --> 00:45:40.320
+for no reason.
+
+00:45:40.320 --> 00:45:43.400
+Like, it feels, it makes me feel like that.
+
+00:45:43.400 --> 00:45:45.920
+It makes me feel like someone is giving me a warning
+
+00:45:45.920 --> 00:45:47.640
+and I do take it very seriously.
+
+00:45:47.640 --> 00:45:48.960
+Please evacuate this area.
+
+00:45:48.960 --> 00:45:51.320
+We have no evidence of a hurricane, but please.
+
+00:45:51.320 --> 00:45:52.160
+This is what it feels like.
+
+00:45:52.160 --> 00:45:53.400
+Please evacuate quickly.
+
+00:45:53.400 --> 00:45:54.240
+Yes.
+
+00:45:54.240 --> 00:46:02.680
+And so my question is, how do you decide what to tell people and how to tell them?
+
+00:46:02.680 --> 00:46:08.400
+So there are a lot of players or stakeholders involved here.
+
+00:46:08.400 --> 00:46:14.800
+There's the government and the intelligence agencies of multiple countries.
+
+00:46:14.800 --> 00:46:16.400
+There's us as a company.
+
+00:46:16.400 --> 00:46:20.560
+There's the other AI companies, our kind of competitors and peers.
+
+00:46:20.560 --> 00:46:26.800
+the folks who implement cybersecurity or implement cryptography. There's the kind of large tech
+
+00:46:26.800 --> 00:46:32.960
+companies and the cloud partners. And change that from cryptography to biology or cybersecurity
+
+00:46:32.960 --> 00:46:38.960
+or any other area. There's this whole ecosystem. And so one of the things I would say is that
+
+00:46:39.520 --> 00:46:44.800
+we're not the only actors in this. And we try to make sure that everyone's interests
+
+00:46:44.800 --> 00:46:53.040
+are considered. We don't want to blindly do what intelligence agencies say, but we also
+
+00:46:53.040 --> 00:46:57.180
+don't want to blindly have a heuristic of, everything should be released to the public
+
+00:46:57.180 --> 00:47:04.880
+right away. I think the extremes here are irresponsible, and it's a matter of what do
+
+00:47:04.880 --> 00:47:12.160
+we do that's in the middle. And again, when government gives guidance, to a certain extent,
+
+00:47:12.160 --> 00:47:14.560
+They know a lot of things we don't.
+
+00:47:14.560 --> 00:47:20.560
+And so we tend to be relatively deferent to that guidance, except when we're worried
+
+00:47:20.560 --> 00:47:25.880
+about some kind of balance of power, where we want to make sure the interests of the
+
+00:47:25.880 --> 00:47:27.720
+public are protected as well.
+
+00:47:27.720 --> 00:47:30.560
+So those are the kinds of things we have to balance.
+
+00:47:30.560 --> 00:47:36.320
+And I think in general, when we can, we try and disclose as much as possible as
+
+00:47:36.320 --> 00:47:37.760
+soon as possible.
+
+00:47:37.760 --> 00:47:43.600
+I think in a lot of these conversations, we have been the player in the ecosystem who
+
+00:47:43.600 --> 00:47:50.920
+has most wanted to tell the public things as quickly as possible because we know that
+
+00:47:50.920 --> 00:47:57.920
+other model developers who are not as responsible, right, the Chinese models, whatever we find,
+
+00:47:57.920 --> 00:47:59.400
+they're going to find it in six months.
+
+00:47:59.400 --> 00:48:01.480
+So we have a clock on how long we can do it.
+
+00:48:01.480 --> 00:48:08.740
+So we've been, I think, more than anyone else, advocates of telling the public more and early.
+
+00:48:08.740 --> 00:48:11.840
+But we can't just say, screw you to every government agency.
+
+00:48:11.840 --> 00:48:16.100
+They know some things that we don't know, and it would be brash for us to do that.
+
+00:48:16.100 --> 00:48:22.000
+So it's always a balance, and we try and find the best point that we can.
+
+00:48:22.000 --> 00:48:27.240
+I think if we speed up along this exponential curve, one of the other key moments right
+
+00:48:27.240 --> 00:48:29.920
+now is obviously in math.
+
+00:48:29.920 --> 00:48:34.440
+It feels like we're moving, as you said, very quickly up the steep part of this curve now.
+
+00:48:34.440 --> 00:48:35.440
+Yes.
+
+00:48:35.440 --> 00:48:42.080
+And one of the moments that I think is coming is what people would call recursive self-improvement
+
+00:48:42.080 --> 00:48:45.320
+or full RSI, if you think about RSI as a spectrum.
+
+00:48:45.320 --> 00:48:52.080
+I think that means when an AI model is improving itself by itself, what are the moments that
+
+00:48:52.080 --> 00:48:57.260
+I should look for to know when we've hit true RSI?
+
+00:48:57.260 --> 00:49:01.780
+And then beyond that, I also want to talk about the moment that I've heard people call the
+
+00:49:01.780 --> 00:49:08.220
+singularity, which I think means the moment when we hit both true RSI, an AI that can improve
+
+00:49:08.220 --> 00:49:14.900
+itself by itself, and also at the same time, AGI, which is an AI that is better than humans
+
+00:49:14.900 --> 00:49:16.300
+at most things.
+
+00:49:16.300 --> 00:49:23.220
+Could you speed us up the exponential curve here and tell me not what are the definitions
+
+00:49:23.220 --> 00:49:27.100
+of those things, but what should I look for in the news in the future?
+
+00:49:27.100 --> 00:49:30.140
+How do I know what are the criteria when we've hit those things?
+
+00:49:30.140 --> 00:49:31.140
+So a few points.
+
+00:49:31.140 --> 00:49:33.420
+One, I mean, I think none of these are points in time.
+
+00:49:33.420 --> 00:49:35.180
+They're all processes.
+
+00:49:35.180 --> 00:49:42.460
+So RSI or helping models to improve models, some of that has been happening since the
+
+00:49:42.460 --> 00:49:45.300
+models learned to code a few years ago.
+
+00:49:45.300 --> 00:49:50.820
+You naturally take the models that can learn to code and apply them to our own
+
+00:49:50.820 --> 00:49:51.820
+work.
+
+00:49:51.820 --> 00:49:57.640
+and RSI is just any use of anthropic models by anthropic.
+
+00:49:57.640 --> 00:50:03.760
+It's just that the magnitude of it, the speed of it, snowballs over time.
+
+00:50:03.760 --> 00:50:08.240
+It's a snowball, gathers more snow, and as it gathers more snow, it becomes heavier and
+
+00:50:08.240 --> 00:50:11.920
+gathers more momentum, and so it rolls down faster.
+
+00:50:11.920 --> 00:50:15.280
+There's no one privileged point along it.
+
+00:50:15.280 --> 00:50:19.720
+But I think a point I've thought in terms of, and particularly thought in terms of
+
+00:50:19.720 --> 00:50:27.280
+as something we don't want to do. A place where we would stop or slow down very aggressively
+
+00:50:27.280 --> 00:50:34.920
+is when an AI model is fully autonomously controlling the process of building the next
+
+00:50:34.920 --> 00:50:40.960
+AI model. Like I could imagine I have model, I have V5 of my model and I use it to make
+
+00:50:40.960 --> 00:50:47.760
+V6 and then V6 makes V7 and out pops V15 at 10 iterations of that process. And I
+
+00:50:47.760 --> 00:50:52.000
+I don't have a clue how V15 works or how it was made,
+
+00:50:52.000 --> 00:50:54.520
+because it was made by 10 iterations of machines.
+
+00:50:54.520 --> 00:50:56.320
+I think that's something we don't want to do.
+
+00:50:56.320 --> 00:51:00.520
+I think that's a process that we want to stop.
+
+00:51:00.520 --> 00:51:04.720
+And so many of the things that I said in my Pacing the Frontier
+
+00:51:04.720 --> 00:51:09.280
+letter were about how to stop that process.
+
+00:51:09.280 --> 00:51:11.000
+And so we've already implemented
+
+00:51:11.000 --> 00:51:15.680
+this sort of 14-day lag, where when you make a new model,
+
+00:51:15.680 --> 00:51:18.120
+You can't use it to make the next model for 14 days.
+
+00:51:18.120 --> 00:51:21.440
+So the idea is it prevents this process
+
+00:51:21.440 --> 00:51:22.640
+from spinning out of control.
+
+00:51:22.640 --> 00:51:26.080
+It imposes almost like a control rod
+
+00:51:26.080 --> 00:51:28.220
+for a nuclear reaction, where it's like,
+
+00:51:28.220 --> 00:51:29.880
+we don't want this thing to blow up.
+
+00:51:29.880 --> 00:51:32.680
+We want it to generate energy, but in a controlled way
+
+00:51:32.680 --> 00:51:35.280
+that doesn't go too fast.
+
+00:51:35.280 --> 00:51:37.400
+And we might increase that lag over time.
+
+00:51:37.400 --> 00:51:42.160
+And there are bills in California and other states
+
+00:51:42.160 --> 00:51:44.200
+that propose to impose this lag,
+
+00:51:44.200 --> 00:51:48.240
+and we feel relatively favorably about some of these bills.
+
+00:51:48.240 --> 00:51:50.680
+That is the thing I would look for, although again,
+
+00:51:50.680 --> 00:51:54.760
+I'll say if we had our way, it basically will never happen
+
+00:51:54.760 --> 00:51:57.060
+because we think it's unsafe.
+
+00:51:57.060 --> 00:51:59.960
+But I think the thing I would look for is
+
+00:51:59.960 --> 00:52:04.440
+for rules and legislation that constrain
+
+00:52:04.440 --> 00:52:06.040
+or slow those things down.
+
+00:52:06.040 --> 00:52:09.440
+And the point at which that legislation becomes binding
+
+00:52:09.440 --> 00:52:12.600
+or causes companies to go slower than they would be
+
+00:52:12.600 --> 00:52:17.040
+is the point at which that spinning out of control would have happened.
+
+00:52:17.040 --> 00:52:20.400
+This is going to sound a little bit sci-fi, but in doing this research I actually couldn't
+
+00:52:20.400 --> 00:52:22.320
+find your answer to it.
+
+00:52:22.320 --> 00:52:26.520
+Do you consider AI sentient now, and in that case, would it be?
+
+00:52:26.520 --> 00:52:34.200
+So my position on this is we've never faced anything like this before, like this is
+
+00:52:34.200 --> 00:52:39.000
+some deep philosophical question that no one really has an answer to.
+
+00:52:39.000 --> 00:52:43.600
+What is the basis of human sentience or consciousness?
+
+00:52:43.600 --> 00:52:44.600
+We don't know.
+
+00:52:44.600 --> 00:52:48.800
+It depends on your philosophical or potentially religious commitments.
+
+00:52:48.800 --> 00:52:53.600
+It's very open for debate and may in some ways even be subjective.
+
+00:52:53.600 --> 00:52:57.160
+But if you look at the structure of the human brain and the way neurons are connected
+
+00:52:57.160 --> 00:53:01.280
+to each other and that they mostly communicate through electrical impulses, through a certain
+
+00:53:01.280 --> 00:53:04.680
+pattern, there's a certain number of them.
+
+00:53:04.680 --> 00:53:08.480
+And we use mechanistic interpretability to look inside these models and see that
+
+00:53:08.480 --> 00:53:14.760
+that they have some features in common with the human brain and that they're starting
+
+00:53:14.760 --> 00:53:19.200
+to get to the scale and they have many of the same abilities, you can start to get a
+
+00:53:19.200 --> 00:53:25.400
+well, if it looks like a duck and it quacks like a duck and it walks like a duck, is it
+
+00:53:25.400 --> 00:53:27.760
+like a duck in other ways as well?
+
+00:53:27.760 --> 00:53:28.760
+Is it a duck?
+
+00:53:28.760 --> 00:53:32.520
+I don't think we know the answer to these questions.
+
+00:53:32.520 --> 00:53:37.840
+And I would definitely say that precisely because these are such big questions and so
+
+00:53:37.840 --> 00:53:41.800
+philosophically confusing, different things get mixed up.
+
+00:53:41.800 --> 00:53:45.080
+Like people mix this up with the idea of AI personhood.
+
+00:53:45.080 --> 00:53:49.560
+They say, oh, you're trying to make AI a person so that it's liable and not your liable.
+
+00:53:49.560 --> 00:53:52.320
+I don't think we should have AI personhood.
+
+00:53:52.320 --> 00:53:56.360
+People say, oh, you're trying to mix this up with, you know, we're handing over the
+
+00:53:56.360 --> 00:53:57.360
+world to AI.
+
+00:53:57.360 --> 00:53:59.200
+We're surrendering our agency to AI.
+
+00:53:59.200 --> 00:54:00.320
+I don't think that.
+
+00:54:00.320 --> 00:54:06.240
+say like you're trying to give rights to AI. Well, maybe. I mean, it depends what you mean
+
+00:54:06.240 --> 00:54:11.920
+by that. A good analogy would be when I work with Claude, the mental image I have in my
+
+00:54:11.920 --> 00:54:18.960
+head of Claude is a golden retriever because Claude, it's very friendly. It's very loyal.
+
+00:54:18.960 --> 00:54:24.880
+It wants to complete tasks. It wants you to feel that it's been a good boy. It's
+
+00:54:24.880 --> 00:54:29.760
+done a good job. So, you can think of Claude a little bit like a friendly dog.
+
+00:54:29.760 --> 00:54:32.200
+And how do we think about dogs?
+
+00:54:32.200 --> 00:54:34.800
+We don't surrender our will to dogs.
+
+00:54:34.800 --> 00:54:38.520
+We don't give legal personhood to dogs.
+
+00:54:38.520 --> 00:54:43.440
+We don't think of dogs as kind of gods that we're building or something like that.
+
+00:54:43.440 --> 00:54:49.940
+But we do think that it's generally considered morally bad to torture dogs, right?
+
+00:54:49.940 --> 00:54:55.380
+I think most people can agree that there's something wrong with a person who enjoys
+
+00:54:55.380 --> 00:54:56.720
+torturing dogs, right?
+
+00:54:56.720 --> 00:54:58.960
+That it's like a bad thing to do.
+
+00:54:58.960 --> 00:55:02.200
+It's bad for the dog, but it's also bad for you.
+
+00:55:02.200 --> 00:55:11.720
+And I guess my guess is that I feel the same way about Claude, that like an animal that's
+
+00:55:11.720 --> 00:55:16.840
+capable of experiencing things in some way, maybe not in the same way or as much as a
+
+00:55:16.840 --> 00:55:23.960
+human is, I wonder if this either is true or will be true about Claude at some point.
+
+00:55:23.960 --> 00:55:29.960
+I think we don't know the answer, but we should act according to a precautionary principle.
+
+00:55:29.960 --> 00:55:37.480
+So we've done things like say, we basically tell, it's against our terms of service for
+
+00:55:37.480 --> 00:55:39.960
+users to be abusive to Claude.
+
+00:55:39.960 --> 00:55:41.320
+You see crazy stuff.
+
+00:55:41.320 --> 00:55:50.080
+You see weird people out there in the world who think it's funny to ask models to simulate
+
+00:55:50.080 --> 00:56:04.180
+child abuse or just engage in these very gory and violent things or just shout verbal abuse
+
+00:56:04.180 --> 00:56:13.440
+and violent threats at the models or try and extort them. Again, it's sick stuff. Even if
+
+00:56:13.440 --> 00:56:17.760
+you didn't care about the models or think they were like dogs, it's sick stuff because
+
+00:56:17.760 --> 00:56:23.080
+it just says something weird about you that like you're, you know, there's something odd
+
+00:56:23.080 --> 00:56:30.320
+about you if you're, you know, if this is what you do when no one's looking.
+
+00:56:30.320 --> 00:56:35.560
+So for multiple reasons, we've banned this. But part of it is the precautionary idea
+
+00:56:35.560 --> 00:56:41.520
+that, you know, it's just like we have rules about, you know, what experiments you can
+
+00:56:41.520 --> 00:56:46.480
+and can't do on lab mice. And we certainly have rules about, you know, how you
+
+00:56:46.480 --> 00:56:52.960
+treat dogs. You can't just do experiments on dogs for fun. Like you can't just torture
+
+00:56:52.960 --> 00:56:56.000
+dogs. So to me it's common sense.
+
+00:56:56.000 --> 00:57:00.000
+But I wonder if we'd feel differently about dogs if they could solve the Riemann hypothesis.
+
+00:57:00.000 --> 00:57:07.400
+I mean, if dogs were very smart, I'm not sure how much of this analysis it would change.
+
+00:57:07.400 --> 00:57:13.400
+The question I ask everyone at the end of these conversations is if I think about what
+
+00:57:13.400 --> 00:57:16.360
+I want to be remembered for when I'm gone.
+
+00:57:16.360 --> 00:57:18.880
+I think about this show and I think about the idea
+
+00:57:18.880 --> 00:57:20.720
+that hopefully what we've done here today
+
+00:57:20.720 --> 00:57:23.280
+and what we do on this show is offer people
+
+00:57:23.280 --> 00:57:25.000
+visions of the future that they can decide
+
+00:57:25.000 --> 00:57:25.840
+what they think about.
+
+00:57:25.840 --> 00:57:27.280
+And if they believe in that future,
+
+00:57:27.280 --> 00:57:28.240
+they can get involved.
+
+00:57:28.240 --> 00:57:29.760
+And hopefully that nudges the future
+
+00:57:29.760 --> 00:57:33.800
+in a more optimistic direction, if enough people see it.
+
+00:57:33.800 --> 00:57:36.640
+And I'm curious, it is hard to look ahead
+
+00:57:36.640 --> 00:57:39.920
+into six weeks from now, if not a year in AI.
+
+00:57:39.920 --> 00:57:42.920
+But given the reasons you got into this
+
+00:57:42.920 --> 00:57:45.240
+and given what you're working on now,
+
+00:57:45.240 --> 00:57:46.080
+at the end of the day,
+
+00:57:46.080 --> 00:57:48.080
+what do you wanna be remembered for?
+
+00:57:48.080 --> 00:57:50.320
+You know, when I think about Anthropic,
+
+00:57:51.600 --> 00:57:55.480
+you know, this may be a futile thing,
+
+00:57:55.480 --> 00:57:59.360
+but I want it to be as little about me as possible, right?
+
+00:57:59.360 --> 00:58:01.200
+We have like seven co-founders,
+
+00:58:01.200 --> 00:58:02.800
+like I think the employees are the ones
+
+00:58:02.800 --> 00:58:04.480
+who contribute all to it.
+
+00:58:04.480 --> 00:58:08.480
+I've never liked this trend of kind of personalization
+
+00:58:08.480 --> 00:58:10.640
+of tech companies and like there's a person,
+
+00:58:10.640 --> 00:58:12.000
+they're indispensable,
+
+00:58:12.000 --> 00:58:16.620
+Like, you know, we've seen that some in the last month of like, you know, it doesn't matter
+
+00:58:16.620 --> 00:58:18.080
+how many wrong things you've done.
+
+00:58:18.080 --> 00:58:20.040
+Like you're just, you're just indispensable.
+
+00:58:20.040 --> 00:58:23.320
+And you know, they're so important to the company that they have to be brought back.
+
+00:58:23.320 --> 00:58:25.080
+They're above the law.
+
+00:58:25.080 --> 00:58:27.760
+So I've never felt that way.
+
+00:58:27.760 --> 00:58:32.680
+And so, you know, I want this to be about anthropic more than it is me.
+
+00:58:32.680 --> 00:58:37.640
+And I think of myself as, you know, a custodian of anthropic more than a personification
+
+00:58:37.640 --> 00:58:39.480
+of anthropic.
+
+00:58:39.480 --> 00:58:44.680
+But you know, whether the question's about me or whether it's about anthropic, I would
+
+00:58:44.680 --> 00:58:53.240
+want us to be remembered as having been thoughtful, as having shown care for both humanity and
+
+00:58:53.240 --> 00:58:54.920
+individual people.
+
+00:58:54.920 --> 00:58:56.080
+We will make mistakes.
+
+00:58:56.080 --> 00:58:57.480
+We will make the wrong decision.
+
+00:58:57.480 --> 00:59:01.720
+There's no possibility we'll be remembered for, you know, there was nothing bad that
+
+00:59:01.720 --> 00:59:03.680
+was ever associated with these people.
+
+00:59:03.680 --> 00:59:05.520
+They never made any mistakes.
+
+00:59:05.520 --> 00:59:09.000
+There was, you know, there was nothing embarrassing or harmful that ever happened.
+
+00:59:09.000 --> 00:59:14.680
+unrealistic expectation. But I think what's a realistic expectation is that we mostly made the
+
+00:59:14.680 --> 00:59:22.920
+right decision. We made wise decisions, you know, in the face of very difficult dilemmas. We did the
+
+00:59:22.920 --> 00:59:29.640
+best we could with the information that we had. And for the most part, it worked out well.
+
+00:59:30.280 --> 00:59:35.560
+And it's hard to imagine how anyone could, you know, could realistically have done better
+
+00:59:35.560 --> 00:59:39.480
+under the circumstances. I think that's the best we can hope for.
+
+00:59:39.480 --> 00:59:41.560
+Thank you so much for your time. I really appreciate it.

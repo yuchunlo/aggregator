@@ -1,0 +1,2155 @@
+WEBVTT
+
+00:00:01.140 --> 00:00:06.140
+Up next is James Check, better known as Checkmate.
+
+00:00:06.140 --> 00:00:10.140
+He's one of the most respected on-chain analysts in Bitcoin.
+
+00:00:10.140 --> 00:00:14.140
+We're so happy that you've traveled so far to be here with us.
+
+00:00:14.140 --> 00:00:17.140
+He will be presenting Rethinking Bear Markets.
+
+00:00:17.140 --> 00:00:19.140
+Please welcome James Check.
+
+00:00:19.140 --> 00:00:25.390
+Thank you very much.
+
+00:00:25.390 --> 00:00:30.050
+G'day everyone.
+
+00:00:30.050 --> 00:00:33.050
+Before we start, let's give Ben and Diana a round of applause.
+
+00:00:33.050 --> 00:00:38.130
+It's no easy feat putting something like this on. Well done.
+
+00:00:38.130 --> 00:00:42.630
+So for those of you who don't know me, my name is James Chek, co-founder of Check on Chain.
+
+00:00:42.630 --> 00:00:46.430
+And my kind of specialty is Bitcoin's on-chain data.
+
+00:00:46.430 --> 00:00:49.430
+Now, I'm not going to bore you with a lot of the technical details until the end,
+
+00:00:49.430 --> 00:00:51.030
+and then you put your all to sleep.
+
+00:00:51.030 --> 00:00:53.430
+But what I really enjoyed about today's conference,
+
+00:00:53.430 --> 00:00:56.630
+I'm going to wrap a lot of the things we've talked about being wrong.
+
+00:00:56.630 --> 00:00:59.230
+I'm about to show you how wrong I am in many things.
+
+00:00:59.230 --> 00:01:02.530
+I made these charts a month ago, and I didn't update the insights
+
+00:01:02.530 --> 00:01:04.830
+because I was wrong on certain things.
+
+00:01:04.830 --> 00:01:06.430
+So we'll talk through being wrong.
+
+00:01:06.430 --> 00:01:13.110
+We'll talk through how I kind of keep my own common sense in a bear market and in a bull market.
+
+00:01:13.110 --> 00:01:18.070
+We'll look at psychology because that's what I think Bitcoin On-Chain data is magic for.
+
+00:01:18.070 --> 00:01:22.910
+It's a database of who owned what and when, when they bought it, how long they've held it,
+
+00:01:22.910 --> 00:01:26.990
+what their cost basis is, when they sold it, when they didn't sell it.
+
+00:01:26.990 --> 00:01:32.070
+And there's a story in there and the vast majority of it is a bunch of people making really bad decisions.
+
+00:01:32.070 --> 00:01:36.070
+Buying high, selling low, more common than you think. We've all been there, we've all done it.
+
+00:01:36.070 --> 00:01:43.070
+So yes, rethinking bears, but really this is a tool to rethink what everybody else is doing out there so you can make better decisions yourself.
+
+00:01:43.070 --> 00:01:45.070
+The tools that you can use to stay grounded.
+
+00:01:46.070 --> 00:01:52.070
+So we're going to look at the 2026 bear, right? Use as a bit of a case study. Where is it typical? Where is it unusual?
+
+00:01:52.070 --> 00:01:59.070
+We'll look at supply mechanics. This is really a set of tools to visualize why the bear market does what it does.
+
+00:01:59.070 --> 00:02:03.830
+it does. Bear markets come from bulls and I often say that the first day of a bear
+
+00:02:03.830 --> 00:02:08.270
+is the most exciting day of a bull and the worst day of a bear market is actually the
+
+00:02:08.270 --> 00:02:11.870
+first day of the bull. It doesn't feel like it at the time but these are those pivot
+
+00:02:11.870 --> 00:02:16.630
+points we're looking for. So let's talk about this bear market. So this is one area
+
+00:02:16.630 --> 00:02:20.270
+I've not been a four year cycle advocate but I also don't discount it. It's one of
+
+00:02:20.270 --> 00:02:25.630
+those things that I just use other tools to track and form my own opinions. This
+
+00:02:25.630 --> 00:02:32.150
+particular bear market, the previous low at 58k was ahead of schedule. The current low
+
+00:02:32.150 --> 00:02:36.550
+is right on schedule, right? So this is a good example of my framework was I didn't
+
+00:02:36.550 --> 00:02:41.990
+expect it to have a sell-off at this point in time. However, that move up to 87k had
+
+00:02:41.990 --> 00:02:47.190
+a lot of characteristics to the point where Ben had his video. I've spoken about how
+
+00:02:47.190 --> 00:02:51.670
+that 87k we got above the 200 day, we got above the 50 week, we got above what
+
+00:02:51.670 --> 00:02:53.990
+I call the short-term holder cost basis.
+
+00:02:53.990 --> 00:02:57.270
+All these levels where the market suddenly got better.
+
+00:02:57.270 --> 00:02:59.610
+I was describing it like the weather in London.
+
+00:02:59.610 --> 00:03:02.510
+It's shit for most of winter, but then you get to April.
+
+00:03:02.510 --> 00:03:03.390
+It's still cold.
+
+00:03:03.390 --> 00:03:04.230
+It's still dark.
+
+00:03:04.230 --> 00:03:05.070
+It's still miserable.
+
+00:03:05.070 --> 00:03:06.550
+It was a whole lot worse yesterday.
+
+00:03:06.550 --> 00:03:08.270
+And you get that incremental change back
+
+00:03:08.270 --> 00:03:09.550
+towards spring and summer.
+
+00:03:11.110 --> 00:03:12.390
+We haven't had the same drawdown
+
+00:03:12.390 --> 00:03:14.030
+that we've had in previous cycles.
+
+00:03:14.030 --> 00:03:16.370
+This could be because we didn't have the blow off top,
+
+00:03:16.370 --> 00:03:18.670
+where we don't have all the speculators piling in
+
+00:03:18.670 --> 00:03:20.750
+right at the end and that creates the sell side
+
+00:03:20.750 --> 00:03:28.230
+the downside, but nevertheless a 55 or 56% drawdown it generates fear and what
+
+00:03:28.230 --> 00:03:32.510
+on-chain data can help us do is really track that fear. We want to see people,
+
+00:03:32.510 --> 00:03:36.230
+not because it's you know we're masochists or whatever, we don't want to see people
+
+00:03:36.230 --> 00:03:40.510
+in financial pain but as an investor you want to see people who are really
+
+00:03:40.510 --> 00:03:44.950
+underwater and they just can't take the pain anymore because as herd animals
+
+00:03:44.950 --> 00:03:49.230
+we all sell at the same time on the exact same day and it's usually right
+
+00:03:49.230 --> 00:03:54.830
+at the bottom. So tools that we can use to track this, this is the percentage of
+
+00:03:54.830 --> 00:03:59.430
+supply and profit. So take all the Bitcoin in the entire supply, when did it last
+
+00:03:59.430 --> 00:04:03.830
+move on chain? This is our kind of estimate for the cost basis. We get to
+
+00:04:03.830 --> 00:04:08.550
+these cyclical lows where more than half of all of the coins last moved at a
+
+00:04:08.550 --> 00:04:13.830
+higher price. Somebody has bought these coins, some people at 126k, some
+
+00:04:13.830 --> 00:04:17.830
+people at 100k, some people at 87, and some people bought it yesterday. So
+
+00:04:17.830 --> 00:04:23.390
+So you get these dynamics where very, very low values of supply and profit, we've got
+
+00:04:23.390 --> 00:04:28.170
+tons and tons of people underwater, we're starting to get to the financial incentive.
+
+00:04:28.170 --> 00:04:32.230
+People are now starting to feel a bit sensitive about having bought the top.
+
+00:04:32.230 --> 00:04:36.750
+And as we know in markets, people tend to anchor to recency bias.
+
+00:04:36.750 --> 00:04:40.130
+I often use the example of the Mt. Gox folks, you know, they bought their coins
+
+00:04:40.130 --> 00:04:45.870
+at $100, but they got them all back in 2024 at $68K.
+
+00:04:45.870 --> 00:04:47.790
+Two months later, we're at 49K.
+
+00:04:47.790 --> 00:04:49.230
+Do you think that they were thinking to themselves,
+
+00:04:49.230 --> 00:04:52.110
+oh man, I'm only up 650,000% now?
+
+00:04:52.110 --> 00:04:55.310
+Or, damn, I could have sold it at 68 to 49.
+
+00:04:55.310 --> 00:04:57.470
+We anchored to our most recent buy.
+
+00:04:57.470 --> 00:05:00.590
+Your whole portfolio might be much, much cheaper,
+
+00:05:00.590 --> 00:05:01.910
+but you're bored on Thursday
+
+00:05:01.910 --> 00:05:03.570
+and you're not very happy about that today.
+
+00:05:03.570 --> 00:05:05.870
+That's what drives our emotional state
+
+00:05:05.870 --> 00:05:07.370
+is that recency bias.
+
+00:05:08.590 --> 00:05:10.470
+We can also look at, and this is a big insight,
+
+00:05:10.470 --> 00:05:13.150
+certainly that I've been building through this cycle,
+
+00:05:13.150 --> 00:05:15.790
+how many people here think in Bitcoin terms?
+
+00:05:15.790 --> 00:05:18.070
+You think how many coins I own that are underwater?
+
+00:05:18.070 --> 00:05:20.270
+We've got some special characters in the audience.
+
+00:05:20.270 --> 00:05:23.070
+On the dollar side, most people think how much you invested.
+
+00:05:23.070 --> 00:05:26.270
+We think about our dollars, our portfolio, our ROI.
+
+00:05:26.270 --> 00:05:29.350
+So don't think so much about how many coins are underwater.
+
+00:05:29.350 --> 00:05:30.630
+It's a useful metric.
+
+00:05:30.630 --> 00:05:32.670
+But what about how many dollars are underwater?
+
+00:05:32.670 --> 00:05:34.270
+It's probably more useful.
+
+00:05:34.270 --> 00:05:36.310
+One way to think about this, a coin that was bought
+
+00:05:36.310 --> 00:05:39.230
+at $100,000 is 10 times heavier than one
+
+00:05:39.230 --> 00:05:41.470
+that was bought at 10K, because someone
+
+00:05:41.470 --> 00:05:44.170
+had to invest $100,000, not $10,000
+
+00:05:44.170 --> 00:05:45.630
+for the same unit of coin.
+
+00:05:45.630 --> 00:05:51.030
+So because we think in dollars, we had 50% of the supply is underwater,
+
+00:05:51.030 --> 00:05:54.030
+90% of the dollars underwater.
+
+00:05:54.030 --> 00:05:58.830
+So think about this as all of the coins above us at higher prices.
+
+00:05:58.830 --> 00:06:02.070
+Those owners are looking at their portfolio and saying, what have I done?
+
+00:06:02.070 --> 00:06:02.990
+I've made a terrible mistake.
+
+00:06:04.510 --> 00:06:09.150
+Now, we'll talk a lot about on-chain price models towards the end of this.
+
+00:06:09.150 --> 00:06:11.510
+Here, I've got several that have been very consistent or
+
+00:06:11.510 --> 00:06:14.590
+typical bear market bottom levels, realized price.
+
+00:06:14.590 --> 00:06:15.950
+We'll talk about this towards the end
+
+00:06:15.950 --> 00:06:17.230
+in a bit more detail.
+
+00:06:17.230 --> 00:06:19.430
+Coin time price, which is another way to frame up
+
+00:06:19.430 --> 00:06:21.750
+where like that heaviest basis,
+
+00:06:21.750 --> 00:06:25.430
+the investors who just refuse to spend their coins,
+
+00:06:25.430 --> 00:06:28.350
+their coins will only accumulate time.
+
+00:06:28.350 --> 00:06:31.030
+When they're not moving, they're accumulating time.
+
+00:06:31.030 --> 00:06:32.950
+When they move, they destroy that time.
+
+00:06:32.950 --> 00:06:34.510
+Gives us a sense of where the floor is.
+
+00:06:34.510 --> 00:06:36.350
+It is also aligned with the realized price,
+
+00:06:36.350 --> 00:06:39.830
+both at 53K, so important level 53K.
+
+00:06:39.830 --> 00:06:41.510
+And the balance price, which I,
+
+00:06:41.510 --> 00:06:44.130
+for various reasons, I think probably we should supersede,
+
+00:06:44.130 --> 00:06:46.250
+But these levels we haven't hit yet, right?
+
+00:06:46.250 --> 00:06:48.290
+Maybe if we ran this conference tomorrow,
+
+00:06:48.290 --> 00:06:49.770
+we may have hit it.
+
+00:06:49.770 --> 00:06:50.630
+But this is one of those levels
+
+00:06:50.630 --> 00:06:53.250
+where my view is for the realized price,
+
+00:06:53.250 --> 00:06:54.370
+doesn't mean we can't go there.
+
+00:06:54.370 --> 00:06:55.690
+Markets don't really care what I think,
+
+00:06:55.690 --> 00:06:57.890
+they don't really care what an analyst thinks.
+
+00:06:57.890 --> 00:06:59.170
+But I think there's a fundamental case
+
+00:06:59.170 --> 00:07:01.710
+for why we shouldn't be going below the realized price.
+
+00:07:01.710 --> 00:07:04.130
+Now, that doesn't mean we can't do it.
+
+00:07:04.130 --> 00:07:06.290
+If we do, and I can convince you
+
+00:07:06.290 --> 00:07:07.490
+that there's a fundamental reason
+
+00:07:07.490 --> 00:07:08.710
+that we probably shouldn't be going below
+
+00:07:08.710 --> 00:07:11.370
+the realized price as Bitcoin gets bigger,
+
+00:07:11.370 --> 00:07:13.090
+it's just more undervalued.
+
+00:07:13.090 --> 00:07:15.030
+Like what is cheap can get cheaper,
+
+00:07:15.030 --> 00:07:16.970
+but that doesn't mean it's not discounted.
+
+00:07:18.410 --> 00:07:20.730
+And the MVRV ratio, we haven't hit below one.
+
+00:07:20.730 --> 00:07:22.750
+That's just a ratio between price and the real-life price.
+
+00:07:22.750 --> 00:07:24.330
+Now, these are all just metrics
+
+00:07:24.330 --> 00:07:26.650
+where this bear market's been a little bit different.
+
+00:07:26.650 --> 00:07:28.450
+The cycle was different in terms of timing
+
+00:07:28.450 --> 00:07:30.670
+from our perspective and now it's not.
+
+00:07:30.670 --> 00:07:32.190
+We haven't hit the real-life price yet,
+
+00:07:32.190 --> 00:07:34.330
+doesn't mean we won't, but if we don't,
+
+00:07:34.330 --> 00:07:36.210
+it also really shouldn't be too much of a surprise
+
+00:07:36.210 --> 00:07:37.530
+and I'll talk through that later.
+
+00:07:37.530 --> 00:07:40.190
+And MVRV may not go below one,
+
+00:07:40.190 --> 00:07:42.370
+it may, it may not, we'll talk about this.
+
+00:07:43.090 --> 00:07:45.570
+Okay, so bear market mechanics.
+
+00:07:45.570 --> 00:07:49.530
+I'm gonna start, this is the all-time high in October 2025.
+
+00:07:49.530 --> 00:07:51.570
+Now this chart, remember I was talking about the dollars
+
+00:07:51.570 --> 00:07:55.050
+invested, a coin board at 100,000 is 10 times heavier
+
+00:07:55.050 --> 00:07:56.250
+than one at 10K.
+
+00:07:56.250 --> 00:07:59.290
+This is where people actually invested their money.
+
+00:07:59.290 --> 00:08:01.770
+Now one of the beautiful things about on-chain data,
+
+00:08:01.770 --> 00:08:04.690
+and by the way, on-chain data exists for every asset.
+
+00:08:04.690 --> 00:08:07.330
+Gold has this chart, equities have this chart,
+
+00:08:07.330 --> 00:08:08.730
+and when we get tokenization of things,
+
+00:08:08.730 --> 00:08:10.370
+we'll probably be able to see this stuff.
+
+00:08:10.370 --> 00:08:12.250
+I feel blind when I look at the gold market
+
+00:08:12.250 --> 00:08:15.930
+because I can't see the internal workings of what's going on.
+
+00:08:15.930 --> 00:08:18.770
+So the bar heights show you how much dollar value
+
+00:08:18.770 --> 00:08:20.970
+has been invested at different price levels,
+
+00:08:20.970 --> 00:08:22.730
+X-axis's price.
+
+00:08:22.730 --> 00:08:26.530
+The red zone is what we call short-term holders,
+
+00:08:26.530 --> 00:08:28.690
+people who bought in the last five months.
+
+00:08:28.690 --> 00:08:32.450
+You speculators, you traders, you fast money.
+
+00:08:32.450 --> 00:08:35.090
+Everybody who bought above 100K,
+
+00:08:35.090 --> 00:08:40.090
+$515 billion worth of capital was held above $100,000.
+
+00:08:40.090 --> 00:08:44.050
+dollars. This is at the all-time high. The blue zones will be called long-term holders.
+
+00:08:44.050 --> 00:08:47.690
+They've held for more than six months. Now some people like to debate that's not
+
+00:08:47.690 --> 00:08:50.590
+really a long-term holder bro. It should be a year, it should be whatever. The
+
+00:08:50.590 --> 00:08:55.490
+statistics show that after the coin gets to about five, six months, they're more
+
+00:08:55.490 --> 00:08:58.730
+likely to hold for several years. The probability of them spending
+
+00:08:58.730 --> 00:09:03.210
+decays very, very quickly. So this is what the market looks like at the
+
+00:09:03.210 --> 00:09:07.330
+all-time high. But imagine if price goes down to a hundred at the
+
+00:09:07.330 --> 00:09:11.930
+bottom of that red zone and then down to 90. This is what I call a top heavy market.
+
+00:09:11.930 --> 00:09:15.690
+If you almost flip this chart vertically you've got a really heavy weight at the
+
+00:09:15.690 --> 00:09:20.970
+top and you've got a very very thin stick. It wants to curl down. The coins want
+
+00:09:20.970 --> 00:09:25.050
+to roll down the hill because they're at a high energy state. They're at a
+
+00:09:25.050 --> 00:09:29.530
+high potential energy state. They have to come down to release that energy.
+
+00:09:29.530 --> 00:09:34.450
+This is what it looked like in August right before we had our rally. You
+
+00:09:34.450 --> 00:09:35.810
+notice the difference.
+
+00:09:35.810 --> 00:09:38.970
+That big red blob, some of it has turned blue.
+
+00:09:38.970 --> 00:09:41.170
+These are long-term holders who've just resigned themselves
+
+00:09:41.170 --> 00:09:44.930
+and said, I bought the top, again, stiff shit.
+
+00:09:44.930 --> 00:09:47.290
+A lot of the other coins have rolled down,
+
+00:09:47.290 --> 00:09:49.010
+they sold to someone at 90,
+
+00:09:49.010 --> 00:09:51.570
+they panic sold down to somebody at 85,
+
+00:09:51.570 --> 00:09:54.250
+they panic sold down to someone at 65,
+
+00:09:54.250 --> 00:09:56.370
+and that giant red blob at the bottom there,
+
+00:09:56.370 --> 00:09:59.890
+this was the 200-week moving average back in July,
+
+00:09:59.890 --> 00:10:01.430
+around 63K.
+
+00:10:01.430 --> 00:10:02.450
+So this is where we formed
+
+00:10:02.450 --> 00:10:06.410
+that very, very significant capitulation base.
+
+00:10:06.410 --> 00:10:09.330
+Lots of people who bought the top all decided to sell
+
+00:10:09.330 --> 00:10:13.550
+at the exact same time on the same day to somebody else.
+
+00:10:13.550 --> 00:10:15.730
+Every sold coin is a bought coin.
+
+00:10:15.730 --> 00:10:18.170
+So we had this giant accumulation candle,
+
+00:10:18.170 --> 00:10:21.290
+it was 26% of all of the wealth in the system,
+
+00:10:21.290 --> 00:10:24.390
+$250 billion was just in that narrow price range
+
+00:10:24.390 --> 00:10:26.090
+between 58 and 66.
+
+00:10:26.090 --> 00:10:29.530
+So a tremendous amount of fear was met by
+
+00:10:29.530 --> 00:10:32.630
+and equal and opposite force of high conviction buyers
+
+00:10:32.630 --> 00:10:33.730
+who wanted to own it.
+
+00:10:34.930 --> 00:10:36.810
+Now, when we think about bear markets,
+
+00:10:36.810 --> 00:10:39.750
+most people think about your losses going up,
+
+00:10:40.970 --> 00:10:43.710
+but your unrealized profit that you didn't take
+
+00:10:43.710 --> 00:10:46.850
+evaporated by $964 billion.
+
+00:10:46.850 --> 00:10:47.930
+It's a tremendous number.
+
+00:10:47.930 --> 00:10:49.690
+That's the pain a lot of people don't think about
+
+00:10:49.690 --> 00:10:50.530
+in a bear market.
+
+00:10:50.530 --> 00:10:51.850
+They worry about the losses,
+
+00:10:51.850 --> 00:10:53.430
+but it's actually the paper gains
+
+00:10:53.430 --> 00:10:55.330
+you didn't take that go away.
+
+00:10:55.330 --> 00:10:56.890
+That hurts a whole lot more,
+
+00:10:56.890 --> 00:10:58.690
+and it's significantly larger.
+
+00:10:58.690 --> 00:11:01.750
+The losses are big but nowhere near the unrealized profit
+
+00:11:01.750 --> 00:11:03.750
+form.
+
+00:11:03.750 --> 00:11:07.030
+Now, when it comes to bull markets,
+
+00:11:07.030 --> 00:11:10.030
+what is the thing that actually stalls out of bull?
+
+00:11:10.030 --> 00:11:13.430
+Of course, it's Jane Street manipulating the market.
+
+00:11:13.430 --> 00:11:17.550
+People have got 50,000 reasons and narratives and stories.
+
+00:11:17.550 --> 00:11:18.750
+It's sellers.
+
+00:11:18.750 --> 00:11:20.150
+It's just people selling.
+
+00:11:20.150 --> 00:11:22.390
+And the most obvious is people who
+
+00:11:22.390 --> 00:11:23.990
+bought in the previous bear market,
+
+00:11:23.990 --> 00:11:25.590
+they've probably been through a couple of them
+
+00:11:25.590 --> 00:11:26.090
+in their time.
+
+00:11:26.090 --> 00:11:29.270
+they're fairly seasoned, selling towards the top.
+
+00:11:29.270 --> 00:11:32.170
+So how did I kind of track when I think we're getting
+
+00:11:32.170 --> 00:11:33.290
+overheated?
+
+00:11:33.290 --> 00:11:36.650
+It's when lots and lots of old coins are locking in
+
+00:11:36.650 --> 00:11:38.590
+very, very large profit.
+
+00:11:38.590 --> 00:11:40.890
+So this chart here is really showing us coins that haven't
+
+00:11:40.890 --> 00:11:44.570
+moved in years were bought at a much lower cost basis.
+
+00:11:44.570 --> 00:11:47.570
+They all come back at the same time.
+
+00:11:47.570 --> 00:11:49.770
+At the narrative is we're going up forever.
+
+00:11:49.770 --> 00:11:51.210
+Everyone's doing their moon math from the back of the
+
+00:11:51.210 --> 00:11:53.610
+napkin, how much wealth they're gonna have.
+
+00:11:53.610 --> 00:11:55.290
+And meanwhile, these coins are coming back to life
+
+00:11:55.290 --> 00:11:57.730
+And isn't it interesting when the sell side picks up,
+
+00:11:57.730 --> 00:12:00.010
+the market stops going up, right?
+
+00:12:00.010 --> 00:12:01.410
+Equal and opposite forces.
+
+00:12:02.810 --> 00:12:04.450
+Let's flip that around.
+
+00:12:04.450 --> 00:12:06.770
+Bear markets bottom generally, right?
+
+00:12:06.770 --> 00:12:09.810
+In a bull market, we leave the world of fair value.
+
+00:12:09.810 --> 00:12:12.110
+You move into a world where everyone's doing their
+
+00:12:12.110 --> 00:12:14.050
+moon math and like things are a bit speculative,
+
+00:12:14.050 --> 00:12:16.150
+the leverage is creeping in.
+
+00:12:16.150 --> 00:12:19.090
+In a bear market, you actually return those coins
+
+00:12:19.090 --> 00:12:20.610
+to their rightful owners, right?
+
+00:12:20.610 --> 00:12:22.030
+It's a classic saying.
+
+00:12:22.030 --> 00:12:25.350
+So what we're looking for is capitulation signals.
+
+00:12:25.350 --> 00:12:29.710
+And people tend to hold their coins from the top
+
+00:12:29.710 --> 00:12:32.490
+and they all sell on the same day,
+
+00:12:32.490 --> 00:12:35.750
+on the same price candle because it's too scary.
+
+00:12:35.750 --> 00:12:37.910
+And we've seen a handful of these, right?
+
+00:12:37.910 --> 00:12:41.170
+I generally bucket these into a few different categories.
+
+00:12:41.170 --> 00:12:43.630
+The first sell-off that starts the bear
+
+00:12:43.630 --> 00:12:45.150
+is the dip that's not really a dip,
+
+00:12:45.150 --> 00:12:46.510
+but you kind of have to know that, right?
+
+00:12:46.510 --> 00:12:48.350
+You've been, you've seen it a couple of times.
+
+00:12:48.350 --> 00:12:50.190
+You've felt a couple of shock waves.
+
+00:12:50.190 --> 00:12:53.390
+the shot across the bow sell-off, we saw this in November.
+
+00:12:53.390 --> 00:12:56.870
+When we first hit 80K, most people think it's a dip,
+
+00:12:56.870 --> 00:12:59.390
+but that sell-off was big enough you get just a,
+
+00:12:59.390 --> 00:13:01.470
+it's a shockwave of fear.
+
+00:13:01.470 --> 00:13:03.830
+Then we get what I call the price-pain capitulation.
+
+00:13:03.830 --> 00:13:05.430
+This is what I believe happened in February.
+
+00:13:05.430 --> 00:13:08.750
+If we go back to the 2022 cycle, I believe it was June.
+
+00:13:08.750 --> 00:13:11.510
+So we hit 17.6K back then.
+
+00:13:11.510 --> 00:13:13.310
+This went three hours, it's just blown up.
+
+00:13:13.310 --> 00:13:14.750
+Genesis is blowing up.
+
+00:13:14.750 --> 00:13:16.550
+We haven't had FTX yet.
+
+00:13:16.550 --> 00:13:19.270
+Why do I call it the price-pain capitulation?
+
+00:13:19.270 --> 00:13:23.570
+Because when you get to that first true capitulation event,
+
+00:13:23.570 --> 00:13:26.850
+most people are only just working out it's a bear market.
+
+00:13:26.850 --> 00:13:29.510
+But most of the price damage is already done.
+
+00:13:29.510 --> 00:13:34.350
+We hit 60K in February, we hit 58 in July,
+
+00:13:34.350 --> 00:13:36.310
+we hit 55 last night.
+
+00:13:36.310 --> 00:13:39.430
+Let's just, for argument's sake, say 55 is where we end up
+
+00:13:39.430 --> 00:13:41.350
+putting a bottom in for this cycle.
+
+00:13:41.350 --> 00:13:42.630
+Over the long arc of time,
+
+00:13:42.630 --> 00:13:46.070
+what's the difference between 60, 58 and 55?
+
+00:13:46.070 --> 00:13:47.110
+Nothing.
+
+00:13:47.110 --> 00:13:48.750
+It's the time and the patience
+
+00:13:48.750 --> 00:13:50.790
+and the conviction that it takes to ride it out,
+
+00:13:50.790 --> 00:13:51.790
+it's the same price.
+
+00:13:51.790 --> 00:13:53.070
+For all intents and purposes,
+
+00:13:53.070 --> 00:13:57.030
+16.6 and 15.6 in 2022, it's the same price, right?
+
+00:13:57.030 --> 00:13:59.030
+For someone who's just trying to accumulate
+
+00:13:59.030 --> 00:14:00.190
+it's the same price.
+
+00:14:00.190 --> 00:14:01.550
+But the price paying capitulation
+
+00:14:01.550 --> 00:14:04.030
+has the maximum number of people on board.
+
+00:14:04.030 --> 00:14:05.750
+The speculators are still there,
+
+00:14:05.750 --> 00:14:07.370
+the fast money's still there,
+
+00:14:07.370 --> 00:14:08.290
+the folks who don't really know
+
+00:14:08.290 --> 00:14:09.390
+what they're doing is still there,
+
+00:14:09.390 --> 00:14:11.390
+and they all go, no, too much.
+
+00:14:11.390 --> 00:14:13.230
+It's the draw down that gets them.
+
+00:14:14.150 --> 00:14:16.830
+But then we have the time paying chapter.
+
+00:14:16.830 --> 00:14:18.590
+This part sucks.
+
+00:14:18.590 --> 00:14:20.550
+Eight months of just sideways grind
+
+00:14:20.550 --> 00:14:21.710
+with a couple of relief rallies,
+
+00:14:21.710 --> 00:14:22.550
+it gets already hopped up,
+
+00:14:22.550 --> 00:14:24.510
+the bulls get very excited on the rallies,
+
+00:14:24.510 --> 00:14:25.870
+and then the hoax gets dashed again.
+
+00:14:25.870 --> 00:14:27.870
+They get excited on the rallies, dashed again.
+
+00:14:27.870 --> 00:14:30.390
+And then people who have high conviction
+
+00:14:30.390 --> 00:14:33.630
+start thinking, what if my whole Bitcoin thesis is wrong?
+
+00:14:33.630 --> 00:14:35.310
+And then the narratives get worse,
+
+00:14:35.310 --> 00:14:36.910
+and then cold card has a hack.
+
+00:14:36.910 --> 00:14:39.630
+And then, you know, if just things start to go wrong
+
+00:14:39.630 --> 00:14:41.870
+and people who are high conviction
+
+00:14:41.870 --> 00:14:44.110
+start to question their own thesis.
+
+00:14:44.110 --> 00:14:46.790
+And notice that blue zone down the bottom.
+
+00:14:46.790 --> 00:14:47.990
+These are long-term holders.
+
+00:14:47.990 --> 00:14:51.530
+people who have held since the top,
+
+00:14:51.530 --> 00:14:54.750
+and they go through the first price-paying capitulation.
+
+00:14:54.750 --> 00:14:57.490
+They're 75% of the way through the bear,
+
+00:14:57.490 --> 00:14:59.590
+and then they sell the bottom.
+
+00:14:59.590 --> 00:15:00.630
+It's a painful experience,
+
+00:15:00.630 --> 00:15:01.950
+but I'm sure most people in this room
+
+00:15:01.950 --> 00:15:05.110
+have done this at least once, I'd say at least once.
+
+00:15:05.110 --> 00:15:06.350
+Now what we're going through at the moment
+
+00:15:06.350 --> 00:15:07.750
+is kind of time-paying V2.
+
+00:15:07.750 --> 00:15:10.630
+I would call this time-end price-paying.
+
+00:15:10.630 --> 00:15:12.950
+This one in particular is quite interesting.
+
+00:15:14.190 --> 00:15:15.670
+This data isn't quite up to date
+
+00:15:15.670 --> 00:15:17.470
+because of what's happened recently.
+
+00:15:17.990 --> 00:15:21.790
+This particular sell-off, the realized losses
+
+00:15:21.790 --> 00:15:24.770
+that we're seeing right now are coming disproportionately,
+
+00:15:24.770 --> 00:15:27.870
+80% from one cohort of people.
+
+00:15:27.870 --> 00:15:31.670
+People who didn't buy at 65 previously,
+
+00:15:31.670 --> 00:15:36.030
+they did buy at 87, and then they sold again at 65.
+
+00:15:36.030 --> 00:15:37.630
+It's kind of like a miniature bear market.
+
+00:15:37.630 --> 00:15:39.710
+They're round-tripped the last three months
+
+00:15:39.710 --> 00:15:40.790
+and they're going, what am I doing?
+
+00:15:40.790 --> 00:15:43.210
+It's like a triple mistake, one, two, three.
+
+00:15:43.210 --> 00:15:45.670
+So it's interesting when you study the cohorts,
+
+00:15:45.670 --> 00:15:46.510
+we've all been here.
+
+00:15:46.510 --> 00:15:48.410
+all been these people, right?
+
+00:15:48.410 --> 00:15:50.690
+And you have to pay your market tuition.
+
+00:15:50.690 --> 00:15:53.890
+You've got to go through the painful lesson of losing money,
+
+00:15:53.890 --> 00:15:58.150
+getting a trade wrong, but most people will never go back
+
+00:15:58.150 --> 00:15:59.370
+and correct their decisions.
+
+00:15:59.370 --> 00:16:02.650
+They'll pile in at the top when the smart money's selling
+
+00:16:02.650 --> 00:16:04.130
+and then they'll sell at the bottom
+
+00:16:04.130 --> 00:16:05.450
+along with everybody else.
+
+00:16:06.550 --> 00:16:08.610
+So this is when we net these things out, right?
+
+00:16:08.610 --> 00:16:11.330
+Taking profit minus loss, get a bit of a balance.
+
+00:16:11.330 --> 00:16:13.590
+I use this for a bit more of like a regime change
+
+00:16:13.590 --> 00:16:15.610
+when there's a regime change in the system.
+
+00:16:15.610 --> 00:16:18.250
+This is 2022, so we can see the bear market.
+
+00:16:18.250 --> 00:16:20.370
+You can see in December 2021,
+
+00:16:20.370 --> 00:16:23.090
+you've got the first phase of losses.
+
+00:16:23.090 --> 00:16:25.210
+This is where people don't really know it's a bear market.
+
+00:16:25.210 --> 00:16:26.610
+The smart money kind of smells
+
+00:16:26.610 --> 00:16:27.730
+that something's different.
+
+00:16:27.730 --> 00:16:29.890
+It's a dip that isn't quite a dip.
+
+00:16:29.890 --> 00:16:32.330
+But then you get the price-paying capitulation.
+
+00:16:32.330 --> 00:16:33.450
+This is usually the big one.
+
+00:16:33.450 --> 00:16:36.010
+The maximum number of people come off.
+
+00:16:36.010 --> 00:16:38.650
+This is the lunar, when UST imploded,
+
+00:16:38.650 --> 00:16:40.330
+Genesis, three arrows.
+
+00:16:40.330 --> 00:16:42.610
+Then you have the time-paying capitulation.
+
+00:16:42.610 --> 00:16:44.530
+And by the time you run through this process,
+
+00:16:44.530 --> 00:16:47.590
+FTX blows up, it just can't get worse.
+
+00:16:47.590 --> 00:16:49.530
+It feels like it's gonna get worse,
+
+00:16:49.530 --> 00:16:51.050
+but they're really like,
+
+00:16:51.050 --> 00:16:54.370
+you've exhausted everyone who is gonna hit the red button.
+
+00:16:54.370 --> 00:16:59.520
+You've just shaken them out via price and time.
+
+00:16:59.520 --> 00:17:03.280
+Now, this is our current market setup, very, very similar.
+
+00:17:03.280 --> 00:17:06.360
+You've got the initial shockwave in November when we hit 80K.
+
+00:17:06.360 --> 00:17:07.800
+You've got the price paying capitulation,
+
+00:17:07.800 --> 00:17:10.040
+which continues to be the biggest event that we saw
+
+00:17:10.040 --> 00:17:11.920
+in February at 60K.
+
+00:17:11.920 --> 00:17:14.400
+Then you got several months and then in June, July,
+
+00:17:14.400 --> 00:17:17.120
+We've got the time paying capitulation.
+
+00:17:17.120 --> 00:17:18.920
+Now we've got time paying V2, right?
+
+00:17:18.920 --> 00:17:21.160
+But at the end of this process,
+
+00:17:21.160 --> 00:17:24.400
+there will be no one left to sell, right?
+
+00:17:24.400 --> 00:17:25.640
+Seller exhaustion now of course,
+
+00:17:25.640 --> 00:17:27.280
+there's always somebody who sells.
+
+00:17:27.280 --> 00:17:31.400
+But on a macro scale, you run out of the big parties, right?
+
+00:17:31.400 --> 00:17:33.360
+And it's not as if all the folks who are, you know,
+
+00:17:33.360 --> 00:17:35.320
+speculators go, oh, I'll sell now at 60K,
+
+00:17:35.320 --> 00:17:37.680
+and they're just waiting to hit the green button again.
+
+00:17:37.680 --> 00:17:39.840
+No, they show up at 100K plus, right?
+
+00:17:39.840 --> 00:17:41.320
+So at the end of the bear,
+
+00:17:41.320 --> 00:17:44.040
+you just have high conviction buyers.
+
+00:17:44.040 --> 00:17:46.840
+are the people that you want to be in the trenches with.
+
+00:17:46.840 --> 00:17:49.880
+Folks have been through this a couple of times.
+
+00:17:49.880 --> 00:17:53.680
+So let me talk through a couple of frameworks and tools
+
+00:17:53.680 --> 00:17:54.720
+that I found quite useful.
+
+00:17:54.720 --> 00:17:56.640
+We'll also look at things like the realized price
+
+00:17:56.640 --> 00:18:00.560
+and just think about ways we can analyze the market setup
+
+00:18:00.560 --> 00:18:02.920
+using on-chain data.
+
+00:18:02.920 --> 00:18:05.720
+So for the realized price, folks who aren't familiar
+
+00:18:05.720 --> 00:18:08.680
+with it, it's generally thought of as the cost basis
+
+00:18:08.680 --> 00:18:10.520
+for investors.
+
+00:18:10.520 --> 00:18:14.120
+It's the average cost basis for every coin in the supply.
+
+00:18:14.120 --> 00:18:16.040
+Now there's a bit of a problem with that
+
+00:18:16.040 --> 00:18:20.300
+because not every coin in the supply is active and mobile
+
+00:18:20.300 --> 00:18:22.640
+and some people have lost their coins,
+
+00:18:22.640 --> 00:18:24.720
+particularly Satoshi, early miners.
+
+00:18:25.720 --> 00:18:28.880
+Now what's the problem with those early coins?
+
+00:18:28.880 --> 00:18:32.280
+They hold a tremendous amount of unrealized profit.
+
+00:18:32.280 --> 00:18:34.280
+In fact, at the current levels,
+
+00:18:34.280 --> 00:18:37.120
+50% of all the unrealized profit in the Bitcoin network
+
+00:18:37.120 --> 00:18:40.480
+is held by those 10 year old plus mostly dormant
+
+00:18:40.480 --> 00:18:42.400
+and lost coins.
+
+00:18:42.400 --> 00:18:45.160
+Now they can't take that realized profit.
+
+00:18:45.160 --> 00:18:47.560
+It cannot be extinguished.
+
+00:18:47.560 --> 00:18:49.080
+But then you've got people that means in order
+
+00:18:49.080 --> 00:18:52.120
+to get to the break-even level, the cost basis,
+
+00:18:52.120 --> 00:18:55.000
+you need to have an equivalent amount of losses
+
+00:18:55.000 --> 00:18:57.440
+by people who bought at a higher price.
+
+00:18:57.440 --> 00:18:59.560
+But those people do take the losses.
+
+00:18:59.560 --> 00:19:00.880
+They do experience fear.
+
+00:19:00.880 --> 00:19:02.040
+Lost coins have no fear.
+
+00:19:02.040 --> 00:19:03.440
+They're the ultimate hodler.
+
+00:19:03.440 --> 00:19:04.560
+Whereas people who bought the top,
+
+00:19:04.560 --> 00:19:05.880
+yeah, they feel a lot of fear.
+
+00:19:05.880 --> 00:19:08.080
+People who bought locally, they feel a lot of fear.
+
+00:19:08.080 --> 00:19:11.240
+they can actually flush out their profit.
+
+00:19:11.240 --> 00:19:12.880
+So it needs to be offset over time.
+
+00:19:13.780 --> 00:19:15.080
+Now on the other side of the equation,
+
+00:19:15.080 --> 00:19:19.180
+the unrealized losses, they absolutely do get washed out.
+
+00:19:19.180 --> 00:19:20.620
+And that's why we look at things like
+
+00:19:20.620 --> 00:19:22.400
+percent supply and profit,
+
+00:19:22.400 --> 00:19:24.620
+how much capital is underwater,
+
+00:19:24.620 --> 00:19:26.280
+the bar chart that we were looking at before,
+
+00:19:26.280 --> 00:19:28.580
+we were looking at where did we buy their coins,
+
+00:19:28.580 --> 00:19:30.460
+different cost basis levels.
+
+00:19:30.460 --> 00:19:34.080
+These are all measures of financial pain, right?
+
+00:19:34.080 --> 00:19:37.400
+What people are feeling, how do people feel day to day?
+
+00:19:37.400 --> 00:19:40.400
+And that financial pain is the incentive
+
+00:19:40.400 --> 00:19:42.080
+and the losses that we saw getting locked in,
+
+00:19:42.080 --> 00:19:42.920
+that's the result.
+
+00:19:42.920 --> 00:19:45.120
+Show me the incentive and I'll show you the result.
+
+00:19:45.120 --> 00:19:46.720
+So for me as an analyst,
+
+00:19:46.720 --> 00:19:48.440
+I don't worry so much about what the,
+
+00:19:48.440 --> 00:19:50.200
+like the seasonality or timing,
+
+00:19:50.200 --> 00:19:52.360
+this is where we come to the four year cycle idea.
+
+00:19:52.360 --> 00:19:53.200
+I generally will say,
+
+00:19:53.200 --> 00:19:55.040
+well show me when people are capitulating,
+
+00:19:55.040 --> 00:19:56.240
+because they're the pivot points
+
+00:19:56.240 --> 00:19:57.800
+that I wanna pay attention to.
+
+00:19:57.800 --> 00:19:59.240
+And the more of those pivot points
+
+00:19:59.240 --> 00:20:01.500
+that we see in those capitulation events,
+
+00:20:01.500 --> 00:20:03.040
+the more likely you've hit this point
+
+00:20:03.040 --> 00:20:07.320
+where you've just exhausted sellers overall.
+
+00:20:07.320 --> 00:20:09.540
+Now, in terms of the unrealized loss,
+
+00:20:09.540 --> 00:20:11.460
+people do lock this in.
+
+00:20:11.460 --> 00:20:13.340
+And as Bitcoin gets larger,
+
+00:20:13.340 --> 00:20:16.380
+the unrealized profit in lost coins also gets larger.
+
+00:20:16.380 --> 00:20:17.620
+So you've got a much larger number
+
+00:20:17.620 --> 00:20:19.900
+that needs to be offset by real people,
+
+00:20:19.900 --> 00:20:23.060
+but those real people, they sell, they capitulate.
+
+00:20:23.060 --> 00:20:26.140
+So back in the 2022 bear market,
+
+00:20:26.140 --> 00:20:29.580
+that 10-year-old dormant unrealized profit
+
+00:20:29.580 --> 00:20:31.180
+that we're trying to offset with people
+
+00:20:31.180 --> 00:20:33.660
+who just white knuckling it through the bear
+
+00:20:33.660 --> 00:20:36.100
+was 25% of the losses.
+
+00:20:36.100 --> 00:20:39.500
+In this one it's 76%, so it's three times larger.
+
+00:20:39.500 --> 00:20:42.100
+So as Bitcoin gets bigger, that interpretation
+
+00:20:42.100 --> 00:20:45.180
+of the realized price as the average cost basis
+
+00:20:45.180 --> 00:20:47.380
+should actually, we should really be thinking
+
+00:20:47.380 --> 00:20:50.100
+that it's gonna drift lower over time
+
+00:20:50.100 --> 00:20:53.100
+because people do unload the losses, but not the profit.
+
+00:20:54.060 --> 00:20:57.620
+So there is an alternative to the realized price
+
+00:20:57.620 --> 00:20:59.700
+and it's what we call the true market mean.
+
+00:20:59.700 --> 00:21:01.140
+I won't bore you with the details.
+
+00:21:01.140 --> 00:21:05.780
+There's 120 pages of on-chain dark magic,
+
+00:21:05.780 --> 00:21:07.940
+But the true market mean is a better representation
+
+00:21:07.940 --> 00:21:10.100
+of the cost basis for active investors.
+
+00:21:10.100 --> 00:21:11.380
+I think Mark, I heard you say
+
+00:21:11.380 --> 00:21:14.280
+that the fair value is about 80K.
+
+00:21:14.280 --> 00:21:15.800
+He's dead right.
+
+00:21:15.800 --> 00:21:18.680
+The average cost basis for on-chain investors
+
+00:21:18.680 --> 00:21:21.180
+using the true market means about 76K.
+
+00:21:21.180 --> 00:21:23.600
+For ETFs, it's 82K.
+
+00:21:23.600 --> 00:21:25.040
+For a lot of the treasury companies,
+
+00:21:25.040 --> 00:21:27.880
+it's somewhere in around 82K.
+
+00:21:27.880 --> 00:21:29.220
+So this is the center of gravity.
+
+00:21:29.220 --> 00:21:33.400
+What is the best fair value metric for Bitcoin?
+
+00:21:33.400 --> 00:21:35.520
+The average price people paid.
+
+00:21:35.520 --> 00:21:39.040
+and on-chain data can give us a read on what did people pay.
+
+00:21:39.040 --> 00:21:42.440
+And the more that the price falls below their cost basis,
+
+00:21:42.440 --> 00:21:44.360
+the more likely they are to capitulate.
+
+00:21:44.360 --> 00:21:45.840
+What is the incentive?
+
+00:21:45.840 --> 00:21:47.680
+And then we get to see the result.
+
+00:21:49.160 --> 00:21:50.800
+Now, very similar to Ben's risk metric.
+
+00:21:50.800 --> 00:21:53.280
+This is what I call my mean reversion index.
+
+00:21:53.280 --> 00:21:54.940
+It's the 200-day moving average,
+
+00:21:54.940 --> 00:21:56.480
+the 200-week moving average,
+
+00:21:56.480 --> 00:21:58.520
+realized price, true market mean,
+
+00:21:58.520 --> 00:22:01.120
+short-term holder cost basis, power law,
+
+00:22:01.120 --> 00:22:04.440
+nine different models that Bitcoin gravitates around,
+
+00:22:04.440 --> 00:22:07.000
+whether by price or by cost basis,
+
+00:22:07.000 --> 00:22:09.600
+and why does it gravitate around these things?
+
+00:22:09.600 --> 00:22:11.040
+When the price runs too far away
+
+00:22:11.040 --> 00:22:12.440
+from the 200-day moving average,
+
+00:22:12.440 --> 00:22:14.320
+the traders step in and they sell it.
+
+00:22:14.320 --> 00:22:15.800
+When it goes too far below,
+
+00:22:15.800 --> 00:22:17.120
+they step in and they buy it.
+
+00:22:17.120 --> 00:22:18.640
+Simple mean reversion.
+
+00:22:18.640 --> 00:22:19.840
+200 week is the same thing
+
+00:22:19.840 --> 00:22:22.080
+on a much, much bigger time frame.
+
+00:22:22.080 --> 00:22:23.360
+Cost basis levels.
+
+00:22:23.360 --> 00:22:25.480
+If you run too far above everyone's cost basis,
+
+00:22:25.480 --> 00:22:26.640
+what do they do?
+
+00:22:26.640 --> 00:22:28.080
+They take profit.
+
+00:22:28.080 --> 00:22:30.120
+When it goes too far below, they capitulate.
+
+00:22:30.120 --> 00:22:31.720
+So the market is mean reverting
+
+00:22:31.720 --> 00:22:33.760
+because of these market forces.
+
+00:22:33.760 --> 00:22:36.640
+So let's look at where we sit relative to a basket
+
+00:22:36.640 --> 00:22:39.640
+of these things between zero and 100.
+
+00:22:39.640 --> 00:22:42.040
+Once you get down to a Q10, the bottom 10%
+
+00:22:42.040 --> 00:22:45.600
+of the distribution, we generally spend less than seven days
+
+00:22:45.600 --> 00:22:47.800
+in all previous cycles below those levels.
+
+00:22:47.800 --> 00:22:49.960
+Right now that's at 60K.
+
+00:22:49.960 --> 00:22:53.160
+So these trips down, that doesn't mean we can't go lower.
+
+00:22:53.160 --> 00:22:56.440
+But from my perspective, you're in a discounted zone
+
+00:22:56.440 --> 00:22:59.000
+where you generally don't spend that far,
+
+00:22:59.000 --> 00:23:00.320
+that much time below it.
+
+00:23:00.320 --> 00:23:04.680
+And the reason that you don't spend that much time below
+
+00:23:04.680 --> 00:23:06.120
+is people start to step in.
+
+00:23:06.120 --> 00:23:07.600
+You reach the level of financial pain
+
+00:23:07.600 --> 00:23:09.120
+where people just can't handle it anymore
+
+00:23:09.120 --> 00:23:10.360
+and they bail out.
+
+00:23:10.360 --> 00:23:11.800
+And then the smart money come in and step in.
+
+00:23:11.800 --> 00:23:14.560
+And on the other side, higher levels,
+
+00:23:14.560 --> 00:23:16.120
+you've run too far to the upside,
+
+00:23:16.120 --> 00:23:20.400
+the slingshot must come back in the other direction.
+
+00:23:20.400 --> 00:23:23.480
+So this is where we can see the cohort bias, right?
+
+00:23:23.480 --> 00:23:24.560
+Who are the people?
+
+00:23:24.560 --> 00:23:26.080
+And this is what on-chain data is magic for.
+
+00:23:26.080 --> 00:23:28.400
+You can see who is doing the buying
+
+00:23:28.400 --> 00:23:30.080
+and who is doing the selling.
+
+00:23:30.080 --> 00:23:32.220
+During the price-paying capitulation,
+
+00:23:32.220 --> 00:23:34.500
+the first major sell-off that we see,
+
+00:23:34.500 --> 00:23:36.820
+it's generally short-term holder dominant.
+
+00:23:36.820 --> 00:23:39.340
+People who bought at the all-time high,
+
+00:23:39.340 --> 00:23:40.900
+they hold for a couple of months and then they go,
+
+00:23:40.900 --> 00:23:44.140
+nah, I'm done, chuck in the towel, it's over.
+
+00:23:44.140 --> 00:23:45.940
+Then you get to the time-paying capitulation
+
+00:23:45.940 --> 00:23:48.340
+and all the folks who didn't sell then
+
+00:23:48.340 --> 00:23:51.380
+are still holding and then the time gets them.
+
+00:23:51.380 --> 00:23:53.020
+They just can't see Bitcoin coming back.
+
+00:23:53.020 --> 00:23:55.100
+There's that famous tweet where Bitcoin
+
+00:23:55.100 --> 00:23:57.220
+is finally stabilized at $200 a coin,
+
+00:23:57.220 --> 00:23:58.900
+I'm selling now to get my money back.
+
+00:23:58.900 --> 00:24:00.460
+to these guys.
+
+00:24:00.460 --> 00:24:02.260
+And then what we're seeing in this current environment
+
+00:24:02.260 --> 00:24:05.060
+is that short-term hold, that second wave, right,
+
+00:24:05.060 --> 00:24:08.020
+of people who didn't buy at 60, bought at 87,
+
+00:24:08.020 --> 00:24:11.140
+now selling again at 60.
+
+00:24:11.140 --> 00:24:12.220
+Another major insight.
+
+00:24:12.220 --> 00:24:14.660
+So going back to the July low, this
+
+00:24:14.660 --> 00:24:16.340
+is something that I went back and looked in all
+
+00:24:16.340 --> 00:24:18.220
+of the previous bear markets.
+
+00:24:18.220 --> 00:24:21.100
+How much capital had to form in the bottom zone?
+
+00:24:21.100 --> 00:24:23.780
+And going back to my mean reversion index,
+
+00:24:23.780 --> 00:24:27.020
+I'm a big fan of not trying to buy the bottom,
+
+00:24:27.020 --> 00:24:28.340
+as in the bottom wick.
+
+00:24:28.340 --> 00:24:32.580
+There is no check or medallion or prize or trophy sent to you
+
+00:24:32.580 --> 00:24:34.140
+for buying the bottom wick, right?
+
+00:24:34.140 --> 00:24:34.980
+You pack yourself in the back,
+
+00:24:34.980 --> 00:24:36.460
+but that's about all you're gonna get.
+
+00:24:36.460 --> 00:24:38.580
+I'm a big advocate for buying the whole bottom.
+
+00:24:38.580 --> 00:24:41.060
+It's a process, it's a multi-month process.
+
+00:24:41.060 --> 00:24:43.620
+And this is where DCA is just a fantastic opportunity.
+
+00:24:43.620 --> 00:24:47.060
+When it's discounted, take your emotions out of the picture.
+
+00:24:47.060 --> 00:24:49.340
+Because people who act on their emotions,
+
+00:24:49.340 --> 00:24:51.860
+they kinda get fried cycle after cycle.
+
+00:24:52.700 --> 00:24:55.220
+When we look at where is the capital?
+
+00:24:55.220 --> 00:24:59.860
+In 2018, 2022, and then in 2026,
+
+00:24:59.860 --> 00:25:03.100
+we had over a quarter of all of the wealth in the system
+
+00:25:03.100 --> 00:25:05.380
+in a very, very concentrated band.
+
+00:25:05.380 --> 00:25:07.160
+How did it get there?
+
+00:25:07.160 --> 00:25:09.920
+People who bought the top sold to someone
+
+00:25:09.920 --> 00:25:11.600
+who was willing to step in and buy the bottom.
+
+00:25:11.600 --> 00:25:14.460
+It's that transfer of wealth back to the smart money.
+
+00:25:14.460 --> 00:25:16.540
+So this is just a heuristic to think about
+
+00:25:16.540 --> 00:25:19.580
+when you've got 25% of the on-chain capital
+
+00:25:19.580 --> 00:25:21.860
+in a very narrow band,
+
+00:25:21.860 --> 00:25:23.060
+it's starting to get to that point
+
+00:25:23.060 --> 00:25:26.420
+where it's probably forming a very significant load
+
+00:25:26.420 --> 00:25:28.300
+because of the capitulation on one side
+
+00:25:28.300 --> 00:25:30.800
+and the buying on the other side.
+
+00:25:30.800 --> 00:25:34.140
+So the 2026 bear market from a supply mechanics perspective
+
+00:25:34.140 --> 00:25:36.900
+has gone through all the same story
+
+00:25:36.900 --> 00:25:38.260
+as every previous bear.
+
+00:25:38.260 --> 00:25:39.540
+You have a top heavy market,
+
+00:25:39.540 --> 00:25:41.540
+too many people buy at a high price.
+
+00:25:41.540 --> 00:25:44.620
+As it falls, breakthrough people's cost basis levels,
+
+00:25:44.620 --> 00:25:45.900
+they start to panic.
+
+00:25:45.900 --> 00:25:48.620
+The coins start to roll down the hill
+
+00:25:48.620 --> 00:25:51.020
+until they eventually go from a high energy state
+
+00:25:51.020 --> 00:25:56.020
+at 100k plus, down to a low energy state at 60k plus.
+
+00:25:56.020 --> 00:25:58.240
+And who did those coins go from?
+
+00:25:58.240 --> 00:26:01.460
+Speculators, fast money, people with leverage.
+
+00:26:01.460 --> 00:26:03.000
+Who did they go to?
+
+00:26:03.000 --> 00:26:06.240
+High conviction, long-term holders with patience
+
+00:26:06.240 --> 00:26:08.500
+and a bit more grit who've gone through this cycle
+
+00:26:08.500 --> 00:26:09.840
+a couple of times.
+
+00:26:09.840 --> 00:26:12.020
+So all of the mechanics are the same
+
+00:26:12.020 --> 00:26:14.360
+and the psychology is the same.
+
+00:26:14.360 --> 00:26:16.400
+Price, people often say that price
+
+00:26:16.400 --> 00:26:19.320
+is your ultimate source of information.
+
+00:26:19.320 --> 00:26:21.320
+What I think on chain data gives us a lens into
+
+00:26:21.320 --> 00:26:23.520
+is the layer that actually sits below price,
+
+00:26:23.520 --> 00:26:26.440
+the one thing that will always be the same.
+
+00:26:26.440 --> 00:26:28.640
+Human emotions and this piece of hardware
+
+00:26:28.640 --> 00:26:31.640
+which is perfectly designed to lose money in markets.
+
+00:26:31.640 --> 00:26:34.200
+We're trained to avoid risk, don't touch the stove,
+
+00:26:34.200 --> 00:26:36.640
+don't fall off the steps, don't hit the snail.
+
+00:26:36.640 --> 00:26:38.800
+This is what we've been taught for our whole life.
+
+00:26:38.800 --> 00:26:41.200
+In markets you have to do the opposite
+
+00:26:41.200 --> 00:26:43.360
+and it's a constant struggle.
+
+00:26:43.360 --> 00:26:45.360
+Hands up if you've mastered your emotions
+
+00:26:45.360 --> 00:26:46.560
+and you never make mistakes
+
+00:26:46.560 --> 00:26:49.080
+because you make an emotional decision.
+
+00:26:49.080 --> 00:26:53.320
+correct answer, right? Nobody. You can't do it yet. And you have to constantly fight
+
+00:26:53.320 --> 00:26:57.800
+it. Your brain wants you to lose money because it was designed for surviving in caves, not
+
+00:26:57.800 --> 00:27:03.720
+trading Bitcoin. So in terms of things to think about or tools, certainly I think that
+
+00:27:03.720 --> 00:27:09.160
+the realized price probably, at minimum, we can probably deprecate its interpretation
+
+00:27:09.160 --> 00:27:14.080
+as the cost basis for investors. For the network, yes, it is the cost basis for the
+
+00:27:14.080 --> 00:27:19.540
+network. But 50% of the unrealized profit in that network is from dead coins that just
+
+00:27:19.540 --> 00:27:25.940
+don't move. So if we're thinking about investors, interestingly, the true market means, the on-chain
+
+00:27:25.940 --> 00:27:31.960
+cost basis is almost the same as the ETFs. Why? Because the ETFs are now an average buyer.
+
+00:27:31.960 --> 00:27:38.720
+These are all average buyers. Thinking about things and removing your own bias, risk metrics
+
+00:27:38.720 --> 00:27:43.060
+or mean reversion index, trying to just take away
+
+00:27:43.060 --> 00:27:46.620
+all of the noise and not relying on any single model,
+
+00:27:46.620 --> 00:27:51.180
+but also not trying to buy the bottom or sell the top.
+
+00:27:51.180 --> 00:27:54.140
+The great thing about DCA, in a bear market,
+
+00:27:54.140 --> 00:27:56.140
+if you buy and it goes down, fantastic.
+
+00:27:56.140 --> 00:27:57.540
+You get to buy it cheaper tomorrow.
+
+00:27:57.540 --> 00:28:00.100
+If you buy and it goes up, you just bought the bottom.
+
+00:28:00.100 --> 00:28:01.820
+Well done, right, it's a win-win.
+
+00:28:01.820 --> 00:28:03.540
+Same is true in a bull market,
+
+00:28:03.540 --> 00:28:06.420
+if you DCA on the way out and it goes up, great,
+
+00:28:06.420 --> 00:28:08.300
+you get to sell more later at a higher price.
+
+00:28:08.300 --> 00:28:10.920
+If you sell and it goes down, you just sold the top.
+
+00:28:10.920 --> 00:28:11.760
+It's a win-win.
+
+00:28:12.800 --> 00:28:15.640
+And the other one is just looking for that 25%
+
+00:28:15.640 --> 00:28:18.000
+of the realized cap of the capital.
+
+00:28:18.000 --> 00:28:21.000
+Those capitulation events, they come in waves.
+
+00:28:21.000 --> 00:28:23.720
+Some is driven by price, some is driven by time,
+
+00:28:23.720 --> 00:28:25.340
+some is driven by both.
+
+00:28:25.340 --> 00:28:27.220
+The cohorts within them tell us a story
+
+00:28:27.220 --> 00:28:29.560
+about honestly people and humans.
+
+00:28:29.560 --> 00:28:31.280
+We've all lived this experience.
+
+00:28:31.280 --> 00:28:33.120
+We've all made these mistakes.
+
+00:28:33.120 --> 00:28:35.040
+On-chain data lets you see when the other people
+
+00:28:35.040 --> 00:28:37.760
+at the poker table who don't know how to bluff,
+
+00:28:37.760 --> 00:28:40.240
+You can see when their cards aren't very good.
+
+00:28:40.240 --> 00:28:42.000
+So I've got two minutes, that wraps it up.
+
+00:28:42.000 --> 00:28:44.760
+Maybe there's time for questions.
+
+00:28:44.760 --> 00:28:48.790
+So we can do a question for the end.
+
+00:28:48.790 --> 00:28:50.030
+So realized loss last night,
+
+00:28:50.030 --> 00:28:51.750
+to give you a bit of a perspective here,
+
+00:28:51.750 --> 00:28:54.270
+the total volume of realized loss in February
+
+00:28:54.270 --> 00:28:56.190
+was $2 billion in a single day.
+
+00:28:57.070 --> 00:28:59.830
+In July, it was 1.1.
+
+00:28:59.830 --> 00:29:01.910
+Last night was 1.5.
+
+00:29:01.910 --> 00:29:04.470
+And the cool thing about that 1.5,
+
+00:29:04.470 --> 00:29:07.730
+if you bought at 100K and you're selling at 55,
+
+00:29:07.730 --> 00:29:09.430
+you can lock in a large loss, right?
+
+00:29:09.430 --> 00:29:12.830
+per unit of coin, they've just got more loss to lock in.
+
+00:29:12.830 --> 00:29:16.510
+Most of this was driven by people who bought around 70, 80, 85.
+
+00:29:16.510 --> 00:29:18.470
+They've got a much smaller delta,
+
+00:29:18.470 --> 00:29:21.350
+which means there was a shit ton of coins
+
+00:29:21.350 --> 00:29:22.870
+that actually locked in that loss, right?
+
+00:29:22.870 --> 00:29:26.150
+Because per unit, so yeah, last night we had a lot of fear.
+
+00:29:26.150 --> 00:29:27.710
+1.5 billion in a single day.
+
+00:29:35.320 --> 00:29:36.480
+First of all, thank you.
+
+00:29:36.480 --> 00:29:38.240
+This was an amazing presentation.
+
+00:29:38.240 --> 00:29:41.200
+Some of the charts that you showed made a lot of sense,
+
+00:29:41.200 --> 00:29:44.280
+especially when were the long-term holders buying,
+
+00:29:44.280 --> 00:29:46.300
+when were the long term holders selling,
+
+00:29:46.300 --> 00:29:48.920
+what were the short holders doing?
+
+00:29:48.920 --> 00:29:52.700
+So this actually brings me to an interesting point
+
+00:29:52.700 --> 00:29:54.940
+that there are certain patterns that you're seeing
+
+00:29:54.940 --> 00:29:57.300
+in the three sell-offs that have happened
+
+00:29:57.300 --> 00:29:58.820
+in the market right now.
+
+00:29:58.820 --> 00:30:00.940
+Were you able to identify any patterns
+
+00:30:00.940 --> 00:30:03.500
+from the last market low, market cycle low,
+
+00:30:03.500 --> 00:30:07.900
+that okay when all the short term holders have sold,
+
+00:30:07.900 --> 00:30:10.460
+that was the bottom in the last couple of cycles,
+
+00:30:10.460 --> 00:30:12.020
+were there any such patterns
+
+00:30:12.020 --> 00:30:13.340
+that you were able to identify?
+
+00:30:13.340 --> 00:30:17.260
+Yeah, that 25%, that bar chart at the end, the orange one,
+
+00:30:17.260 --> 00:30:19.660
+we've got 25% of the capital in a very narrow range.
+
+00:30:19.660 --> 00:30:20.740
+That was one of the things that I was like,
+
+00:30:20.740 --> 00:30:23.100
+that feels like, I don't know what the number is,
+
+00:30:23.100 --> 00:30:25.940
+but it turns out 25% is pretty close.
+
+00:30:25.940 --> 00:30:27.660
+That quarter of all the wealth in the system
+
+00:30:27.660 --> 00:30:31.260
+being in a very narrow range, someone sold, someone bought.
+
+00:30:31.260 --> 00:30:32.300
+Okay, thank you.
+
+00:30:32.300 --> 00:30:35.740
+Now before I wrap up, I can see Michael Saylor's up next.
+
+00:30:35.740 --> 00:30:37.140
+The last time I was in America
+
+00:30:37.140 --> 00:30:40.340
+was for the Nashville Conference when Trump was talking.
+
+00:30:40.340 --> 00:30:42.620
+And at the time, they have Secret Service,
+
+00:30:42.620 --> 00:30:45.100
+It's a pain in the arse to get into the room.
+
+00:30:45.100 --> 00:30:47.580
+My talk happened to be on the same time as yours, Michael,
+
+00:30:47.580 --> 00:30:49.020
+and there was a room of about eight people,
+
+00:30:49.020 --> 00:30:50.460
+including my co-founder,
+
+00:30:50.460 --> 00:30:52.820
+and it was very much the Andreas Antonopoulos moment
+
+00:30:52.820 --> 00:30:54.100
+of on-chain data.
+
+00:30:54.100 --> 00:30:56.940
+So I'm very glad you've returned the favor
+
+00:30:56.940 --> 00:30:59.460
+if we've got eight people in the room.
+
+00:30:59.460 --> 00:31:00.460
+Thank you very much.
