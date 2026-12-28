@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import difflib
 import html as html_mod
-import os
 import re
 import sys
 import threading
@@ -227,7 +226,6 @@ def thumb_still_valid(item: dict) -> tuple[bool, str]:
     return thumb_usable(item["thumbnail"])
 
 
-
 # ============================================================== article fetch
 # Direct fetch, browser-fingerprint fetch, the feed's own copy, a reader proxy,
 # then the Wayback Machine (the last two per CFG.fallbacks).
@@ -320,8 +318,6 @@ def http_get(url: str, timeout: int, impersonate=False) -> tuple[str | None, str
 
 
 def via_reader(url: str) -> str | None:
-    if "reader" not in store.CFG.fallbacks:
-        return None
     text, status = http_get(READER.rstrip("/") + "/" + url, SLOW_ARTICLE_TIMEOUT)
     if status != "ok" or not text:
         return None
@@ -333,8 +329,6 @@ def via_reader(url: str) -> str | None:
 
 
 def via_wayback(url: str) -> str | None:
-    if "wayback" not in store.CFG.fallbacks:
-        return None
     r = net.get("https://archive.org/wayback/available?url=" + quote(url, safe=""), ARTICLE_TIMEOUT,
                    headers=net.API_HEADERS, retries=RETRIES)
     if r is None or r.status != 200:
@@ -419,7 +413,6 @@ def fetch_article(url: str, feed_text: str = "", found: dict | None = None) -> F
     if notfound:
         return Fetched(None, "gone")
     return Fetched(None, None)
-
 
 
 
@@ -720,7 +713,7 @@ def qc_report(rows: list, out=print) -> None:
     if not rows:
         out("QC: no problems")
         return
-    gh = os.environ.get("GITHUB_ACTIONS") == "true"
+    gh = store.CFG.annotate
     for cat in CATEGORIES:
         rs = [r for r in rows if r[1].category == cat]
         if not rs:
@@ -734,7 +727,6 @@ def qc_report(rows: list, out=print) -> None:
             # titles are remote text: escape them so they cannot end or start a workflow command
             titles = titles.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A").replace("::", ": :")
             print(f"::warning title=summary QC {cat}::{titles}")
-
 
 
 # ============================================================== run
@@ -754,9 +746,6 @@ BATCH, MAX_FAIL_STREAK = 25, 4
 DOUBAN_MARK_RE = re.compile(r"^(?:想[看读听讀聽]|[看读听讀聽][过過])")
 DOUBAN_DROP_RE = re.compile(r"^\s*(?:推荐|推薦|评分|評分|标签|標籤|tags?)\s*[:：]", re.I)
 DOUBAN_LABEL_RE = re.compile(r"^\s*(?:备注|備註|短评|短評)\s*[:：]\s*")
-
-OFFLINE = ("douban", "feed", "youtube", "podcast")      # never fetched, never metered
-
 
 def _ts(value) -> float:
     return d.timestamp() if (d := parse_date(value)) else float("-inf")
@@ -872,9 +861,11 @@ class Run:
 
     # ---- main loop ----
     def process(self, pending: list):
+        offline_routes = {"douban": self.do_douban, "feed": self.do_feed,     # never fetched, never metered
+                          "youtube": self.do_youtube, "podcast": self.do_podcast}
         routed = [(r, it) for it in pending if (r := route(it))]
-        offline = [x for x in routed if x[0] in OFFLINE]
-        network = [] if self.offline_only else [it for r, it in routed if r not in OFFLINE]
+        offline = [x for x in routed if x[0] in offline_routes]
+        network = [] if self.offline_only else [it for r, it in routed if r not in offline_routes]
         print(f"[SUMMARIZE] pending={len(pending)}: offline={len(offline)} network={len(network)} "
               f"(fetch cap {self.max_items})")
         for r, it in offline:
@@ -883,7 +874,7 @@ class Run:
             if r != "youtube":                # printed only once a subtitle exists
                 self.head(it, r)
             try:
-                getattr(self, "do_" + r)(it)
+                offline_routes[r](it)
             except Exception as e:           # one bad item must not end the run
                 self.n["failed"] += 1
                 print(f"    error ({type(e).__name__}: {e}), kept pending")
@@ -938,8 +929,8 @@ class Run:
                     try:
                         if isinstance(b, Exception):
                             raise b
-                        f, summary, thumb, log = b
-                        print(log, end="")
+                        f, summary, thumb, lines = b
+                        print(lines, end="")
                         self.apply_fetch(a, f, summary, thumb)
                     except Exception as e:
                         self.n["failed"] += 1
@@ -981,10 +972,8 @@ class Run:
 
     def do_youtube(self, it):
         if not it.get("thumbnail"):
-            m = re.search(r"(?:[?&]v=|/shorts/|/live/|youtu\.be/)([\w-]{6,20})(?![\w-])", it["url"])
-            if m:
-                it["thumbnail"] = f"https://img.youtube.com/vi/{m.group(1)}/mqdefault.jpg"
-                self.touch()
+            it["thumbnail"] = f"https://img.youtube.com/vi/{store.youtube_video_id(it['url'])}/mqdefault.jpg"
+            self.touch()
         if pick_subtitle(it.get("id", "")):          # else media.py hasn't fetched one yet
             self.head(it, "youtube")
             self.do_podcast(it)

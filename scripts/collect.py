@@ -178,8 +178,8 @@ def compact(text: str, limit: int = 96) -> str:
 # Telegram preview page (t.me/s/NAME), read in one streaming pass (no tree).
 # Each .tgme_widget_message[data-post] gives one post:
 #   title  the first .tgme_widget_message_text, get_text(" ", strip=True) then
-#          compact(): unchanged from the earlier tree-parser version, because the id
-#          hashes it (a different title would fork every stored post)
+#          compact(): fixed, because the id hashes it (a different title would
+#          fork every stored post)
 #   text   the post's own text (a quoted reply left out), line breaks kept,
 #          plus the link preview's title and description: the feed copy
 #   images photo / video thumbnail / link preview image, from the inline
@@ -287,7 +287,7 @@ def parse_telegram(html: str, feed: dict) -> list[Raw]:
     out = []
     for m in p.posts:
         title = m["title"] or ""
-        if not title and m["preview"]:              # no text: the link preview's title, as before
+        if not title and m["preview"]:              # no text: the link preview's title
             title = " ".join(m["preview"][0].split())
         when = parse_date(m["when"])
         if not (TG_POST.fullmatch(m["post"]) and title and when):    # attribute text becomes a url path
@@ -650,8 +650,8 @@ def thepaper_article(cid: str, now: datetime):
     r = fetch(url)
     if r is None or r.status != 200:
         return None
-    data, body, other, when = next_data(r.text), "", "", None
-    for d in walk(data):
+    page, body, other, when = r.text, "", "", None
+    for d in walk(next_data(page)):
         own = str(d.get("contId", "")) == cid
         c = d.get("content")
         if isinstance(c, str) and "<" in c:      # this article's own body first; any other only as fallback
@@ -661,8 +661,8 @@ def thepaper_article(cid: str, now: datetime):
                 other = c
         when = when or (_thepaper_date(d, now) if own else None)
     body = body or other
-    page = r.text
-    doc = textproc.elements(page)
+    if not body or when is None:                  # not in the JSON: read the markup
+        doc = textproc.elements(page)
     if not body:
         node = doc.first(lambda e: e.has_class("cententWrap"), lambda e: e.has_class("contentWrap"),
                          lambda e: e.tag == "article", lambda e: e.tag == "main")
@@ -674,7 +674,7 @@ def thepaper_article(cid: str, now: datetime):
                                         doc.text())):
         when = parse_date(m[1] + " +08:00")
     text = html_to_text(body)                     # plain text, like every other feed copy
-    images = tuple(summarize.thumb_candidates(body, url)) + tuple(summarize.thumb_candidates(r.text[:60000], url)[:2])
+    images = tuple(summarize.thumb_candidates(body, url)) + tuple(summarize.thumb_candidates(page[:60000], url)[:2])
     return (text[:FEED_CONTENT_MAX] if len(text) >= 300 else ""), when, images
 
 

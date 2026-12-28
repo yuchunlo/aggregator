@@ -194,9 +194,13 @@ class _TooLarge(Exception):
     pass
 
 
+class _Refused(Exception):
+    """A url we never connect to, or too many redirects: final, never retried."""
+
+
 def _once(method, url, ips, deadline, sink, limit, *, headers, impersonate, data, on_status=None, stall=None):
-    """One request to `url`, connected only to `ips`. Returns (status, headers,
-    location); the body goes to `sink`. Raises on transport errors.
+    """One request to `url`, connected only to `ips`. Returns (status, headers
+    with lower-case names, location); the body goes to `sink`. Raises on transport errors.
     `on_status(status)` is called once, before the first body byte reaches
     `sink` (a resumed download must know whether the server honoured the
     Range before it writes anything). `stall` = seconds without data after
@@ -229,10 +233,10 @@ def _once(method, url, ips, deadline, sink, limit, *, headers, impersonate, data
                       timeout=(min(CONNECT_TIMEOUT, left), max(left - min(CONNECT_TIMEOUT, left), 0.001)),
                       impersonate=IMPERSONATE if impersonate else None,
                       default_headers=bool(impersonate), content_callback=take)
-        hdrs = {k: v for k, v in r.headers.items()}
+        hdrs = {k.lower(): v for k, v in r.headers.items()}
         if not told:                            # no body at all
             on_status(r.status_code)
-        return r.status_code, hdrs, hdrs.get("location") or hdrs.get("Location")
+        return r.status_code, hdrs, hdrs.get("location")
 
 
 _CREDENTIALS = frozenset(("authorization", "proxy-authorization", "cookie"))
@@ -243,55 +247,59 @@ def _origin(url: str) -> tuple:
     return u.scheme.lower(), (u.hostname or "").lower(), u.port
 
 
+def _follow(method, url, deadline, sink, limit, *, headers, impersonate, data=None, **once):
+    """One exchange, redirects followed by hand: each hop is checked and
+    pinned, and credentials never follow to another origin. `sink(None)`
+    announces a hop, whose body replaces any before it. Returns (status,
+    headers, final url); raises _Refused or the transport's error."""
+    cur = url
+    for _ in range(MAX_REDIRECTS + 1):
+        t = _target(cur)
+        ips = public_addrs(*t) if t else []
+        if not ips:                             # refused before any connection
+            raise _Refused("not an http(s) url to public addresses" if cur == url
+                           else "redirect to a non-public address")
+        sink(None)
+        status, hdrs, loc = _once(method, cur, ips, deadline, sink, limit,
+                                  headers=headers, impersonate=impersonate, data=data, **once)
+        if status not in REDIRECT or not loc:
+            return status, hdrs, cur
+        nxt = urljoin(cur, loc)
+        if _origin(nxt) != _origin(cur):
+            headers = {k: v for k, v in headers.items() if k.lower() not in _CREDENTIALS}
+        cur = nxt
+        if status == 303 or (status in (301, 302) and method == "POST"):
+            method, data = "GET", None
+    raise _Refused(f"more than {MAX_REDIRECTS} redirects")
+
+
+def _too_large(e: Exception) -> bool:
+    """curl_cffi wraps what a sink raises: look one level down."""
+    return _TooLarge in {type(x) for x in (e, e.__cause__, e.__context__)}
+
+
 def _fetch(method, url, timeout, sink, limit, *, headers, impersonate=False, data=None,
            retries=0, retry_status=RETRY_STATUS):
-    """Follow redirects by hand (each hop checked and pinned); retry transport
-    failures and `retry_status` with backoff. Returns (status, headers, final
-    url) or None when the url is unsafe, too large, too slow or unreachable.
-    `sink(None)` resets a partial body before a retry or a redirect."""
-    deadline = time.monotonic() + (sum(timeout) if isinstance(timeout, tuple) else timeout)
-    attempt = 0
-    while True:
-        cur, meth, body, hdrs_out = url, method, data, headers   # a redirect rewrites this attempt only
+    """_follow, with transport failures and `retry_status` retried with backoff,
+    each time from the original request. Returns (status, headers, final url)
+    or None when the url is unsafe, too large, too slow or unreachable."""
+    deadline = time.monotonic() + timeout
+    for attempt in range(retries + 1):
+        got = None
         try:
-            for _ in range(MAX_REDIRECTS + 1):
-                t = _target(cur)
-                ips = public_addrs(*t) if t else []
-                if not ips:                     # refused before any connection: never retried
-                    return None
-                sink(None)
-                status, hdrs, loc = _once(meth, cur, ips, deadline, sink, limit,
-                                          headers=hdrs_out, impersonate=impersonate, data=body)
-                if status in REDIRECT and loc:
-                    nxt = urljoin(cur, loc)
-                    if _origin(nxt) != _origin(cur):    # credentials never follow to another origin
-                        hdrs_out = {k: v for k, v in hdrs_out.items() if k.lower() not in _CREDENTIALS}
-                    cur = nxt
-                    if status == 303 or (status in (301, 302) and meth == "POST"):
-                        meth, body = "GET", None
-                    continue
-                break
-            else:
-                return None
-        except (_TooLarge, TimeoutError):
+            got = _follow(method, url, deadline, sink, limit, headers=headers, impersonate=impersonate, data=data)
+        except (_Refused, TimeoutError):
             return None
         except Exception as e:                  # curl/transport failure (a sink abort surfaces here too)
-            if _TooLarge in {type(x) for x in (e, e.__cause__, e.__context__)} \
-                    or time.monotonic() >= deadline:
+            if _too_large(e) or time.monotonic() >= deadline:
                 return None
-            status = None
-        if status is not None and (status not in retry_status or attempt >= retries):
-            return status, hdrs, cur
-        if attempt >= retries:
-            return None
-        attempt += 1
-        wait = 0.8 * 2 ** (attempt - 1)
-        if status is not None:
-            with_retry_after = (hdrs.get("retry-after") or hdrs.get("Retry-After") or "").strip()
-            if with_retry_after.isdigit():
-                wait = min(float(with_retry_after), 30.0)
-        if time.monotonic() + wait >= deadline:
-            return (status, hdrs, cur) if status is not None else None
+        if got and got[0] not in retry_status:
+            return got
+        wait = 0.8 * 2 ** attempt
+        if got and (after := got[1].get("retry-after", "").strip()).isdigit():
+            wait = min(float(after), 30.0)
+        if attempt == retries or time.monotonic() + wait >= deadline:
+            return got
         time.sleep(wait)
 
 
@@ -372,7 +380,7 @@ def save(url: str, dest, seconds: float, max_bytes: int) -> str:
                     break
                 time.sleep(wait)
             pause = True
-            before, cur, kept = have, url, None     # kept: did this response's body go to the file
+            before, kept = have, False          # kept: does this hop's body go to the file
 
             def on_status(status):
                 """Where this response's body goes, decided before any of it is
@@ -385,41 +393,31 @@ def save(url: str, dest, seconds: float, max_bytes: int) -> str:
                     f.truncate()
 
             def sink(chunk):
-                if chunk is not None and kept:
+                nonlocal kept
+                if chunk is None:
+                    kept = False
+                elif kept:
                     f.write(chunk)
+            h = {} if impersonate else {"User-Agent": UA}
+            h["Accept-Encoding"] = "identity"   # byte offsets must be offsets in the file
+            if have or chunk:
+                h["Range"] = f"bytes={have}-{have + chunk - 1 if chunk else ''}"
             status, hdrs, error = None, {}, ""
             try:
-                for _ in range(MAX_REDIRECTS + 1):
-                    t = _target(cur)
-                    ips = public_addrs(*t) if t else []
-                    if not ips:                 # refused before any connection: never retried
-                        return failed("refused: not an http(s) url to public addresses" if cur == url
-                                      else "refused: redirect to a non-public address")
-                    h = {} if impersonate else {"User-Agent": UA}
-                    h["Accept-Encoding"] = "identity"       # byte offsets must be offsets in the file
-                    if have or chunk:
-                        h["Range"] = f"bytes={have}-{have + chunk - 1 if chunk else ''}"
-                    kept = None
-                    status, hdrs, loc = _once("GET", cur, ips, deadline, sink, max_bytes - have, headers=h,
-                                              impersonate=impersonate, data=None, on_status=on_status,
-                                              stall=DOWNLOAD_STALL)
-                    if status in REDIRECT and loc:
-                        cur, status = urljoin(cur, loc), None
-                        continue
-                    break
-                else:
-                    return failed(f"more than {MAX_REDIRECTS} redirects")
+                status, hdrs, _ = _follow("GET", url, deadline, sink, max_bytes - have, headers=h,
+                                          impersonate=impersonate, on_status=on_status, stall=DOWNLOAD_STALL)
+            except _Refused as e:
+                return failed(f"refused: {e}")
             except Exception as e:              # the transfer broke; what is on disk may be resumed
                 declared = getattr(e, "code", None) == _CURLE_FILESIZE_EXCEEDED
-                cut = _TooLarge in {type(x) for x in (e, e.__cause__, e.__context__)}
-                if declared or (cut and time.monotonic() <= deadline):
+                if declared or (_too_large(e) and time.monotonic() <= deadline):
                     return failed(f"larger than {max_bytes // (1024 * 1024)} MB")
                 error = type(e).__name__ + (f": {str(e)[:200]}" if str(e) else "")
             f.flush()
             if kept:
                 have = f.tell()
             got = have - before
-            crange = {k.lower(): v for k, v in hdrs.items()}.get("content-range", "")
+            crange = hdrs.get("content-range", "")
             if status == 200:
                 return ""
             if status == 206:
@@ -450,8 +448,3 @@ def save(url: str, dest, seconds: float, max_bytes: int) -> str:
     if idle < DOWNLOAD_TRIES:
         return failed(f"timed out after {seconds:.0f}s ({got})")
     return failed(f"gave up after {DOWNLOAD_TRIES} attempts without progress ({got})")
-
-
-def download(url: str, dest, seconds: float, max_bytes: int) -> bool:
-    """save() as a yes/no: True when the file is complete at `dest`."""
-    return not save(url, dest, seconds, max_bytes)

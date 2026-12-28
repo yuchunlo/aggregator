@@ -92,6 +92,8 @@ class Config:
     max_asr_duration: float = 3 * 3600     # longer videos are blanked; 0 = unlimited
     whisper_model: str = "base"
     whisper_compute_type: str = "int8"
+    trigger: str = "local"                 # what started the run (schedule, workflow_dispatch, ...); log only
+    annotate: bool = False                 # on GitHub Actions: `::warning::` lines become annotations
 
     @property
     def archive(self) -> Path:
@@ -145,6 +147,8 @@ class Config:
             max_asr_duration=num("MAX_ASR_DURATION_SECONDS", d.max_asr_duration, float),
             whisper_model=e.get("WHISPER_MODEL") or d.whisper_model,
             whisper_compute_type=e.get("WHISPER_COMPUTE_TYPE") or d.whisper_compute_type,
+            trigger=e.get("GITHUB_EVENT_NAME") or d.trigger,
+            annotate=env_flag(e.get("GITHUB_ACTIONS")),
         )
 
 
@@ -250,6 +254,11 @@ def ascii_lower(text: str) -> str:
 _ATTR = re.compile(r"""(?<![\w:-])([\w:-]++)\s*+=\s*+(?:"([^"]*+)"|'([^']*+)'|([^\s"'>]++))""")
 
 
+def _attrs(html: str, start: int, end: int) -> dict[str, str]:
+    return {m[1].lower(): next((v for v in m.groups()[1:] if v is not None), "")
+            for m in _ATTR.finditer(html, start, end)}
+
+
 def iter_tags(html: str, names, limit: int | None = None):
     """(name, {attr: value}) for each start tag whose lower-case name is in
     `names`, in document order. Values are raw (not unescaped)."""
@@ -270,8 +279,7 @@ def iter_tags(html: str, names, limit: int | None = None):
             j += 1
         name = html[i + 1:j].lower()
         if name in names:
-            yield name, {m[1].lower(): m[2] if m[2] is not None else m[3] if m[3] is not None else m[4]
-                         for m in _ATTR.finditer(html, j, gt)}
+            yield name, _attrs(html, j, gt)
         i = nxt
 
 
@@ -297,8 +305,7 @@ def tag_text(html: str, name: str, attrs: dict, limit: int = 2_000_000) -> str |
             pos = nxt
             continue
         pos = gt + 1
-        a = {m[1].lower(): (m[2] if m[2] is not None else m[3] if m[3] is not None else m[4]) or ""
-             for m in _ATTR.finditer(html, j, gt)}
+        a = _attrs(html, j, gt)
         if all(a.get(k.lower(), "").lower() == v.lower() for k, v in attrs.items()):
             end = low.find(close, gt, gt + 1 + limit)
             return html[gt + 1:end] if end >= 0 else None
@@ -390,7 +397,6 @@ EPISODE_RE = re.compile(
 
 def is_episode(url: str) -> bool:
     return bool(EPISODE_RE.match(url or ""))
-
 
 
 # ---- archive I/O: one line per top-level key, one line per item -------------
