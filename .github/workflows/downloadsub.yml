@@ -19,7 +19,7 @@ env:
   # ASR budget is audio-seconds (videos and podcast episodes share it).
   MAX_ASR_TOTAL_SECONDS: 28800
   MAX_TRANSCRIBE: 40                # ASR jobs per run (0 = unlimited)
-  MAX_ASR_DURATION_SECONDS: 10800   # longer videos are blanked, longer podcasts stay pending
+  MAX_ASR_DURATION_SECONDS: 14400   # longer videos are blanked, longer podcasts stay pending
   WHISPER_MODEL: small
   HF_HOME: /home/runner/.cache/huggingface
 
@@ -63,7 +63,9 @@ jobs:
         run: |
           (umask 077; printf '%s' "$YT_COOKIES" | base64 -d > "$COOKIES_PATH")
           [ -s "$COOKIES_PATH" ] || { echo "::error::cookies file is empty after decode"; exit 1; }
-          awk -F'\t' 'NF>=7 && $NF!="" {print "::add-mask::" $NF}' "$COOKIES_PATH"
+          # Credentials only (8+ characters): masking a preference cookie whose
+          # value is "1" or "en" would blank that text everywhere in the log.
+          awk -F'\t' '{sub(/\r$/, "")} NF>=7 && length($7)>=8 {print "::add-mask::" $7}' "$COOKIES_PATH"
           echo "cookies loaded, $(wc -l < "$COOKIES_PATH") lines"
 
       # Subtitles / ASR, then (same process, one archive write) summaries of the
