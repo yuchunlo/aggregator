@@ -20,6 +20,7 @@ translation beats everything, then manual beats auto, then language.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as html_mod
 import importlib.util
 import json
@@ -40,8 +41,8 @@ import net
 import store
 import summarize
 import textproc
-from store import (youtube_watch_url, BLANK_SUMMARY, UTC, choose_track, prune_subtitles, is_episode, is_pending, is_youtube, load_doc,
-                   next_data, safe_lang, save_doc, track_rank, valid_id, walk, write_atomic)
+from store import (youtube_watch_url, BLANK_SUMMARY, UTC, choose_track, prune_subtitles, is_episode, is_pending, is_youtube, iso, load_doc,
+                   next_data, parse_date, safe_lang, save_doc, track_rank, valid_id, walk, write_atomic)
 
 # The JS challenge solver comes from the pinned yt-dlp-ejs package (yt-dlp[default]);
 # `--remote-components ejs:github` would run unpinned code fetched at runtime.
@@ -49,7 +50,7 @@ BASE_ARGS = ["--no-progress", "--socket-timeout", "30"]
 # Probe and subtitles use yt-dlp's own client choice, like the first audio way:
 # a pinned client is the one YouTube refuses first (for captions: empty answers).
 SUB_ARGS = ["--ignore-no-formats"]
-# Ways to get a video's audio, tried in order until one downloads (youtube_audio).
+# Ways to get a video's audio, tried in order until one downloads (YouTube.audio).
 # A stream url that extracts fine can still be refused when fetched (HTTP 403),
 # and which player client and protocol YouTube refuses changes every few
 # months; yt-dlp never falls back to another format after a failed download.
@@ -73,7 +74,6 @@ AUDIO_LADDER = (
             "-f", "bestaudio[abr<=64]/bestaudio/bestaudio*/best"]),
 )
 AUDIO_MIN_ATTEMPT = 45       # seconds: less than this left of the timeout starts no further attempt
-_audio_worked: list = []     # the way that downloaded the last video: tried first for the next (this process only)
 # Every way failing with "no streams at all" is yt-dlp failing, not the video:
 # YouTube's player changed and the JS challenge solver fails, so only
 # storyboard images are extracted. After AUDIO_DOWN_AFTER such videos in a row
@@ -82,7 +82,6 @@ _audio_worked: list = []     # the way that downloaded the last video: tried fir
 NO_STREAMS = re.compile(r"^ERROR: \[youtube\] [\w-]+: (?:Requested format is not available"
                         r"|The page needs to be reloaded)", re.M)
 AUDIO_DOWN_AFTER = 3
-_no_streams_run: list = [0]  # consecutive videos whose every way found no streams
 # live_status values whose video has no finished recording yet (a scheduled
 # stream or premiere, or one still on air): nothing to fetch -- no captions,
 # and the audio download fails ("Premieres in 31 hours") -- until it ends.
@@ -121,26 +120,39 @@ class Limits:
                    whisper_compute_type=cfg.whisper_compute_type, **kw)
 
 
-def record_status(path, key: str, state: str, now: str) -> bool:
-    """Record one health flag (cookies "ok" / "expired") in the status file the
-    reader shows warnings from. Returns True when the file was written. A flag
-    is rewritten only when its state changes, or while it is "expired" (the
-    reader needs a fresh `checked_at` to tell a new, still rejected cookies
-    upload from an old one): a healthy run makes no daily commit. A missing or
-    damaged file starts over: it is only a hint, never the archive."""
-    p = Path(path)
+def _status(path) -> dict:
+    """status.json, or {} when it is missing or damaged: it is only a hint."""
     try:
-        doc = json.loads(p.read_text(encoding="utf-8"))
-        if not isinstance(doc, dict):
-            doc = {}
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        return doc if isinstance(doc, dict) else {}
     except (OSError, ValueError):
-        doc = {}
-    current = doc.get(key) if isinstance(doc.get(key), dict) else {}
-    if current.get("state") == state and state != "expired":
+        return {}
+
+
+def record_cookies(path, refused: str, now: str) -> bool:
+    """Record the cookies' health for the reader: "ok", or "expired" with the
+    reason. Returns True when the file was written: on a change of state, and
+    every time while "expired" (the reader needs a fresh `checked_at` to tell
+    a new, still refused upload from an old one). A healthy run makes no
+    daily commit."""
+    doc, state = _status(path), "expired" if refused else "ok"
+    old = doc.get("cookies")
+    if state == "ok" and isinstance(old, dict) and old.get("state") == "ok":
         return False
-    doc[key] = {"state": state, "checked_at": now}
-    write_atomic(p, doc)
+    doc["cookies"] = {"state": state, "checked_at": now, **({"reason": refused} if refused else {})}
+    write_atomic(path, doc)
     return True
+
+
+def cookies_history(path, now: datetime) -> str:
+    """What status.json says about earlier runs, for the log. "ok" keeps the
+    time of the first good run, "expired" that of the last bad one."""
+    c = _status(path).get("cookies")
+    at = parse_date(c.get("checked_at")) if isinstance(c, dict) else None
+    if at is None:
+        return "no earlier record"
+    what = "ok since" if c.get("state") == "ok" else f"refused ({c.get('reason') or 'unknown reason'}) at"
+    return f"{what} {iso(at)} ({(now - at).total_seconds() / 3600:.1f}h ago)"
 
 
 # yt-dlp runs untrusted extractors against remote pages, so it gets an
@@ -191,11 +203,12 @@ def ytdlp(cookies: Path | None, url: str | None, *args) -> list[str]:
     return ["yt-dlp", *auth, *BASE_ARGS, *args, *(["--", youtube_watch_url(url)] if url else [])]
 
 
-# yt-dlp's own words when the account cookies are refused. Narrow on purpose:
-# its hints for age-gated or members-only videos also mention --cookies, and
-# one such video must not end the run and flag healthy cookies as expired.
-COOKIES_REJECTED = re.compile(r"cookies (?:are|is) no longer valid|cookies? (?:have|has) (?:likely )?been rotated"
-                              r"|sign in to confirm you(?:'|’)?re not a bot", re.I)
+# yt-dlp's own words when YouTube refuses the session: the login itself has
+# ended, or this client must pass a bot check. Narrow on purpose: its hints for
+# age-gated or members-only videos also mention --cookies, and one such video
+# must not stop YouTube for the run.
+LOGIN_ENDED = re.compile(r"cookies (?:are|is) no longer valid|cookies? (?:have|has) (?:likely )?been rotated", re.I)
+BOT_CHECK = re.compile(r"sign in to confirm you(?:'|’)?re not a bot", re.I)
 
 
 # yt-dlp's own words for a video our account may never open: it belongs to
@@ -225,16 +238,10 @@ class Restricted(RuntimeError):
     """The video is closed to our account (members only): a fact about the item."""
 
 
-def cookies_rejected(stderr: str) -> bool:
-    """Only yt-dlp's own diagnostics: stdout carries remote metadata, and a
-    video titled "cookies are no longer valid" must not end the run."""
-    return bool(COOKIES_REJECTED.search(stderr or ""))
-
-
 def why_failed(stderr: str, limit: int = 300) -> str:
     """yt-dlp's reason in one short line: its ERROR lines (the first words of
     each; a geo-block error goes on to list every country), else the end of
-    stderr. Only stderr, as for cookies_rejected."""
+    stderr. Only stderr, as for refusal()."""
     lines = [l.strip() for l in (stderr or "").splitlines() if l.strip()]
     errors = [l for l in lines if l.startswith("ERROR:")] or lines[-2:]
     return " / ".join(l if len(l) <= limit else l[:limit] + "..." for l in errors) or "no output"
@@ -245,6 +252,164 @@ def discard(out_dir: Path, item_id: str) -> list[str]:
     for p in gone:
         p.unlink(missing_ok=True)
     return [p.name for p in gone]
+
+
+# ---- the YouTube session --------------------------------------------------------
+# Which youtube.com cookies make a session "logged in" for yt-dlp (its
+# _has_auth_cookies): LOGIN_INFO plus any one of the SAPISID family.
+SAPISID_COOKIES = ("SAPISID", "__Secure-1PAPISID", "__Secure-3PAPISID")
+# Together with those, what is renewed when a session is rotated. SIDCC is left
+# out: every response renews it, so it says nothing.
+SESSION_COOKIES = ("LOGIN_INFO", *SAPISID_COOKIES, "SID", "__Secure-1PSID", "__Secure-3PSID",
+                   "__Secure-1PSIDTS", "__Secure-3PSIDTS")
+
+
+def read_session(path: Path | None) -> dict[str, str]:
+    """{name: value} of the youtube.com session cookies in a Netscape file;
+    empty when there is no file or nothing usable in it."""
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines() if path else []
+    except OSError:
+        return {}
+    jar = {}
+    for line in lines:
+        f = line.removeprefix("#HttpOnly_").split("\t")
+        if len(f) >= 7 and f[0].lstrip(".") in ("youtube.com", "www.youtube.com") and f[5] in SESSION_COOKIES and f[6]:
+            jar[f[5]] = f[6]
+    return jar
+
+
+def logged_in(jar: dict) -> bool:
+    return "LOGIN_INFO" in jar and any(k in jar for k in SAPISID_COOKIES)
+
+
+def session_id(jar: dict) -> str:
+    """Eight hex digits naming this export, so two runs' logs show whether
+    they used the same secret. Never a cookie value: a truncated one-way hash."""
+    if not jar:
+        return "none"
+    return hashlib.sha256("\n".join(f"{k}={jar[k]}" for k in sorted(jar)).encode()).hexdigest()[:8]
+
+
+def refusal(stderr: str, before: dict, after: dict) -> str:
+    """Why YouTube refuses this session, or "". `before` / `after` are the
+    session cookies at the start of the run and after a call: yt-dlp writes the
+    file back, so a login YouTube ended is gone from it, whether or not yt-dlp
+    said so. An `after` with no session cookie at all is a write cut short (a
+    killed yt-dlp), not proof. Only stderr is read: stdout carries remote
+    metadata, and a video titled "cookies are no longer valid" proves nothing."""
+    had = logged_in(before)
+    if LOGIN_ENDED.search(stderr or "") or (had and after and not logged_in(after)):
+        return "session-ended"
+    if BOT_CHECK.search(stderr or ""):
+        return "bot-check" if had else "not-logged-in"
+    return ""
+
+
+REFUSED = {
+    "session-ended": "YouTube ended this login {when}: the browser it was exported from renewed the session, or "
+                     "Google revoked it (compare the time with the account's security alerts). Export the cookies again",
+    "bot-check": "YouTube asks for a bot check while the login cookies are still in place: likely the runner's IP "
+                 "or request rate, not expired cookies. Run again later before exporting again",
+    "not-logged-in": "the cookies hold no YouTube login (LOGIN_INFO and SAPISID): export them while logged in",
+}
+
+
+class YouTube:
+    """One run's yt-dlp session. Every yt-dlp call goes through call(), the one
+    place that notices a refused session, so no caller can miss it: once
+    `refused` is set, nothing more is asked of YouTube in this run."""
+
+    def __init__(self, cookies: Path | None, history: str = "no earlier record"):
+        self.cookies, self.history = cookies, history
+        self.start = read_session(cookies)
+        self.refused = ""            # a key of REFUSED
+        self.answered = 0            # videos YouTube described to us
+        self.worked = ""             # the AUDIO_LADDER way that downloaded last: tried first for the next video
+        self.no_streams = 0          # videos in a row whose every audio way found no streams
+
+    def call(self, url: str | None, timeout: float, *args) -> tuple[int | None, str, str]:
+        rc, out, err = run_cmd(ytdlp(self.cookies, url, *args), timeout)
+        if not self.refused and (why := refusal(err, self.start, read_session(self.cookies))):
+            self.refused = why
+            when = f"during this run, after {self.answered} video(s)" if self.answered else "before this run"
+            said = next((l.strip() for l in err.splitlines() if LOGIN_ENDED.search(l) or BOT_CHECK.search(l)),
+                        why_failed(err))
+            print(f"[{'BOT-CHECK' if why == 'bot-check' else 'EXPIRED'}] reason={why} id={session_id(self.start)} "
+                  f"accepted={self.answered}; earlier runs: {self.history}\n    yt-dlp: {said[:300]}")
+            print(f"::warning title=YouTube cookies {why}::{REFUSED[why].format(when=when)}")
+        return rc, out, err
+
+    def begin(self) -> None:
+        print(f"[COOKIES] id={session_id(self.start)} login={'yes' if logged_in(self.start) else 'no'} "
+              f"trigger={store.CFG.trigger}; earlier runs: {self.history}")
+
+    def end(self) -> None:
+        """How the session looks after the run. "renewed": YouTube issued new
+        values, which are gone with the runner; the secret keeps the older ones."""
+        now = read_session(self.cookies)
+        renewed = sorted(k for k in now if now[k] != self.start.get(k))
+        state = f"refused ({self.refused})" if self.refused else "ok"
+        print(f"[COOKIES] end: id={session_id(self.start)} accepted={self.answered} session {state}, "
+              + (f"renewed by YouTube: {', '.join(renewed)} (not saved to the secret)" if renewed else "unchanged"))
+        if self.audio_down:
+            print("::warning::YouTube gave no audio streams to any client: the JS challenge solver is likely "
+                  "outdated; update yt-dlp[default] in requirements.txt")
+
+    @property
+    def audio_down(self) -> str:
+        """Why no more audio is downloaded this run, or ""."""
+        return "YouTube audio extraction broken this run (yt-dlp outdated?)" if self.no_streams >= AUDIO_DOWN_AFTER else ""
+
+    def track(self, url, out_dir: Path, item_id, orig, manual, lang, info_file, timeout):
+        """Write the chosen subtitle track: from the probe's info JSON (no second
+        extraction), then once from the url (fresh extraction, e.g. for a stale
+        PO token) unless the first run settled it. (rc, stdout, stderr) of the last run."""
+        args = [*SUB_ARGS, "--skip-download", "--write-sub" if manual else "--write-auto-sub",
+                "--sub-langs", lang, "--sub-format", "vtt",
+                "-o", str(out_dir / f"{item_id}.{orig or 'und'}.%(ext)s")]   # orig is safe_lang'd
+        rc, out, err = self.call(None, timeout, "--load-info-json", str(info_file), *args)
+        if (rc == 0 and any(out_dir.glob(f"{item_id}*.vtt"))) or self.refused or no_such_track(out, err):
+            return rc, out, err
+        discard(out_dir, item_id)
+        return self.call(url, timeout, *args)
+
+    def audio(self, url: str):
+        """The audio by the first way in AUDIO_LADDER that downloads. `timeout`
+        covers all attempts together. The ladder stops early for what no other
+        way can change: the video is closed to us (Restricted), the session is
+        refused, or the time is up. What refuses one video refuses the next, so
+        the way that worked goes first for the rest of the run: the failing ways
+        cost their requests and their share of the timeout once, not per video."""
+        def fetch(d: Path, timeout: float) -> Path:
+            deadline, tried, all_no_streams = time.monotonic() + timeout, [], True
+            for name, args in sorted(AUDIO_LADDER, key=lambda way: way[0] != self.worked):
+                left = deadline - time.monotonic()
+                if tried and left < AUDIO_MIN_ATTEMPT:
+                    break
+                for p in d.glob("audio.*"):          # what a failed attempt left behind
+                    p.unlink(missing_ok=True)
+                rc, out, err = self.call(url, left, *args, "-o", f"{d}/audio.%(ext)s")
+                if why := restricted(err):
+                    raise Restricted(why)
+                files = sorted(p for p in d.glob("audio.*") if p.suffix not in (".part", ".ytdl"))
+                if rc == 0 and files:
+                    if tried:
+                        print(f"[AUDIO] {name} worked after: {'; '.join(tried)}")
+                    self.worked, self.no_streams = name, 0
+                    return files[0]
+                if rc is None:
+                    tried.append(f"{name}: timed out")
+                    break
+                tried.append(f"{name}: {why_failed(err)}")
+                all_no_streams &= bool(NO_STREAMS.search(err or ""))
+                if self.refused:
+                    break
+            if all_no_streams and len(tried) == len(AUDIO_LADDER):
+                self.no_streams += 1
+                raise NoStreams("no audio streams from any client: " + "; ".join(tried))
+            raise RuntimeError("audio download failed: " + "; ".join(tried))
+        return fetch
 
 
 # ---- ASR --------------------------------------------------------------------
@@ -462,45 +627,6 @@ def transcribe(fetch, out_dir: Path, item_id, orig, a, duration) -> tuple[Path, 
     return path, float(info.duration or 0)
 
 
-def youtube_audio(cookies: Path, url: str):
-    """The audio by the first way in AUDIO_LADDER that downloads. `timeout`
-    covers all attempts together. The ladder stops early for what no other
-    way can change: the video is closed to us (Restricted), the cookies were
-    refused, or the time is up. What refuses one video refuses the next, so
-    the way that worked goes first for the rest of the run: the failing ways
-    cost their requests and their share of the timeout once, not per video."""
-    def fetch(d: Path, timeout: float) -> Path:
-        deadline, tried, all_no_streams = time.monotonic() + timeout, [], True
-        for name, args in sorted(AUDIO_LADDER, key=lambda way: way[0] not in _audio_worked):
-            left = deadline - time.monotonic()
-            if tried and left < AUDIO_MIN_ATTEMPT:
-                break
-            for p in d.glob("audio.*"):          # what a failed attempt left behind
-                p.unlink(missing_ok=True)
-            rc, out, err = run_cmd(ytdlp(cookies, url, *args, "-o", f"{d}/audio.%(ext)s"), left)
-            if why := restricted(err):
-                raise Restricted(why)
-            files = sorted(p for p in d.glob("audio.*") if p.suffix not in (".part", ".ytdl"))
-            if rc == 0 and files:
-                if tried:
-                    print(f"[AUDIO] {name} worked after: {'; '.join(tried)}")
-                _audio_worked[:] = [name]
-                _no_streams_run[0] = 0
-                return files[0]
-            if rc is None:
-                tried.append(f"{name}: timed out")
-                break
-            tried.append(f"{name}: {why_failed(err)}")
-            all_no_streams &= bool(NO_STREAMS.search(err or ""))
-            if cookies_rejected(err):
-                break
-        if all_no_streams and len(tried) == len(AUDIO_LADDER):
-            _no_streams_run[0] += 1
-            raise NoStreams("no audio streams from any client: " + "; ".join(tried))
-        raise RuntimeError("audio download failed: " + "; ".join(tried))
-    return fetch
-
-
 def direct_audio(url: str):
     """A podcast file, through net.save: every redirect hop and every
     connection is held to public addresses, unlike a yt-dlp download; a
@@ -537,8 +663,8 @@ class Budget:
             return "faster-whisper not installed", False
         if a.max_transcribe and self.count >= a.max_transcribe:
             return "per-run item cap reached", False
-        if (limit := getattr(a, "max_run", 0)) and time.monotonic() - self.started > limit:
-            return f"run time limit reached ({limit / 60:.0f} min)", False
+        if a.max_run and time.monotonic() - self.started > a.max_run:
+            return f"run time limit reached ({a.max_run / 60:.0f} min)", False
         if a.max_asr_duration and duration > a.max_asr_duration:
             return f"{duration / 60:.0f} min > {a.max_asr_duration / 60:.0f} min cap", True
         if a.max_asr_total and duration > self.left():
@@ -551,16 +677,14 @@ class Budget:
             f"/{self.a.max_asr_total / 60:.0f}min" if self.a.max_asr_total else "")
 
 
-def asr(item, orig, duration, a, budget, out_dir, n, fetch, is_podcast=False) -> bool:
+def asr(item, orig, duration, a, budget, out_dir, n, fetch, is_podcast=False, blocked: str = "") -> bool:
     """Returns whether the item changed (a blank summary, or the length
     measured from the transcribed audio). Only the item's own nature ends it
     (BLANK): no speech, members only, or -- for a video -- longer than the cap. A podcast
-    over the cap, and every run-level failure, stays pending."""
+    over the cap, and every run-level failure, stays pending. `blocked`: why
+    nothing can be downloaded for it in this run."""
     item_id = item["id"]
-    refused = budget.refuse(duration)
-    if not refused and not is_podcast and _no_streams_run[0] >= AUDIO_DOWN_AFTER:
-        refused = "YouTube audio extraction broken this run (yt-dlp outdated?)", False
-    if refused:
+    if refused := budget.refuse(duration) or (blocked and (blocked, False)):
         why, permanent = refused
         blank = permanent and not is_podcast
         print(f"[ASR-SKIP] {item_id}: {why}" + ("" if blank else " (kept pending)"))
@@ -589,15 +713,15 @@ def asr(item, orig, duration, a, budget, out_dir, n, fetch, is_podcast=False) ->
     return False
 
 
-def closed(item, item_id, err, out_dir, n) -> bool:
+def closed(item, err, out_dir, n) -> bool:
     """True (item blanked) when yt-dlp's stderr says the video is closed to
     our account for good; one rule for the probe and the track download."""
     why = restricted(err)
     if why:
-        discard(out_dir, item_id)
+        discard(out_dir, item["id"])
         item["summary"] = BLANK_SUMMARY
         n["no_subs"] += 1
-        print(f"[RESTRICTED] {item_id}: {why} -> blank")
+        print(f"[RESTRICTED] {item['id']}: {why} -> blank")
     return bool(why)
 
 
@@ -642,19 +766,83 @@ def empty_track(stderr: str) -> bool:
     return bool(EMPTY_TRACK.search(stderr or ""))
 
 
-def fetch_track(cookies, url, out_dir: Path, item_id, orig, manual, lang, info_file, timeout):
-    """Write the chosen subtitle track: from the probe's info JSON (no second
-    extraction), then once from the url (fresh extraction, e.g. for a stale
-    PO token) unless the first run settled it. (rc, stdout, stderr) of the last run."""
-    args = [*SUB_ARGS, "--skip-download", "--write-sub" if manual else "--write-auto-sub",
-            "--sub-langs", lang, "--sub-format", "vtt",
-            "-o", str(out_dir / f"{item_id}.{orig or 'und'}.%(ext)s")]   # orig is safe_lang'd
-    rc, out, err = run_cmd(ytdlp(cookies, None, "--load-info-json", str(info_file), *args), timeout)
-    if (rc == 0 and any(out_dir.glob(f"{item_id}*.vtt"))) or cookies_rejected(err) \
-            or "no subtitles for the requested languages" in (out + err).lower():
-        return rc, out, err
-    discard(out_dir, item_id)
-    return run_cmd(ytdlp(cookies, url, *args), timeout)
+def no_such_track(out: str, err: str) -> bool:
+    return "no subtitles for the requested languages" in (out + err).lower()
+
+
+def youtube_item(item, yt: YouTube, a, budget, out_dir: Path, n) -> bool:
+    """One video: probe, then its best subtitle track, else ASR. Returns
+    whether the item changed. A refused session leaves it pending."""
+    url, item_id = item["url"], item["id"]
+    n["probed"] += 1
+    rc, out, err = yt.call(url, a.probe_timeout, *SUB_ARGS, "--skip-download", "--dump-json")
+    if yt.refused:
+        return False
+    try:
+        line = out.strip().splitlines()[-1] if rc == 0 else ""
+        info = json.loads(line) if line else None
+    except (ValueError, IndexError):
+        info = None
+    if not isinstance(info, dict):
+        if closed(item, err, out_dir, n):
+            return True
+        n["failed"] += 1
+        print(f"[FAILED] {item_id}: probe failed (exit {rc}): {why_failed(err)}")
+        return False
+    yt.answered += 1
+    # Before anything else: an upcoming or live video has no recording
+    # to caption or transcribe, and its duration is not the video's yet.
+    status = "is_live" if info.get("is_live") else str(info.get("live_status") or "")
+    if why := NOT_YET_AVAILABLE.get(status):
+        n["deferred"] += 1
+        print(f"[WAIT] {item_id}: {why} (kept pending)")
+        return False
+    orig = safe_lang(info.get("language"), None) if info.get("language") else None
+    try:
+        duration = max(float(info.get("duration") or 0), 0.0)
+    except (TypeError, ValueError):
+        duration = 0.0
+    dirty = bool(duration) and item.get("length") != int(duration)
+    if dirty:
+        item["length"] = int(duration)              # stored for the frontend
+    fallback = lambda: asr(item, orig, duration, a, budget, out_dir, n, yt.audio(url), blocked=yt.audio_down) or dirty
+
+    # track keys come from remote metadata and become a --sub-langs regex
+    tracks = [{k: v for k, v in (info.get(f) or {}).items() if safe_lang(k, None)}
+              for f in ("subtitles", "automatic_captions")]
+    choice = choose_track(*tracks, orig)
+    if choice is None:
+        return fallback()
+    manual, lang = choice
+    print(f"[TRACK] {item_id}: {lang} ({'manual' if manual else 'auto'}, orig={orig}, "
+          f"rank={track_rank(lang, orig, manual)})")
+    # The info JSON can carry session cookies: it lives in a private (0700)
+    # temp dir outside the repository, never next to the committed files.
+    with tempfile.TemporaryDirectory(prefix="ytinfo-") as d:
+        info_file = Path(d) / "info.json"
+        info_file.write_text(line, encoding="utf-8")
+        rc, out, err = yt.track(url, out_dir, item_id, orig, manual, lang, info_file, a.download_timeout)
+    if rc == 0 and any(out_dir.glob(f"{item_id}*.vtt")):
+        n["succeeded"] += 1
+        prune_subtitles(out_dir, item_id)
+    elif yt.refused:
+        discard(out_dir, item_id)
+    elif rc is None:
+        n["failed"] += 1
+        print(f"[TIMEOUT] {item_id}: cleaned {discard(out_dir, item_id)}")
+    elif rc == 0 and no_such_track(out, err):
+        return fallback()
+    elif empty_track(err):
+        # Empty twice (info JSON and a fresh extraction): as good as no captions.
+        discard(out_dir, item_id)
+        print(f"[EMPTY] {item_id}: subtitle track came back empty -> ASR")
+        return fallback()
+    elif closed(item, err, out_dir, n):
+        return True
+    else:
+        n["failed"] += 1
+        print(f"[FAILED] {item_id} (exit {rc}): {why_failed(err)}")
+    return dirty
 
 
 def main(argv=None, limits: Limits | None = None) -> int:
@@ -669,115 +857,39 @@ def main(argv=None, limits: Limits | None = None) -> int:
     if cookies and not cookies.is_file():
         print(f"WARNING: {cookies} not found; YouTube without cookies")
         cookies = None
-    status_file = cfg.status_file
     out_dir.mkdir(parents=True, exist_ok=True)
     doc = load_doc(archive)
     if n := remove_orphans(out_dir, {it.get("id") for it in doc["items"]}):
         print(f"[CLEANUP] removed {n} orphaned subtitle file(s)")
     # One subtitle per id: files left by an earlier track choice go too.
-    extra = [x for i in sorted({p.name.split(".", 1)[0] for p in out_dir.glob("*.vtt")})
-             for x in prune_subtitles(out_dir, i)]
-    if extra:
+    have = Counter(p.name.split(".", 1)[0] for p in out_dir.glob("*.vtt"))
+    if extra := [x for i, files in have.items() if files > 1 for x in prune_subtitles(out_dir, i)]:
         print(f"[CLEANUP] removed {len(extra)} lower-ranked subtitle file(s)")
-    have = {p.name.split(".", 1)[0] for p in out_dir.glob("*.vtt")}
     budget, n, dirty = Budget(a), Counter(), False
-    cookies_expired = False
+    yt = YouTube(cookies, cookies_history(cfg.status_file, datetime.now(UTC)))
 
     todo = [it for it in doc["items"] if valid_id(it.get("id")) and is_pending(it)
             and (is_youtube(it["url"]) or is_episode(it["url"])) and it["id"] not in have]
     todo.sort(key=lambda it: summarize._ts(it.get("published_at")), reverse=True)   # newest first
-    for item in todo[:a.max_items]:
+    todo = todo[:a.max_items]
+    if any(is_youtube(it["url"]) for it in todo):
+        yt.begin()
+    for item in todo:
         if budget.stop():
             print(f"[BUDGET] {budget.left() / 60:.0f} min of ASR left; rest stay pending")
             break
-        url, item_id = item["url"], item["id"]
+        podcast = is_episode(item["url"])
+        if yt.refused and not podcast:       # podcasts need no YouTube session: they carry on
+            n["skipped"] += 1
+            continue
         n["processed"] += 1
-        if is_episode(url):
-            dirty |= podcast_asr(item, a, budget, out_dir, n)
-            continue
-        n["probed"] += 1                     # a YouTube probe: the only evidence about the cookies
-        rc, out, err = run_cmd(ytdlp(cookies, url, *SUB_ARGS, "--skip-download", "--dump-json"), a.probe_timeout)
-        if cookies_rejected(err):
-            print("[EXPIRED] cookies invalid")
-            cookies_expired = True
-            break
-        try:
-            line = out.strip().splitlines()[-1] if rc == 0 else ""
-            info = json.loads(line) if line else None
-        except Exception:
-            info = None
-        if not isinstance(info, dict):
-            if closed(item, item_id, err, out_dir, n):
-                dirty = True
-                continue
-            n["failed"] += 1
-            print(f"[FAILED] {item_id}: probe failed (exit {rc}): {why_failed(err)}")
-            continue
-        # Before anything else: an upcoming or live video has no recording
-        # to caption or transcribe, and its duration is not the video's yet.
-        status = "is_live" if info.get("is_live") else str(info.get("live_status") or "")
-        if why := NOT_YET_AVAILABLE.get(status):
-            n["deferred"] += 1
-            print(f"[WAIT] {item_id}: {why} (kept pending)")
-            continue
-        orig = safe_lang(info.get("language"), None) if info.get("language") else None
-        try:
-            duration = max(float(info.get("duration") or 0), 0.0)
-        except (TypeError, ValueError):
-            duration = 0.0
-        if duration and item.get("length") != int(duration):
-            item["length"] = int(duration)          # stored for the frontend
-            dirty = True
-        fallback = lambda: asr(item, orig, duration, a, budget, out_dir, n, youtube_audio(cookies, url))
+        dirty |= podcast_asr(item, a, budget, out_dir, n) if podcast else youtube_item(item, yt, a, budget, out_dir, n)
 
-        # track keys come from remote metadata and become a --sub-langs regex
-        tracks = [{k: v for k, v in (info.get(f) or {}).items() if safe_lang(k, None)}
-                  for f in ("subtitles", "automatic_captions")]
-        choice = choose_track(*tracks, orig)
-        if choice is None:
-            dirty |= fallback()
-            continue
-        manual, lang = choice
-        print(f"[TRACK] {item_id}: {lang} ({'manual' if manual else 'auto'}, orig={orig}, "
-              f"rank={track_rank(lang, orig, manual)})")
-        # The info JSON can carry session cookies: it lives in a private (0700)
-        # temp dir outside the repository, never next to the committed files.
-        with tempfile.TemporaryDirectory(prefix="ytinfo-") as d:
-            info_file = Path(d) / "info.json"
-            info_file.write_text(line, encoding="utf-8")
-            rc, out, err = fetch_track(cookies, url, out_dir, item_id, orig, manual, lang, info_file,
-                                       a.download_timeout)
-        log = (out + err).lower()
-        if cookies_rejected(err):
-            print("[EXPIRED] cookies invalid")
-            cookies_expired = True
-            break
-        if rc is None:
-            n["failed"] += 1
-            print(f"[TIMEOUT] {item_id}: cleaned {discard(out_dir, item_id)}")
-        elif rc == 0 and any(out_dir.glob(f"{item_id}*.vtt")):
-            n["succeeded"] += 1
-            prune_subtitles(out_dir, item_id)
-        elif rc == 0 and "no subtitles for the requested languages" in log:
-            dirty |= fallback()
-        elif empty_track(err):
-            # Empty twice (info JSON and a fresh extraction): as good as no captions.
-            discard(out_dir, item_id)
-            print(f"[EMPTY] {item_id}: subtitle track came back empty -> ASR")
-            dirty |= fallback()
-        elif closed(item, item_id, err, out_dir, n):
-            dirty = True
-        else:
-            n["failed"] += 1
-            print(f"[FAILED] {item_id} (exit {rc}): {why_failed(err)}")
-
-    # No YouTube video was probed (podcasts use no cookies): leave the flag alone.
-    if cookies_expired or n["probed"]:
-        record_status(status_file, "cookies", "expired" if cookies_expired else "ok",
-                      datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    if _no_streams_run[0] >= AUDIO_DOWN_AFTER:
-        print("::warning::YouTube gave no audio streams to any client: the JS challenge solver is likely "
-              "outdated; update yt-dlp[default] in requirements.txt")
+    if n["skipped"]:
+        print(f"::warning::YouTube session refused: {n['skipped']} video(s) not tried, kept for the next run")
+    if n["probed"]:                          # the only evidence about the cookies
+        yt.end()
+        record_cookies(cfg.status_file, yt.refused, datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
     print(f"[MEDIA] done {dict(n)} ({budget})")
     if args.no_summarize:
         if dirty:

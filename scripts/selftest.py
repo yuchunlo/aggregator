@@ -128,12 +128,11 @@ def check_vtt_and_process():
         eq((ds.remove_orphans(Path(d), set()), ds.remove_orphans(Path(d), {"keep"})), (0, 1),
            "orphans removed; an empty archive removes nothing")
         eq(sorted(p.name for p in Path(d).iterdir()), ["keep.en.en.vtt"], "only orphans removed")
-    import importlib.util, types
+    import importlib.util
     real = importlib.util.find_spec
     importlib.util.find_spec = lambda name: object()
     try:
-        a = types.SimpleNamespace(no_transcribe=False, max_transcribe=0, max_asr_duration=3600,
-                                  max_asr_total=7200)
+        a = ds.Limits(max_transcribe=0, max_asr_duration=3600, max_asr_total=7200)
         b = ds.Budget(a)
         eq(b.refuse(4000)[1], True, "too long for ASR is permanent")
         b.spent = 7000
@@ -337,6 +336,19 @@ def check_thumbs():
     eq(summarize.thumb_from_page('<meta property="og:image" content="https://example.com/img/us-inflation-chart.png">',
                       "https://notdouban.com/a"), "https://example.com/img/us-inflation-chart.png",
        "hosts merely ending in 'douban.com' are not skipped")
+
+
+def check_youtube_thumbnail():
+    """The thumbnail uses the same video id rule as everything else, so every
+    url shape media accepts gets one."""
+    vid = "pInMVyeh6jY"
+    with tempfile.TemporaryDirectory() as d:
+        store.configure(data_dir=Path(d))
+        items = [{"id": f"{i:040x}", "title": "v", "url": u} for i, u in enumerate((
+            f"https://youtu.be/{vid}", f"https://www.youtube.com/watch?v={vid}", f"https://www.youtube.com/shorts/{vid}",
+            f"https://www.youtube.com/live/{vid}", f"https://www.youtube.com/embed/{vid}"))]
+        summarize.run(Path(d) / "a.json", {"items": items}, 0, offline_only=True)
+    eq({it.get("thumbnail") for it in items}, {f"https://img.youtube.com/vi/{vid}/mqdefault.jpg"}, "youtube thumbnails")
 
 
 def check_text():
@@ -713,14 +725,23 @@ def check_cookies_status():
     run must not commit every day; an idle run must not claim cookies are fine."""
     with tempfile.TemporaryDirectory() as d:
         status = Path(d) / "status.json"
-        eq(ds.record_status(status, "cookies", "ok", "t1"), True, "status: first write")
-        eq(ds.record_status(status, "cookies", "ok", "t2"), False, "status: unchanged ok is not rewritten")
+        eq(ds.record_cookies(status, "", "t1"), True, "status: first write")
+        eq(ds.record_cookies(status, "", "t2"), False, "status: unchanged ok is not rewritten")
         eq(json.loads(status.read_text())["cookies"]["checked_at"], "t1", "status: ok keeps its first time")
-        eq(ds.record_status(status, "cookies", "expired", "t3"), True, "status: ok -> expired")
-        eq(ds.record_status(status, "cookies", "expired", "t4"), True, "status: expired is refreshed every run")
-        eq(json.loads(status.read_text())["cookies"], {"state": "expired", "checked_at": "t4"}, "status: expired content")
+        eq(ds.record_cookies(status, "bot-check", "t3"), True, "status: ok -> expired")
+        eq(ds.record_cookies(status, "bot-check", "t4"), True, "status: expired is refreshed every run")
+        eq(json.loads(status.read_text())["cookies"], {"state": "expired", "checked_at": "t4", "reason": "bot-check"},
+           "status: expired content")
+        now = datetime(2026, 1, 1, 10, tzinfo=timezone.utc)
+        for text, want in (('{broken', "no earlier record"), ('{"cookies": 1}', "no earlier record"),
+                           ('{"cookies": {"state": "ok", "checked_at": "2026-01-01T00:00:00Z"}}',
+                            "ok since 2026-01-01T00:00:00Z (10.0h ago)"),
+                           ('{"cookies": {"state": "expired", "checked_at": "2026-01-01T00:00:00Z"}}',
+                            "refused (unknown reason) at 2026-01-01T00:00:00Z (10.0h ago)")):
+            status.write_text(text, encoding="utf-8")
+            eq(ds.cookies_history(status, now), want, f"status history: {text}")
         status.write_text("{broken", encoding="utf-8")
-        eq(ds.record_status(status, "cookies", "ok", "t5"), True, "status: damaged file starts over")
+        eq(ds.record_cookies(status, "", "t5"), True, "status: damaged file starts over")
 
         archive = Path(d) / "archive.json"
         yid = "c" * 40
@@ -848,7 +869,7 @@ def check_telegram_channels():
     eq(r.images, ("https://cdn4.telesco.pe/file/photo.jpg", "https://cdn4.telesco.pe/file/preview.jpg"),
        "telegram: photo and preview images, not the reply thumbnail")
     eq((r.title, raw[0].title), ("被引用的舊貼文", "第一則 重點 第二行"),
-       "telegram: title computed as before (the id hashes it), first text block, get_text(' ', strip)")
+       "telegram: title rule is fixed (the id hashes it), first text block, get_text(' ', strip)")
     eq(summarize.route({"url": r.url, "feed_content": r.content}), "feed", "telegram: summarized from the feed copy")
     eq(summarize.thumb_pick(r.images, r.url), "https://cdn4.telesco.pe/file/photo.jpg", "telegram: telesco.pe is a trusted image host")
     nested = '<div class="tgme_widget_message" data-post="a_bc/1">' * 20000
@@ -1019,8 +1040,7 @@ def check_podcast():
     eq(summarize.route(ep), None, "podcast waits for ASR")
     # No usable audio is the episode's own nature -> blank. Not reaching the
     # page is transient -> pending, untouched, retried every run.
-    class A:
-        no_transcribe, max_transcribe, max_asr_duration, max_asr_total = True, 0, 0, 0
+    A = ds.Limits(no_transcribe=True, max_transcribe=0, max_asr_duration=0, max_asr_total=0)
     url = ep["url"]
     page_no_audio = "<html><head><title>單集</title></head><body>付費內容</body></html>"
     page_private = '<meta property="og:audio" content="http://127.0.0.1/a.m4a">'
@@ -1035,7 +1055,7 @@ def check_podcast():
         for label, resp, want in cases:
             net.get = lambda *a, resp=resp, **k: resp
             it = {"id": "f" * 40, "url": url, "title": "t"}
-            n = __import__("collections").Counter()
+            n = Counter()
             changed = [ds.podcast_asr(it, A, ds.Budget(A), Path("."), n) for _ in range(3)]
             eq((it.get("summary"), changed[0]), (want, want is not None), f"podcast: {label}")
             if want is None:
@@ -1046,7 +1066,7 @@ def check_podcast():
     try:
         ds.resolve_episode = lambda u: (_ for _ in ()).throw(ValueError("parser bug"))
         it = {"id": "f" * 40, "url": url, "title": "t"}
-        eq((ds.podcast_asr(it, A, ds.Budget(A), Path("."), __import__("collections").Counter()), "summary" in it),
+        eq((ds.podcast_asr(it, A, ds.Budget(A), Path("."), Counter()), "summary" in it),
            (False, False), "podcast: a parser error is not the episode's fault -> pending")
     finally:
         ds.resolve_episode = real_resolve
@@ -1084,8 +1104,7 @@ def check_firstory_duration():
     finally:
         net.get = real_get
     # A successful ASR stores the measured length, whatever the page claimed.
-    class A:
-        no_transcribe, max_transcribe, max_asr_duration, max_asr_total = False, 0, 0, 0
+    A = ds.Limits(max_transcribe=0, max_asr_duration=0, max_asr_total=0)
     real_t, real_spec = ds.transcribe, ds.importlib.util.find_spec
     try:
         ds.transcribe = lambda *a, **k: (Path("x.vtt"), 2588.4)
@@ -1093,7 +1112,7 @@ def check_firstory_duration():
         ds.prune_subtitles = (lambda f: (lambda *a: []))(ds.prune_subtitles)
         it = {"id": "f" * 40, "url": url, "length": 51788}
         changed = ds.asr(it, "zh", 51788, A, ds.Budget(A), Path("."),
-                         __import__("collections").Counter(), None, is_podcast=True)
+                         Counter(), None, is_podcast=True)
         eq((changed, it["length"]), (True, 2588), "asr: measured audio length overwrites the estimate")
     finally:
         ds.transcribe, ds.importlib.util.find_spec = real_t, real_spec
@@ -1228,9 +1247,8 @@ def check_summary_lines():
 def check_asr_permanence():
     """Only the item's own nature ends it: no speech, or a video over the cap.
     Download failures and timeouts keep it pending (a podcast over the cap too)."""
-    import types, importlib.util
-    a = types.SimpleNamespace(no_transcribe=False, max_transcribe=0, max_asr_duration=0, max_asr_total=0,
-                              audio_timeout=1, whisper_model="x", whisper_compute_type="int8")
+    import importlib.util
+    a = ds.Limits(max_transcribe=0, max_asr_duration=0, max_asr_total=0)
     real_t, real_spec = ds.transcribe, importlib.util.find_spec
     importlib.util.find_spec = lambda name: object()
     try:
@@ -1243,7 +1261,7 @@ def check_asr_permanence():
             def boom(*_a, exc=exc):
                 raise exc
             ds.transcribe = boom
-            it, n = {"id": "a" * 40}, __import__("collections").Counter()
+            it, n = {"id": "a" * 40}, Counter()
             with tempfile.TemporaryDirectory() as d:
                 ds.asr(it, None, 60, a, ds.Budget(a), Path(d), n, None, is_podcast=podcast_)
             eq(it.get("summary"), want, f"asr: {type(exc).__name__} podcast={podcast_}")
@@ -1252,12 +1270,13 @@ def check_asr_permanence():
 
 
 def check_download_guard():
-    """Podcast audio goes through net.download: unsafe urls never reach the
+    """Podcast audio goes through net.save: unsafe urls never reach the
     network and leave no file behind; size and the 200 status are enforced."""
     with tempfile.TemporaryDirectory() as d:
         dest = Path(d) / "a.mp3"
         for u in ("http://127.0.0.1/a.mp3", "http://169.254.169.254/a.mp3", "file:///etc/passwd", "https://u:p@1.1.1.1/a"):
-            eq((net.download(u, dest, 5, 1000), dest.exists()), (False, False), f"download refused: {u}")
+            eq((net.save(u, dest, 5, 1000), dest.exists()), ("refused: not an http(s) url to public addresses", False),
+               f"download refused: {u}")
 
         def fake_once(method, url, ips, deadline, sink, limit, **kw):
             status, chunks, headers = replies.pop(0)
@@ -1272,24 +1291,19 @@ def check_download_guard():
         real = net._once
         net._once = fake_once
         try:
-            replies = [(302, [], {"location": "http://10.0.0.1/x.mp3"})]
-            eq(net.download("https://1.1.1.1/a.mp3", dest, 5, 1000), False, "download: redirect to private refused")
-            replies = [(200, [b"x" * 600, b"x" * 600], {})]
-            eq((net.download("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.exists()), (False, False),
-               "download: size cap, partial file removed")
-            replies = [(404, [b"nope"], {})]
-            eq((net.download("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.exists()), (False, False),
-               "download: non-200 refused, no file left")
             replies = [(302, [b"moved"], {"location": "https://1.1.1.1/b.mp3"}), (200, [b"ab", b"cd"], {})]
-            eq((net.download("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.read_bytes()), (True, b"abcd"),
+            eq((net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.read_bytes()), ("", b"abcd"),
                "download: body of the final hop only")
             replies = [(302, [], {"location": "http://10.0.0.1/x.mp3"})]
-            eq(net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), "refused: redirect to a non-public address",
+            eq((net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.exists()), ("refused: redirect to a non-public address", False),
                "save: says why")
             replies = [(404, [b"nope"], {})]
-            eq(net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), "HTTP 404", "save: the status is the reason")
+            eq((net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.exists()), ("HTTP 404", False), "save: the status is the reason")
             replies = [(200, [b"x" * 600, b"x" * 600], {})]
-            eq(net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), "larger than 0 MB", "save: over the cap")
+            eq((net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), dest.exists()), ("larger than 0 MB", False), "save: over the cap")
+            replies = [(302, [], {"location": "https://1.1.1.1/a.mp3"})] * (net.MAX_REDIRECTS + 1)
+            eq(net.save("https://1.1.1.1/a.mp3", dest, 5, 1000), f"refused: more than {net.MAX_REDIRECTS} redirects",
+               "save: a redirect loop ends")
         finally:
             net._once = real
 
@@ -1410,7 +1424,7 @@ def check_download_resume():
 
 
 def check_audio_ladder():
-    """youtube_audio tries each way in AUDIO_LADDER until one downloads: a
+    """YouTube.audio tries each way in AUDIO_LADDER until one downloads: a
     refused stream (HTTP 403) moves on to the next way, within one shared
     timeout. It stops early only for what no other way changes: a video closed
     to us (members only, geo-blocked -> Restricted), refused cookies, a
@@ -1424,10 +1438,12 @@ def check_audio_ladder():
        "ladder: the first way leaves the player clients to yt-dlp")
     real = ds.run_cmd
 
-    def run(replies, worked=()):
+    yt = ds.YouTube(Path("/c.txt"))
+
+    def run(replies, worked=""):
         """Play `replies` (rc, stderr, writes a file?) in order; return (result or exception, commands)."""
         cmds = []
-        ds._audio_worked[:] = worked
+        yt.worked = worked
 
         def fake(cmd, timeout):
             rc, err, writes = replies[len(cmds)]
@@ -1439,7 +1455,7 @@ def check_audio_ladder():
         try:
             with tempfile.TemporaryDirectory() as d:
                 try:
-                    got = ds.youtube_audio(Path("/c.txt"), url)(Path(d), 300)
+                    got = yt.audio(url)(Path(d), 300)
                     got = (got.name, got.read_bytes(), sorted(p.name for p in Path(d).iterdir()))
                 except Exception as e:
                     got = e
@@ -1454,8 +1470,8 @@ def check_audio_ladder():
     eq([("player_client=web_safari" in " ".join(c), "--user-agent" in c, c[-2:]) for c in cmds],
        [(False, False, ["--", url]), (True, False, ["--", url])],
        "ladder: 403 on the default clients -> HLS; no user agent override; url after --")
-    eq((ds._audio_worked, [way(c) for c in cmds]), (["hls"], ["default", "hls"]), "ladder: the way that worked is remembered")
-    got, cmds = run([(1, e403, False), (0, "", True)], worked=["premerged"])
+    eq((yt.worked, [way(c) for c in cmds]), ("hls", ["default", "hls"]), "ladder: the way that worked is remembered")
+    got, cmds = run([(1, e403, False), (0, "", True)], worked="premerged")
     eq([way(c) for c in cmds], ["premerged", "default"],
        "ladder: the remembered way goes first for the next video, the rest keep their order")
     got, cmds = run([(1, e403, False)] * len(ds.AUDIO_LADDER))
@@ -1499,8 +1515,7 @@ def check_audio_ladder():
     eq((got, seen), ("audio download failed: HTTP 403", [1410]), "podcast: the reason, and twice the time")
 
     # Past the run's wall-clock limit nothing new starts, and nothing is blanked.
-    import types
-    a = types.SimpleNamespace(no_transcribe=False, max_transcribe=0, max_asr_duration=0, max_asr_total=0, max_run=60)
+    a = ds.Limits(max_transcribe=0, max_asr_duration=0, max_asr_total=0, max_run=60)
     real_spec = ds.importlib.util.find_spec
     ds.importlib.util.find_spec = lambda name: object()
     try:
@@ -1884,15 +1899,107 @@ def check_rules_file():
 
 
 def check_cookies_rejected():
-    """Only yt-dlp's refusal of the account ends the run; hints for age-gated
-    or members-only videos mention --cookies too and must not."""
-    rej = ds.cookies_rejected
-    eq([rej(x) for x in (
-        "WARNING: [youtube] The provided YouTube account cookies are no longer valid. They have likely been rotated",
-        "ERROR: [youtube] abc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies",
-        "ERROR: [youtube] abc: Sign in to confirm your age. Use --cookies-from-browser or --cookies",
-        "ERROR: [youtube] abc: Join this channel to get access to members-only content. Use --cookies",
-        "")], [True, True, False, False, False], "cookies rejection is matched narrowly")
+    """Only YouTube's refusal of the session stops it; hints for age-gated or
+    members-only videos mention --cookies too and must not. The reason comes
+    from what is left of the login after the call."""
+    login, gone = {"LOGIN_INFO": "a", "SAPISID": "b"}, {"SID": "c"}
+    ended = "WARNING: [youtube] The provided YouTube account cookies are no longer valid. They have likely been rotated"
+    bot = "ERROR: [youtube] abc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies"
+    for label, err, before, after, want in (
+            ("yt-dlp says so", ended, login, login, "session-ended"),
+            ("bot check, login in place", bot, login, login, "bot-check"),
+            ("bot check, login cleared", bot, login, gone, "session-ended"),
+            ("bot check, never logged in", bot, gone, gone, "not-logged-in"),
+            ("login cleared, nothing said", "ERROR: HTTP Error 500", login, gone, "session-ended"),
+            ("file cut short proves nothing", "", login, {}, ""),
+            ("never logged in, no complaint", "", {}, {}, ""),
+            ("age gate", "ERROR: [youtube] abc: Sign in to confirm your age. Use --cookies", login, login, ""),
+            ("members only", "ERROR: [youtube] abc: Join this channel to get access to members-only content. "
+                             "Use --cookies", login, login, ""),
+            ("healthy", "", login, login, "")):
+        eq(ds.refusal(err, before, after), want, f"refusal: {label}")
+    eq(set(ds.REFUSED), {"session-ended", "bot-check", "not-logged-in"}, "every reason has its advice")
+
+
+def check_cookies_diagnosis():
+    """The log says why the session was refused, before or during the run and
+    at which step; the other videos are left alone, podcasts carry on, and no
+    cookie value is ever printed."""
+    line = lambda k, v, dom=".youtube.com": f"{dom}\tTRUE\t/\tTRUE\t0\t{k}\t{v}\n"
+    login = line("LOGIN_INFO", "s3cretA", "#HttpOnly_.youtube.com") + line("SAPISID", "s3cretB")
+    other = line("__Secure-3PSID", "s3cretC")
+    google = line("LOGIN_INFO", "x", ".google.com") + line("SAPISID", "x", ".google.com")
+    bot = "ERROR: [youtube] x: Sign in to confirm you're not a bot"
+    ended = "WARNING: [youtube] The provided YouTube account cookies are no longer valid. They have likely been rotated"
+    wait = json.dumps({"live_status": "is_upcoming"})
+    captioned = json.dumps({"subtitles": {"en": {}}, "language": "en"})
+    items = [{"id": c * 40, "url": f"https://www.youtube.com/watch?v=abcdefghij{c}", "title": c, "source": "y",
+              "category": "x", "published_at": f"2026-01-0{9 - k}T00:00:00Z"} for k, c in enumerate("abc")]
+    items.append({"id": "d" * 40, "url": "https://www.xiaoyuzhoufm.com/episode/6ab2546493d5eb3bdc794b18", "title": "p",
+                  "source": "y", "category": "x", "published_at": "2026-01-01T00:00:00Z"})
+    real = ds.run_cmd, ds.podcast_asr, ds.transcribe, ds.importlib.util.find_spec
+    podcasts = []
+    ds.podcast_asr = lambda item, *a: podcasts.append(item["id"]) or False
+    ds.transcribe = lambda fetch, out_dir, *a: fetch(out_dir, 300)      # the download step only
+    ds.importlib.util.find_spec = lambda name: object()
+
+    def run(cookies, *replies, before=None):
+        """replies: (rc, stdout, stderr, cookies file after the call | None), one
+        per expected yt-dlp call. Returns (log, recorded cookies status, calls)."""
+        with tempfile.TemporaryDirectory() as d:
+            jar, status, archive = Path(d) / "c.txt", Path(d) / "status.json", Path(d) / "archive.json"
+            jar.write_text(cookies, encoding="utf-8")
+            archive.write_text(json.dumps({"items": items}))
+            if before:
+                status.write_text(json.dumps({"cookies": before}))
+            calls, buf = [], io.StringIO()
+            podcasts.clear()
+
+            def fake(cmd, timeout):
+                rc, out, err, after = replies[len(calls)]
+                calls.append(cmd)
+                if after is not None:
+                    jar.write_text(after, encoding="utf-8")
+                return rc, out, err
+            ds.run_cmd = fake
+            with env(DATA_DIR=d, COOKIES_PATH=jar, GITHUB_EVENT_NAME="schedule"), contextlib.redirect_stdout(buf):
+                ds.main([])
+            log = buf.getvalue()
+            eq(("s3cret" in log, len(calls), podcasts), (False, len(replies), ["d" * 40]),
+               f"cookies: no value logged, no call after a refusal, the podcast still handled: {log}")
+            return log, json.loads(status.read_text())["cookies"]
+
+    def has(log, *parts):
+        return [p for p in parts if p not in log]
+
+    ok = (0, wait, "", None)
+    try:
+        log, state = run(login + other, ok, ok, ok)
+        eq((has(log, "login=yes trigger=schedule", "no earlier record", "accepted=3 session ok, unchanged"),
+            state["state"], "::warning" in log), ([], "ok", False), f"cookies: healthy run {log}")
+        log, state = run(login + other, (1, "", ended, other), before={"state": "ok", "checked_at": "2026-01-01T00:00:00Z"})
+        eq((has(log, "[EXPIRED] reason=session-ended", "before this run", "earlier runs: ok since 2026-01-01T00:00:00Z",
+                "yt-dlp: WARNING: [youtube] The provided", "2 video(s) not tried"), state["state"], state["reason"]),
+           ([], "expired", "session-ended"), f"cookies: ended between runs {log}")
+        log, _ = run(login + other, ok, (1, "", bot, other))
+        eq(has(log, "reason=session-ended", "during this run, after 1 video(s)", "1 video(s) not tried"), [],
+           f"cookies: ended during the run {log}")
+        log, state = run(login + other, (1, "", bot, None))
+        eq((has(log, "[BOT-CHECK] reason=bot-check"), "[EXPIRED]" in log, state["reason"]), ([], False, "bot-check"),
+           f"cookies: login still in place -> bot check {log}")
+        log, _ = run(google + other, (1, "", bot, None))
+        eq(has(log, "login=no", "reason=not-logged-in"), [], f"cookies: another site's login does not count {log}")
+        # Refused at a later step than the probe: noticed there, not at the next video.
+        for step, info in (("subtitles", captioned), ("audio", json.dumps({"duration": 60}))):
+            log, state = run(login + other, (0, info, "", None), (1, "", bot, other))
+            eq((has(log, "reason=session-ended", "2 video(s) not tried"), state["state"]), ([], "expired"),
+               f"cookies: refused at the {step} step {log}")
+        log, _ = run(login + other, ok, ok, (0, wait, "", login + line("__Secure-3PSID", "s3cretD")))
+        eq(has(log, "renewed by YouTube: __Secure-3PSID"), [], f"cookies: renewal {log}")
+    finally:
+        ds.run_cmd, ds.podcast_asr, ds.transcribe, ds.importlib.util.find_spec = real
+    a, b = {"SID": "1"}, {"SID": "2"}
+    eq((ds.session_id(a) == ds.session_id(dict(a)), ds.session_id(a) == ds.session_id(b)), (True, False), "session id")
 
 
 def check_members_only():
@@ -1900,8 +2007,8 @@ def check_members_only():
     (probe, audio), never from stdout, never confused with expired cookies."""
     err = ("ERROR: [youtube] 0imagd_kdA8: This video is available to this channel's members on level: "
            "Tier 1. Join this channel to get access to members-only content")
-    eq((ds.restricted(err), ds.restricted("WARNING: " + err[7:]), ds.cookies_rejected(err)),
-       ("members only", None, False), "members-only: ERROR lines only, not a cookies failure")
+    eq((ds.restricted(err), ds.restricted("WARNING: " + err[7:]), ds.refusal(err, {}, {})),
+       ("members only", None, ""), "members-only: ERROR lines only, not a cookies failure")
     with tempfile.TemporaryDirectory() as d:
         archive = Path(d) / "archive.json"
         item = {"id": "b" * 40, "title": "t", "source": "s", "category": "c",
@@ -1916,9 +2023,7 @@ def check_members_only():
             finally:
                 ds.run_cmd = real
             eq(json.loads(archive.read_text())["items"][0].get("summary"), want, f"members-only: {label}")
-    class A:
-        no_transcribe, max_transcribe, max_asr_duration, max_asr_total = False, 0, 0, 0
-        audio_timeout = 300
+    A = ds.Limits(max_transcribe=0, max_asr_duration=0, max_asr_total=0)
     real_run, real_spec = ds.run_cmd, ds.importlib.util.find_spec
     import types
     stub = "faster_whisper" not in sys.modules
@@ -1929,8 +2034,8 @@ def check_members_only():
         ds.importlib.util.find_spec = lambda name: object()
         it = {"id": "b" * 40, "url": item["url"]}
         with tempfile.TemporaryDirectory() as d:
-            changed = ds.asr(it, None, 60, A, ds.Budget(A), Path(d), __import__("collections").Counter(),
-                             ds.youtube_audio(None, item["url"]))
+            changed = ds.asr(it, None, 60, A, ds.Budget(A), Path(d), Counter(),
+                             ds.YouTube(None).audio(item["url"]))
         eq((changed, it.get("summary")), (True, store.BLANK_SUMMARY), "members-only: audio download -> blank")
     finally:
         ds.run_cmd, ds.importlib.util.find_spec = real_run, real_spec
@@ -1951,16 +2056,16 @@ def check_audio_down():
         return 1, "", reload if any("player_client=tv" in x for x in cmd) else nf.format("x")
     real, ds.run_cmd = ds.run_cmd, run
     real_transcribe = ds.transcribe
-    ds._no_streams_run[0], ds._audio_worked[:] = 0, []
+    yt = ds.YouTube(None)
     try:
         with tempfile.TemporaryDirectory() as d:
-            fetch = ds.youtube_audio(None, "https://youtu.be/xxxxxxxxxxx")
+            fetch = yt.audio("https://youtu.be/xxxxxxxxxxx")
             for _ in range(ds.AUDIO_DOWN_AFTER):
                 try:
                     fetch(Path(d), 600)
                 except ds.NoStreams:
                     pass
-            eq(ds._no_streams_run[0], ds.AUDIO_DOWN_AFTER, "no streams counted per video")
+            eq(yt.no_streams, ds.AUDIO_DOWN_AFTER, "no streams counted per video")
             # asr's own decision only: no whisper, no real download.
             a, n = ds.Limits(), Counter()
             budget = ds.Budget(a)
@@ -1971,15 +2076,18 @@ def check_audio_down():
                 started.append(item_id)
                 raise RuntimeError("stub")
             ds.transcribe = transcribe
-            ds.asr({"id": "a" * 40}, None, 60, a, budget, Path(d), n, fetch)
+            ds.asr({"id": "a" * 40}, None, 60, a, budget, Path(d), n, fetch, blocked=yt.audio_down)
             item = {"id": "b" * 40}
-            ds.asr(item, None, 60, a, budget, Path(d), n, fetch)
+            ds.asr(item, None, 60, a, budget, Path(d), n, fetch, blocked=yt.audio_down)
             eq((started, n["deferred"], "summary" in item), ([], 2, False), "audio down: no download, kept pending")
             ds.asr({"id": "c" * 40}, None, 60, a, budget, Path(d), n, fetch, is_podcast=True)
             eq(started, ["c" * 40], "podcasts still downloaded")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                yt.end()
+            eq("update yt-dlp[default]" in buf.getvalue(), True, "audio down: the run says what to update")
     finally:
         ds.run_cmd, ds.transcribe = real, real_transcribe
-        ds._no_streams_run[0], ds._audio_worked[:] = 0, []
 
 
 def check_subtitle_from_info_json():
@@ -2003,13 +2111,13 @@ def check_subtitle_from_info_json():
         real = ds.run_cmd
         try:
             ds.run_cmd = fake([(0, True)])
-            ds.fetch_track(None, "https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
+            ds.YouTube(None).track("https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
             eq((len(calls), "--load-info-json" in calls[0], calls[0][-2:] != ["--", "https://www.youtube.com/watch?v=xxxxxxxxxxx"],
                 "--sleep-interval" in calls[0]), (1, True, True, False), "subtitle from the info JSON, no sleep")
             calls.clear()
             (out_dir / f"{item}.en.en.vtt").unlink()
             ds.run_cmd = fake([(1, False), (0, True)])
-            ds.fetch_track(None, "https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
+            ds.YouTube(None).track("https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
             eq((len(calls), calls[1][-2:]), (2, ["--", "https://www.youtube.com/watch?v=xxxxxxxxxxx"]), "failed info-json run retried from the url")
             calls.clear()
             (out_dir / f"{item}.en.en.vtt").unlink()
@@ -2024,7 +2132,7 @@ def check_subtitle_from_info_json():
                     return 1, "", "ERROR: Did not get any data blocks"
                 return run
             ds.run_cmd = empty([False, False])
-            rc, _, err = ds.fetch_track(None, "https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
+            rc, _, err = ds.YouTube(None).track("https://youtu.be/xxxxxxxxxxx", out_dir, item, "en", True, "en", info, 5)
             eq((len(calls), ds.empty_track(err), any(not list(out_dir.glob("*.vtt")) for _ in [0])), (2, True, True),
                "empty track: tried twice, reported as empty for the ASR fallback")
             eq(any("player_client" in x or x == "--user-agent" for c in calls for x in c), False,
@@ -2123,7 +2231,7 @@ def check_tls_verified():
     """A certificate the system does not trust is refused, impersonated or not."""
     import http.server, shutil, ssl, subprocess, threading
     if not shutil.which("openssl"):
-        return
+        return eq("no openssl", "openssl", "TLS check needs openssl: a skipped check guards nothing")
     d = Path(tempfile.mkdtemp())
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(d / "k.pem"),
                     "-out", str(d / "c.pem"), "-days", "1", "-subj", "/CN=t.test",
@@ -2142,6 +2250,7 @@ def check_tls_verified():
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(d / "c.pem", d / "k.pem")
     srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv.handle_error = lambda *a: None          # the refused handshakes are the point, not news for the log
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     real = net.public_addrs
     net.public_addrs = lambda h, p: ["127.0.0.1"] if h == "t.test" else real(h, p)
@@ -2258,6 +2367,54 @@ def check_refactor_contracts():
         eq(store.prune_subtitles(d, "c" * 40), [], "prune with no file deletes nothing")
 
 
+def _sources() -> dict:
+    """{module name: parsed source} of the program itself, without this file."""
+    import ast
+    return {f.stem: ast.parse(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "scripts").glob("*.py"))
+            if f.name != "selftest.py"}
+
+
+def check_one_reader_of_the_environment():
+    """os.environ appears in store.Config.from_env, and in the two places whose
+    job it is: opml_from_env (never stored in Config) and child_env."""
+    import ast
+    found = {f"{mod}.{fn.name}" for mod, tree in _sources().items()
+             for fn in ast.walk(tree) if isinstance(fn, ast.FunctionDef)
+             for n in ast.walk(fn) if isinstance(n, ast.Attribute) and n.attr in ("environ", "getenv")}
+    top = [f"{mod}:{n.lineno}" for mod, tree in _sources().items() for st in tree.body
+           if not isinstance(st, (ast.FunctionDef, ast.ClassDef))
+           for n in ast.walk(st) if isinstance(n, ast.Attribute) and n.attr in ("environ", "getenv")]
+    eq((sorted(found), top), (["collect.opml_from_env", "media.child_env", "store.from_env"], []),
+       "environment read outside store.Config")
+
+
+def check_no_dead_code():
+    """Every import is used in its module, and every top-level name and method
+    is used by the program itself: code only a test calls is not a feature."""
+    import ast
+    trees, used, dead = _sources(), Counter(), []
+    for tree in trees.values():
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+                used[n.id] += 1
+            elif isinstance(n, ast.Attribute):
+                used[n.attr] += 1
+            elif isinstance(n, ast.ImportFrom):
+                used.update(a.name for a in n.names)
+    for mod, tree in trees.items():
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.Import, ast.ImportFrom)) and getattr(n, "module", "") != "__future__":
+                dead += [f"{mod}: import {a.name}" for a in n.names if (a.asname or a.name).split(".")[0] not in names]
+        for st in [*tree.body, *(m for c in tree.body if isinstance(c, ast.ClassDef) for m in c.body)]:
+            targets = getattr(st, "targets", None) or [getattr(st, "target", None)]
+            defined = [st.name] if hasattr(st, "name") else [n.id for t in targets if t for n in ast.walk(t)
+                                                             if isinstance(n, ast.Name)]
+            # HTMLParser calls handle_* itself
+            dead += [f"{mod}: {k}" for k in defined if not used[k] and not k.startswith(("__", "handle_"))]
+    eq(sorted(dead), [], "dead code")
+
+
 def check_tag_text_linear():
     html = "<script a" * 200_000 + ">"
     t = time.monotonic()
@@ -2299,8 +2456,26 @@ MUTATIONS = (
      'if text.count("\\ufffd") / chars > 0.02:',
      "if False:"),
     ("C17", "check_cookies_rejected", "media.py",
-     'return bool(COOKIES_REJECTED.search(stderr or ""))',
-     "return False"),
+     'return "bot-check" if had else "not-logged-in"',
+     'return ""'),
+    ("C39", "check_cookies_diagnosis", "media.py",
+     'or (had and after and not logged_in(after)):',
+     'or False:'),
+    ("C39", "check_cookies_diagnosis", "media.py",
+     'if yt.refused and not podcast:',
+     'if yt.refused:'),
+    ("C39", "check_cookies_diagnosis", "media.py",
+     '            self.refused = why\n',
+     '            self.refused = why if "--dump-json" in args else ""\n'),
+    ("C4", "check_one_reader_of_the_environment", "media.py",
+     'f"trigger={store.CFG.trigger};',
+     'f"trigger={os.environ.get(\'GITHUB_EVENT_NAME\')};'),
+    ("C40", "check_no_dead_code", "net.py",
+     "def safe_url(url: str) -> bool:",
+     "def unused():\n    pass\n\n\ndef safe_url(url: str) -> bool:"),
+    ("C35", "check_youtube_thumbnail", "summarize.py",
+     "{store.youtube_video_id(it['url'])}",
+     "{it['url'].partition('v=')[2]}"),
     ("C18", "check_not_yet_available", "media.py",
      'NOT_YET_AVAILABLE = {"is_upcoming": "not yet premiered", "is_live": "still live"}',
      "NOT_YET_AVAILABLE = {}"),
@@ -2329,11 +2504,11 @@ MUTATIONS = (
      '*(["--", youtube_watch_url(url)] if url else [])',
      "*([youtube_watch_url(url)] if url else [])"),
     ("C36", "check_audio_ladder", "media.py",
-     '            if cookies_rejected(err):\n                break\n        if all_no_streams',
-     '            if True:\n                break\n        if all_no_streams'),
+     '                if self.refused:\n                    break\n            if all_no_streams',
+     '                if True:\n                    break\n            if all_no_streams'),
     ("C38", "check_audio_down", "media.py",
-     'if not refused and not is_podcast and _no_streams_run[0] >= AUDIO_DOWN_AFTER:',
-     'if False:'),
+     'if self.no_streams >= AUDIO_DOWN_AFTER else ""',
+     'if False else ""'),
     ("C38", "check_audio_down", "media.py",
      'all_no_streams &= bool(NO_STREAMS.search(err or ""))',
      'all_no_streams = False'),
@@ -2341,8 +2516,8 @@ MUTATIONS = (
      '("not available in the runner\'s country",',
      '("not available in the runner\'s country" * 0,'),
     ("C36", "check_audio_ladder", "media.py",
-     '_audio_worked[:] = [name]',
-     '_audio_worked[:] = []'),
+     'self.worked, self.no_streams = name, 0',
+     'self.worked, self.no_streams = "", 0'),
     ("C37", "check_download_resume", "net.py",
      'have = have if status == 206 else 0',
      'have = have'),
@@ -2353,7 +2528,7 @@ MUTATIONS = (
      'chunk = _CHUNKS[host] = min(chunk, size) if chunk else size',
      'pass'),
     ("C37", "check_audio_ladder", "media.py",
-     'return f"run time limit reached ({limit / 60:.0f} min)", False',
+     'return f"run time limit reached ({a.max_run / 60:.0f} min)", False',
      'return None'),
     ("C35", "check_youtube_video_url", "media.py",
      '*(["--", youtube_watch_url(url)] if url else [])',
@@ -2391,9 +2566,9 @@ CONTRACTS = (
      'a transient failure becomes a permanent blank and the item never gets a summary',
      ('check_asr_permanence', 'check_podcast_blank_is_saved', 'check_transcript_without_content_is_final', 'check_douban_waits_for_a_copy',)),
     ('C4',
-     'environment variables are read by store.Config only; import reads no environment; page chrome means "no body", never "blocked"',
+     'environment variables are read by store.Config only (besides the OPML secret and the filtered child environment); import reads no environment; page chrome means "no body", never "blocked"',
      'tests and workflows see different settings; a chrome-only page pauses a whole site',
-     ('check_config', 'check_refactor_contracts',)),
+     ('check_config', 'check_refactor_contracts', 'check_one_reader_of_the_environment',)),
     ('C5',
      'rules.json has three sections and every rule compiles on its own',
      'one bad rule disables a whole rule group',
@@ -2443,8 +2618,8 @@ CONTRACTS = (
      'YouTube requests double and rate limiting gets more likely',
      ('check_subtitle_from_info_json',)),
     ('C17',
-     'expired cookies are recognised only from specific yt-dlp stderr messages; status.json changes only after a YouTube probe',
-     'a hostile video title stops the run; a podcast-only run misreports the cookies',
+     'a refused YouTube session is recognised only from specific yt-dlp stderr messages or the login missing from the cookies file yt-dlp wrote back; status.json changes only after a YouTube probe',
+     'a hostile video title stops YouTube for the run; a podcast-only run misreports the cookies',
      ('check_cookies_rejected', 'check_cookies_status', 'check_status_ignores_podcasts',)),
     ('C18',
      'is_upcoming / is_live videos are skipped right after the probe, no length written',
@@ -2517,7 +2692,7 @@ CONTRACTS = (
     ('C35',
      'only YouTube *videos* (a valid 11-character id from store.youtube_video_id) reach media and the youtube route; the url yt-dlp gets is always rebuilt from the id (youtube_watch_url) and names that one video; stored video urls carry no list, index, si or t parameters',
      'a ?list= url makes the probe walk the whole playlist until it times out, every day; one video shows up several times under different share parameters',
-     ('check_youtube_video_url', 'check_security',)),
+     ('check_youtube_video_url', 'check_youtube_thumbnail', 'check_security',)),
     ('C36',
      "a YouTube audio download that fails is tried again by the next way in AUDIO_LADDER (yt-dlp's own client choice first, no user agent override), within one timeout, and the way that worked goes first for the rest of the run; only a closed video (members only, geo-blocked), refused cookies or a timeout end it early; failures name each attempt's ERROR line",
      'one refused player client (HTTP 403) leaves every video without captions pending for good, and upgrading yt-dlp changes nothing because its client choice is overridden; the log shows a country list instead of the reason',
@@ -2530,6 +2705,14 @@ CONTRACTS = (
      'when every audio way finds no streams (Requested format is not available / The page needs to be reloaded) for AUDIO_DOWN_AFTER videos in a row, the rest of the run downloads no YouTube audio, keeps those items pending and leaves a ::warning:: to update yt-dlp; podcasts are unaffected',
      'an outdated JS challenge solver costs four extractions per video for every pending video, every day, raising the bot score, while the log looks like a series of per-video failures',
      ('check_audio_down',)),
+    ('C39',
+     "every yt-dlp call goes through YouTube.call, which notices a refused session at any step (probe, subtitles, audio); the reason (session-ended / bot-check / not-logged-in), before or during the run, and the export's id are logged and the reason is recorded; YouTube is then left alone for the run while podcasts carry on; no cookie value is ever logged",
+     'a refusal while downloading audio passes for one failed video; fresh cookies are exported again and again for a blocked runner IP; podcasts wait for cookies they do not need',
+     ('check_cookies_diagnosis',)),
+    ('C40',
+     'no dead code: every import, top-level name and method is used by the program itself, not only by a test',
+     'replaced code stays beside its replacement, and the next change has to understand and keep both',
+     ('check_no_dead_code',)),
 )
 
 
@@ -2571,6 +2754,30 @@ def history_in_doc(doc: str) -> list[str]:
     Quoted text (`...`) is what a program says, not what the document narrates."""
     body = re.sub(r"`[^`\n]*`", lambda m: " " * len(m[0]), doc.split("\n## 12.", 1)[0])
     return [f"ARCHITECTURE.md:{body[:m.start()].count(chr(10)) + 1} {m[0]}" for m in HISTORY_WORDS.finditer(body)]
+
+
+def stale_in_doc(doc: str) -> list[str]:
+    """Where ARCHITECTURE.md disagrees with the program (`--docs`): the §11
+    table differs from CONTRACTS, or a quoted `module.name` or CONSTANT does
+    not exist. §12 may name what is gone."""
+    out = [] if contracts_markdown() in doc else ["§11 differs from CONTRACTS (selftest.py --contracts)"]
+    body = doc.split("\n## 12.", 1)[0].replace(contracts_markdown(), "")
+    mods = {"store": store, "net": net, "textproc": textproc, "summarize": summarize, "collect": un, "media": ds}
+    known = {n for m in mods.values() for n in vars(m)} | {"CONTRACTS", "MUTATIONS"}
+    text = "\n".join(f.read_text(encoding="utf-8") for f in [*(ROOT / "scripts").glob("*.*"),
+                                                            *(ROOT / ".github/workflows").glob("*.yml")]
+                     if f.name != "selftest.py")
+    for ref in sorted(set(re.findall(r"`([A-Za-z_][\w.]*)(?:\(\))?`", body))):
+        mod, _, rest = ref.partition(".")
+        if mod in mods and rest and rest not in ("py", "json"):
+            obj = mods[mod]
+            for part in rest.split("."):
+                obj = getattr(obj, part, None) or getattr(obj, "__dataclass_fields__", {}).get(part)
+            if obj is None and f".{rest}" not in text:
+                out.append(f"`{ref}` does not exist")
+        elif re.fullmatch(r"(?!CURLOPT_)[A-Z][A-Z0-9_]{3,}", ref) and ref not in known and ref not in text:
+            out.append(f"`{ref}` does not exist")
+    return out
 
 
 def check_doc_history():
@@ -2636,9 +2843,10 @@ if __name__ == "__main__":
         print(contracts_markdown())
         sys.exit(0)
     if "--docs" in sys.argv:                  # local only: CI never reads ARCHITECTURE.md
-        hits = history_in_doc((ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8"))
+        doc = (ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8")
+        hits = [f"history belongs in §12: {h}" for h in history_in_doc(doc)] + stale_in_doc(doc)
         for h in hits:
-            print("FAIL: history belongs in §12:", h)
+            print("FAIL:", h)
         print("docs:", "FAILED" if hits else "ok")
         sys.exit(1 if hits else 0)
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None

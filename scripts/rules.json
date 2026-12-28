@@ -1,7 +1,7 @@
 {
  "_comment": [
   "三個區段各自獨立：boilerplate 在產生摘要時刪除文字；qc_chrome 用來偵測「整篇只剩介面文字」，",
-  "兩者不可合併（否則介面文字在 QC 看到之前就被刪掉）；sites 是站台表。測試時以 RULES_FILE 換掉整份檔案。"
+  "兩者不可合併（否則介面文字在 QC 看到之前就被刪掉）；sites 是站台表。"
  ],
  "version": 4,
  "boilerplate": {
@@ -28,7 +28,7 @@
    "字形：remove_block / remove_inline / cut_to_end 作用在尚未轉繁的原文上，規則必須用來源本身的字形；",
    "只有 drop_unit 先正規化成繁體（規則寫繁體即可，簡體來源同樣命中）。",
    "字幕的 [音樂]/[掌聲] 註記由 textproc.clean_caption 處理，不要寫在這裡。",
-   "新增 drop_unit 規則請用 `summarize_feed.py --mine-boilerplate N` 從實際語料挖掘後挑選。"
+   "新增 drop_unit 規則請用 `summarize.py mine N` 從實際語料挖掘後挑選。"
   ],
   "min_keep_after_cut": 80,
   "rules": [
@@ -384,10 +384,10 @@
  "sites": {
   "_comment": [
    "站台表。網域比對含子網域（host 等於或以 .網域 結尾）。",
-   "feed_first_hosts   summarize_feed 只用 feed 副本，不抓頁面",
-   "slow_hosts         extract 直接從 curl 指紋開始，逾時較長",
+   "feed_first_hosts   summarize 只用 feed 副本，不抓頁面",
+   "slow_hosts         summarize.fetch_article 直接從 curl 指紋開始，逾時較長",
    "pause_domains      被擋時整個網域本輪暫停（各子網域同一套骨架頁）",
-   "skip_hosts         summarize_feed 完全不處理（feed 副本是轉址殘骸，頁面無用）",
+   "skip_hosts         summarize 完全不處理（feed 副本是轉址殘骸，頁面無用）",
    "feed_replace       OPML xmlUrl -> 實際抓取的 feed",
    "feed_skip / feed_skip_prefix   OPML 中不抓的 feed",
    "feed_content_skip  不保留 feed 副本的媒體站（由字幕／ASR 處理）",
@@ -546,6 +546,7 @@
    "https://storage.ghost.io/c/a0/4c/a04c7225-d919-4d78-9b7c-a3fdd071349b/content/images/size/w1200/2024/01/1500x500-1.jpeg",
    "https://storage.ghost.io/c/a0/4c/a04c7225-d919-4d78-9b7c-a3fdd071349b/content/images/2024/05/floating_linebreak_600px-1.png",
    "https://www.foodnext.net/dispPageBox/foodnext/assets/img/line-leftmenu.png",
+   "https://www.foodnext.net/dispPageBox/foodnext/assets/img/login.jpg?230105",
    "https://www.thepaper.cn/_next/static/media/logo_light.4da59bed.png"
   ],
   "thumb_trusted_hosts": [
