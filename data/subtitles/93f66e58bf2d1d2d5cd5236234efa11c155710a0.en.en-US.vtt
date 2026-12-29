@@ -1,0 +1,3303 @@
+WEBVTT
+Kind: captions
+Language: en-US
+
+00:00:00.100 --> 00:00:12.270
+ 
+
+00:00:12.270 --> 00:00:15.520
+So you scaled a lot from
+2010 to-
+
+00:00:15.520 --> 00:00:16.340
+-Yeah
+-... 2020.
+
+00:00:16.340 --> 00:00:17.860
+-Yeah.
+-What were the great SEVs in
+
+00:00:17.860 --> 00:00:18.520
+Shopify history?
+
+00:00:19.340 --> 00:00:20.660
+One of the funniest ones
+
+00:00:21.300 --> 00:00:21.860
+was
+
+00:00:23.160 --> 00:00:25.980
+we had this problem where about every
+hour,
+
+00:00:26.820 --> 00:00:32.860
+the primary or the writer of the MySQL
+clusters would stall for about 30 seconds,
+
+00:00:33.680 --> 00:00:37.280
+and we couldn't figure out why. We were
+debugging this
+
+00:00:37.280 --> 00:00:42.240
+endlessly, could not figure out what was
+going on, and someone figured out when
+
+00:00:42.240 --> 00:00:45.180
+this was going on, there was an lsof
+running on these machines.
+
+00:00:46.120 --> 00:00:48.980
+I was like, "Okay, why is this lsof
+running?" And someone was
+
+00:00:48.980 --> 00:00:51.380
+tracing the kernel, figuring out, "Okay,
+this is causing a soft lockup in
+
+00:00:51.380 --> 00:00:53.580
+the kernel. Where is this lsof coming
+from?"
+
+00:00:54.920 --> 00:00:59.720
+It turns out that some of the Percona
+utilities, which are some of the
+
+00:00:59.720 --> 00:01:03.870
+Perl scripts you use to manage
+MySQL, drew in PHP as a dependency,
+
+00:01:04.700 --> 00:01:11.640
+and PHP as a dependency has some standard
+cron job that every hour goes and
+
+00:01:11.640 --> 00:01:17.160
+does an lsof to figure out which files,
+which sessions are open, and then removing
+
+00:01:17.160 --> 00:01:21.600
+the files for sessions that are no longer
+actively opened by the PHP process, and
+
+00:01:21.600 --> 00:01:24.300
+this was running every hour on all the
+MySQL instances.
+
+00:01:24.300 --> 00:01:28.680
+What were some of the great systems
+that Shopify was running, which was at a
+
+00:01:28.680 --> 00:01:33.070
+-scale that no one had run before?
+-I think Facebook had probably taken MySQL
+
+00:01:33.070 --> 00:01:35.880
+to really big heights before Shopify,
+
+00:01:36.500 --> 00:01:40.540
+but MySQL was certainly one of the systems
+that a lot of
+
+00:01:40.540 --> 00:01:45.000
+companies were just really compounding on
+through the 2010s.
+
+00:01:45.640 --> 00:01:50.780
+GitHub was in a similar situation. And so
+I think we just spent a lot of
+
+00:01:50.780 --> 00:01:53.100
+time scaling all the layers on top of
+MySQL.
+
+00:01:53.720 --> 00:01:58.580
+One of the big things was that a lot of the SaaS
+
+00:01:58.580 --> 00:02:01.560
+apps in the 2010s had been written in
+something like Ruby or Python or whatever,
+
+00:02:01.560 --> 00:02:06.000
+where you just had so many processes that
+couldn't do that many QPS per process,
+
+00:02:06.000 --> 00:02:10.140
+maybe in the tens, hundreds if you were
+lucky. And all of those processes had to
+
+00:02:10.140 --> 00:02:14.840
+have an individual connection to
+MySQL or Postgres. Postgres is
+
+00:02:14.840 --> 00:02:18.460
+actually worse at this out of the box.
+And so with MySQL, we had
+
+00:02:19.180 --> 00:02:21.240
+30, 40,000 connections open,
+
+00:02:21.960 --> 00:02:26.600
+and so you're just spending so much time
+epolling through all these
+
+00:02:26.600 --> 00:02:30.460
+connections and which ones you can operate
+on at any point in time. So we had this
+
+00:02:30.460 --> 00:02:33.590
+problem with Memcache, we had this problem
+with Redis, we had this problem with
+
+00:02:33.590 --> 00:02:34.230
+MySQL.
+
+00:02:35.000 --> 00:02:38.420
+Today, there's lots of open source proxies
+in front of all of these systems, but at
+
+00:02:38.420 --> 00:02:42.070
+the time, there wasn't really, so we had
+to play a lot of tricks to reduce this and
+
+00:02:42.070 --> 00:02:44.180
+just reduce the connection count as much
+as possible.
+
+00:02:44.180 --> 00:02:48.240
+So how was the infrastructure team
+constructed so that you could handle
+
+00:02:48.240 --> 00:02:51.960
+SEV after SEV after SEV as you're scaling
+through this?
+
+00:02:51.960 --> 00:02:54.690
+What were the really
+interesting people that
+
+00:02:55.640 --> 00:02:58.660
+gelled together to make all of this
+possible?
+
+00:02:58.660 --> 00:03:04.360
+When I joined in 2013, it was still
+a very traditional structure where it
+
+00:03:04.360 --> 00:03:08.580
+was a pure ops team, right? People who
+were just incredibly good at operating
+
+00:03:08.580 --> 00:03:12.020
+Linux systems and SSH-ing into all of
+them, the servers
+
+00:03:12.020 --> 00:03:16.640
+as cattle era. The SEVs that we had
+were not so much just the systems falling
+
+00:03:16.640 --> 00:03:19.640
+over. A lot of the SEVs we had really came
+out of
+
+00:03:21.180 --> 00:03:25.640
+large flash sales driving enormous amounts
+of traffic into Shopify at one point in
+
+00:03:25.640 --> 00:03:28.140
+-time.
+-What's the worst flash sale ever?
+
+00:03:28.140 --> 00:03:31.320
+I might not have been around for the one
+that overwhelmed the system the most,
+
+00:03:31.320 --> 00:03:36.600
+but I remember Kylie Jenner's flash sales
+as particularly challenging. I think
+
+00:03:36.600 --> 00:03:39.269
+she drove a lot of traffic even on trial
+accounts, just showing up selling
+
+00:03:39.269 --> 00:03:40.880
+-lipstick.
+-Wait, so walk me through a normal
+
+00:03:40.880 --> 00:03:41.440
+-flash sale.
+-Yeah.
+
+00:03:41.440 --> 00:03:43.300
+There's a flash sale. How does it
+happen?
+
+00:03:43.300 --> 00:03:44.710
+-Yeah.
+-What happens when a flash sale happened to
+
+00:03:44.710 --> 00:03:47.240
+-the systems?
+-So a flash sale is, generally, it's
+
+00:03:47.240 --> 00:03:51.340
+someone who has a very large following,
+and then through the 2010s, we saw this-
+
+00:03:51.340 --> 00:03:52.820
+They would post on Instagram or
+
+00:03:52.820 --> 00:03:54.140
+-something?
+-Yeah. They
+
+00:03:54.140 --> 00:03:56.920
+might have 10 million followers, 100
+million. I don't know
+
+00:03:56.920 --> 00:03:59.590
+what's a lot of followers on Instagram. 10
+million? Tens of millions?
+
+00:04:00.260 --> 00:04:04.620
+And they have some new product they
+release. And so you drop the product, and
+
+00:04:04.620 --> 00:04:09.040
+suddenly millions of people, or
+hundreds of thousands of
+
+00:04:09.040 --> 00:04:12.820
+people are trying to buy the
+same SKU at the same time. And so that
+
+00:04:12.820 --> 00:04:17.420
+turns into an enormous amount of inventory
+lock contention on MySQL on that
+
+00:04:17.420 --> 00:04:18.140
+inventory row,
+
+00:04:18.980 --> 00:04:23.000
+and that was the kind of thing that
+drove a lot of outages. So
+
+00:04:23.000 --> 00:04:26.120
+we had to do a lot of things to make sure
+that both the inventory reservation and
+
+00:04:26.120 --> 00:04:28.920
+everything would work 'cause often you
+have hundreds of thousands of people
+
+00:04:28.920 --> 00:04:31.340
+fighting for maybe 10,000 SKUs.
+
+00:04:32.260 --> 00:04:36.160
+That was pretty much all the SEVs, right?
+And so they would drive these sales, and
+
+00:04:36.160 --> 00:04:38.920
+then they would just keep dropping things,
+right? Like Kanye would have a new
+
+00:04:38.920 --> 00:04:42.960
+sneaker, put it on Shopify, and then it
+would drive an enormous amount of traffic.
+
+00:04:43.580 --> 00:04:46.440
+So how are you guys preparing for
+this? You knew that there would be flash
+
+00:04:46.440 --> 00:04:46.870
+-sales.
+-Yeah.
+
+00:04:46.870 --> 00:04:49.080
+You knew that the flash sales are
+getting bigger and bigger.
+
+00:04:49.680 --> 00:04:53.120
+How is the planning happening? How is the
+team getting ready for the next
+
+00:04:53.120 --> 00:04:56.620
+big, horrible event? And the
+horrible event can happen at any point.
+
+00:04:56.620 --> 00:04:59.880
+It's not like for
+Stripe or something, there's Cyber
+
+00:04:59.880 --> 00:05:02.560
+Monday or Black Friday. You know it's
+gonna happen on Black Friday.
+
+00:05:02.560 --> 00:05:04.400
+-Yeah.
+-But these were happening at random
+
+00:05:04.400 --> 00:05:06.560
+-points.
+-Exactly. So these were basically random
+
+00:05:06.560 --> 00:05:09.980
+events that would take from, let's say,
+1,000 requests per second to 100,000,
+
+00:05:09.980 --> 00:05:13.800
+right? So massive scaling events. And
+you're right, they could come at any
+
+00:05:13.800 --> 00:05:17.890
+moment. Of course, we also had to scale
+for Black Friday, Cyber Monday, but it was
+
+00:05:17.890 --> 00:05:21.420
+a little bit more predictable. The flash
+sales were sort of random tests, and we
+
+00:05:21.420 --> 00:05:25.080
+didn't know. Sometimes they came from a
+trial account. So the preparation was
+
+00:05:25.080 --> 00:05:29.180
+writing load testing tools. We had load
+testing tools internally trying
+
+00:05:29.180 --> 00:05:33.740
+to mimic what the users were doing. They
+were not particularly sophisticated. They
+
+00:05:33.740 --> 00:05:37.440
+were just little Ruby scripts that we ran
+on a lot of servers that were trying to
+
+00:05:37.440 --> 00:05:40.719
+reserve inventory and contend on it, and
+then we would try to figure out what the
+
+00:05:40.720 --> 00:05:44.620
+bottlenecks were. That was the
+majority of the preparation we were doing.
+
+00:05:44.620 --> 00:05:48.460
+But this was also... The first flash sales
+that I was a part of was while we were
+
+00:05:48.460 --> 00:05:52.420
+still in data centers, so we had a team
+that was racking servers ourselves. It was
+
+00:05:52.420 --> 00:05:57.200
+before the cloud. And so it was very
+difficult to manage how many servers that
+
+00:05:57.200 --> 00:05:57.700
+we needed.
+
+00:05:58.280 --> 00:06:01.760
+It's still difficult, and I'm sure
+you're also now running into this at your
+
+00:06:01.760 --> 00:06:04.719
+scale because you actually have to go to
+the clouds. It's not infinite, and you
+
+00:06:04.720 --> 00:06:08.910
+have to tell them how much you're
+expecting to use. And with GPUs,
+
+00:06:08.910 --> 00:06:12.660
+it's probably even more finite than in the
+CPU realm that I'm in
+
+00:06:12.660 --> 00:06:15.640
+now and that we were in then. But we
+were just trying to pad with as much
+
+00:06:15.640 --> 00:06:18.840
+capacity as possible. I mean, at the
+end of the day, you don't have that many
+
+00:06:18.840 --> 00:06:22.720
+choices when you have to scale very
+quickly. You can scale up. It's too slow,
+
+00:06:22.720 --> 00:06:26.710
+and in on-prem, you can't
+really scale up much. The second thing
+
+00:06:26.710 --> 00:06:33.692
+is to cache harder. So larger TTLs and
+trying to move the caching up. In the
+
+00:06:33.692 --> 00:06:37.672
+beginning at Shopify, we were doing a lot
+of the caching in Ruby, but over
+
+00:06:37.672 --> 00:06:41.772
+time we moved some of that caching into
+NGINX directly and serving it from NGINX
+
+00:06:41.772 --> 00:06:45.732
+Lua to try to just move more and more load
+off the servers.
+
+00:06:46.392 --> 00:06:50.282
+We would also do things like shedding
+load. So if someone had a massive flash
+
+00:06:50.282 --> 00:06:53.972
+sale, we would try to prioritize requests.
+If you had a cart or you had a
+
+00:06:53.972 --> 00:06:58.172
+session, we would prioritize that request
+over someone just coming to the site. So
+
+00:06:58.172 --> 00:07:02.732
+load shedding was another mechanism that
+we would use. You don't have that many
+
+00:07:02.732 --> 00:07:05.812
+other options other than that, and
+load shedding is just a way of trying
+
+00:07:05.812 --> 00:07:10.072
+to fail gracefully and failing fairly.
+Those were really the main levers that we
+
+00:07:10.072 --> 00:07:13.092
+-had.
+-How was the Shopify infrastructure
+
+00:07:13.092 --> 00:07:16.872
+organization organized? How was it in
+2013? How does
+
+00:07:16.872 --> 00:07:21.712
+it go from tens of people to
+hundreds of people or thousands of people
+
+00:07:21.712 --> 00:07:23.182
+-now?
+-There were probably
+
+00:07:24.652 --> 00:07:28.792
+5 to 10 people in 2013, maybe a few
+thousand requests per second, and then we
+
+00:07:28.792 --> 00:07:32.132
+had a team of 5 to 10 people that
+were
+
+00:07:32.891 --> 00:07:36.372
+engineers without an ops background.
+This is when people just started
+
+00:07:36.372 --> 00:07:40.672
+talking about DevOps, right? Where DevOps
+was, "Oh, maybe someone can both SSH in
+
+00:07:40.672 --> 00:07:43.952
+and run the Linux commands and also write
+software." That was almost [laughs] a
+
+00:07:43.952 --> 00:07:48.112
+novel idea back in 2013, and so that
+started to happen at Shopify. You had a
+
+00:07:48.112 --> 00:07:51.012
+bunch of people who were doing
+performance engineering stuff in the
+
+00:07:51.012 --> 00:07:54.831
+application and a bunch of people doing
+servers, and those teams ended up merging.
+
+00:07:54.831 --> 00:07:57.852
+And back then it was really scary. It
+was like, "Whoa, you're gonna have a
+
+00:07:57.852 --> 00:08:01.362
+developer writing Chef, right, to
+configure the infrastructure?"
+
+00:08:01.972 --> 00:08:06.412
+And that's what we were figuring out
+then. So those teams merged, and we ended
+
+00:08:06.412 --> 00:08:09.742
+up calling that the production engineering
+team. I think Facebook did a good job
+
+00:08:09.742 --> 00:08:10.772
+pioneering this pattern.
+
+00:08:11.392 --> 00:08:13.922
+And then it just started breaking into
+different teams.
+
+00:08:13.922 --> 00:08:16.452
+So this is actually really interesting.
+One of the things that I've learned is
+
+00:08:16.452 --> 00:08:18.972
+that it wasn't just like there was a bunch
+of great companies
+
+00:08:18.972 --> 00:08:20.612
+scaling in 2010. There's
+
+00:08:22.272 --> 00:08:27.992
+early Stripe and early GitHub and early
+Shopify and so on.
+
+00:08:27.992 --> 00:08:30.692
+There's tons of different
+companies, and they all collaborated with
+
+00:08:30.692 --> 00:08:33.472
+each other. How were the different
+infrastructure teams
+
+00:08:33.472 --> 00:08:37.332
+collaborating across organizations to
+build tools
+
+00:08:37.332 --> 00:08:37.832
+that...
+
+00:08:38.472 --> 00:08:40.752
+What are the great tools that came out
+of it? What are the great open source
+
+00:08:40.752 --> 00:08:44.532
+libraries that people use now that have
+stories in the infra wars of the
+
+00:08:44.532 --> 00:08:48.232
+-early 2010s?
+-I was just talking to Sam Lambert who runs
+
+00:08:48.232 --> 00:08:52.292
+PlanetScale, and we were talking about
+
+00:08:52.292 --> 00:08:55.652
+how in the 2010s a lot of these
+lessons, and it's probably still the case,
+
+00:08:55.652 --> 00:08:59.231
+are not written. They're shared on phone
+calls. You and I [laughs] had some
+
+00:08:59.232 --> 00:09:01.732
+of those phone calls in the early days of
+Cursor. It was like, "How do you do this?"
+
+00:09:01.732 --> 00:09:05.772
+And it's a lot of
+wisdom that honestly the models can't
+
+00:09:05.772 --> 00:09:09.342
+really train on 'cause most of this is
+just in a bunch of people's heads. And
+
+00:09:09.342 --> 00:09:12.692
+in the 2010s, there was a bit of a
+collective intelligence between
+
+00:09:12.692 --> 00:09:15.652
+-these companies.
+-Well, walk me through some of the
+
+00:09:15.652 --> 00:09:19.352
+-people you talked to.
+-We talked to Zendesk, who were
+
+00:09:19.352 --> 00:09:25.272
+also scaling Ruby and MySQL. Intercom
+was also using a bunch of the libraries
+
+00:09:25.272 --> 00:09:29.412
+that we built for caching and also Rails
+and MySQL. GitHub, of course. GitHub
+
+00:09:29.412 --> 00:09:33.272
+built things like this open source
+library called Ghost, which is something
+
+00:09:33.272 --> 00:09:35.232
+that uses the MySQL binlog to run
+
+00:09:35.972 --> 00:09:37.492
+migrations of the schema.
+
+00:09:38.132 --> 00:09:41.852
+SoundCloud built this thing called
+LHM, which was a way to use
+
+00:09:41.852 --> 00:09:46.552
+triggers in MySQL to do
+schema migrations. At Shopify, we wrote
+
+00:09:46.552 --> 00:09:49.692
+a project called Toxiproxy. I don't know,
+
+00:09:49.692 --> 00:09:51.092
+-have you ever heard of this project?
+-Yes.
+
+00:09:51.092 --> 00:09:54.052
+It was a project I started because
+everything just started failing with all
+
+00:09:54.052 --> 00:09:57.712
+these different services that we had,
+and we needed a proxy where we could
+
+00:09:57.712 --> 00:10:01.552
+guarantee that if we took down all these
+different services, that things wouldn't
+
+00:10:01.552 --> 00:10:04.672
+fail. So for example, we had a database
+that was managing all the sessions and
+
+00:10:04.672 --> 00:10:08.952
+carts, and we needed to ensure that if
+that database failed, all of Shopify
+
+00:10:08.952 --> 00:10:12.132
+stayed up so we could write tests against
+that. And I think a bunch of those
+
+00:10:12.132 --> 00:10:12.932
+companies used that.
+
+00:10:13.572 --> 00:10:17.011
+I think Sam and I, at GitHub and
+Shopify, we were on the phone
+
+00:10:17.012 --> 00:10:19.672
+together, and we were like, "Oh, what are
+you doing about this with Ruby, and how
+
+00:10:19.672 --> 00:10:23.872
+are you scaling MySQL? And is this
+proxy good, and what are you doing about
+
+00:10:23.872 --> 00:10:27.632
+connections?" And we would
+send patch files together to get
+
+00:10:27.632 --> 00:10:32.192
+Redis to scale better, and there was just
+a lot of this collective
+
+00:10:32.192 --> 00:10:36.292
+wisdom, a lot of these Ruby
+on Rails MySQL shops in the 2010s.
+
+00:10:36.292 --> 00:10:40.212
+What's the story of Logrus? Logrus is
+probably your most popular library.
+
+00:10:40.912 --> 00:10:42.092
+Yeah. [laughs]
+
+00:10:43.272 --> 00:10:48.252
+Logrus is a Go library. And I created it
+
+00:10:48.252 --> 00:10:50.982
+because I was in so many incidents where I
+was just
+
+00:10:52.032 --> 00:10:57.462
+so mad at myself from six weeks ago for
+not more intentionally thinking about what
+
+00:10:57.462 --> 00:11:01.272
+output I wanted to see from the system at
+a particular point in time. And so I
+
+00:11:01.272 --> 00:11:05.192
+wanted an API that just forced me to sit
+down and think about what information I
+
+00:11:05.192 --> 00:11:09.292
+wanna dump out. So the Logrus API is
+logrus.WithFields, and then you have
+
+00:11:09.292 --> 00:11:10.562
+to type them all out.
+
+00:11:11.232 --> 00:11:15.332
+Now, that's really the only thing
+that's well-designed about Logrus.
+
+00:11:15.332 --> 00:11:19.812
+[laughs] It does way too many allocations,
+and I haven't had time to actively
+
+00:11:19.812 --> 00:11:23.012
+maintain it very much. But it took off.
+Yeah, it took off.
+
+00:11:23.012 --> 00:11:25.612
+What does it look like when a
+library takes off?
+
+00:11:25.612 --> 00:11:31.712
+I think it has like 25,000 stars, and I
+just kept finding... People kept
+
+00:11:31.712 --> 00:11:36.242
+telling me, "Oh, I'm using Logrus. I
+really like it." And so it was just...
+
+00:11:36.242 --> 00:11:40.092
+And people got the idea of just the
+structured logging, which wasn't... This
+
+00:11:40.092 --> 00:11:44.232
+was before OpenTelemetry and all of that,
+so I think it just clicked for people.
+
+00:11:44.232 --> 00:11:48.412
+So one very interesting part that you
+mentioned in the Logrus story is,
+
+00:11:48.412 --> 00:11:51.182
+you wanna write things
+intentionally, be very careful,
+
+00:11:51.892 --> 00:11:55.972
+be thoughtful in advance of
+when you'll actually need to be
+
+00:11:55.972 --> 00:11:59.572
+thoughtful. What are other great
+engineering principles? What are the Simon
+
+00:11:59.572 --> 00:12:02.102
+-engineering principles that-
+-Yeah
+
+00:12:02.102 --> 00:12:03.692
+... one writes in an agent.md?
+
+00:12:04.472 --> 00:12:07.272
+The way I think about software in my head
+is that over time
+
+00:12:08.272 --> 00:12:09.492
+the software has to age well,
+
+00:12:10.152 --> 00:12:14.852
+and over time the software is under strain
+from time,
+
+00:12:15.872 --> 00:12:18.682
+patterns changing, the language changing,
+scale,
+
+00:12:19.392 --> 00:12:23.062
+and lots of people working on the same
+thing. And
+
+00:12:24.172 --> 00:12:27.972
+the only thing that I just keep coming
+back to, which is a major inspiration also
+
+00:12:27.972 --> 00:12:28.692
+for TurboPuffer,
+
+00:12:29.412 --> 00:12:33.811
+is just to make it as simple as possible.
+I worked at Shopify for almost a decade,
+
+00:12:33.812 --> 00:12:38.392
+and it's rare these days to have worked in
+one code base, one company for that long,
+
+00:12:39.232 --> 00:12:44.012
+and what it taught me was how software
+ages because I saw so many projects
+
+00:12:44.012 --> 00:12:50.180
+where people would spend a long time
+writing an RFC and doing a big project on
+
+00:12:50.180 --> 00:12:53.780
+something, and that was not a predictor on
+that software aging well. And then I saw
+
+00:12:53.780 --> 00:12:56.879
+sometimes where on the infrastructure
+team, we just had to hold something
+
+00:12:56.880 --> 00:12:59.520
+together with spit and bubblegum, as my
+boss used to say,
+
+00:12:59.520 --> 00:13:04.780
+and it would age phenomenally. That
+spit and bubblegum would be perfectly
+
+00:13:04.780 --> 00:13:08.760
+in place and holding water five years
+later. And so I think the biggest thing
+
+00:13:08.760 --> 00:13:12.550
+that I learned is just to let
+simplicity surprise you and complexity has
+
+00:13:12.550 --> 00:13:16.340
+to be deserved. That's the underlying
+principle. I think a lot of things follow
+
+00:13:16.340 --> 00:13:20.120
+from that. I spend a lot of time
+thinking about how different things are
+
+00:13:20.120 --> 00:13:24.700
+gonna fail if you 10X or 100X the scale.
+If you're doing any infrastructure
+
+00:13:24.700 --> 00:13:27.600
+change, it has to be able to scale 100X,
+otherwise there's no reason to make it.
+
+00:13:27.600 --> 00:13:29.280
+You're just playing musical chairs.
+
+00:13:29.920 --> 00:13:35.880
+But the aging well and letting
+simplicity start and complexity be
+
+00:13:35.880 --> 00:13:38.160
+deserved is extremely important, and it's
+
+00:13:39.060 --> 00:13:41.760
+fundamental to how we've
+designed TurboPuffer.
+
+00:13:42.380 --> 00:13:44.240
+The other thing is that
+
+00:13:45.540 --> 00:13:51.980
+being on call on the last resort pager of
+a piece of software where real people
+
+00:13:51.980 --> 00:13:56.150
+around the world are losing millions of
+dollars per minute of downtime,
+
+00:13:56.860 --> 00:14:00.970
+an enormous responsibility. We were maybe
+six to eight people on that pager,
+
+00:14:01.640 --> 00:14:07.240
+and if you got paged, you knew it
+was on you to bring the site back up. And
+
+00:14:07.240 --> 00:14:07.970
+I think that
+
+00:14:08.860 --> 00:14:14.000
+taught me how to write software in a way
+that changes you, for better or
+
+00:14:14.000 --> 00:14:14.720
+worse, right?
+
+00:14:15.340 --> 00:14:16.170
+And so
+
+00:14:16.820 --> 00:14:19.760
+with TurboPuffer for example, it's just
+what's a piece of software that I'm
+
+00:14:19.760 --> 00:14:20.960
+willing to go on call for?
+
+00:14:21.860 --> 00:14:25.740
+And it has to be extremely simple and very
+easy to debug. And back to Logrus, right,
+
+00:14:25.740 --> 00:14:26.240
+it's
+
+00:14:27.300 --> 00:14:31.120
+how do we make this as easy to debug as
+possible? Because every
+
+00:14:31.120 --> 00:14:35.150
+line of code that I write is a
+liability for someone to be on call for at
+
+00:14:35.150 --> 00:14:38.060
+-3:00 AM.
+-Well, this is super interesting. I guess
+
+00:14:38.060 --> 00:14:42.960
+one way to frame the question is,
+as you RL the models, you
+
+00:14:42.960 --> 00:14:47.380
+kind of are writing a constitution that
+the models have to follow. 'Cause not only
+
+00:14:47.380 --> 00:14:51.240
+are they trying to get better
+and better at passing a certain suite of
+
+00:14:51.240 --> 00:14:52.620
+tests, but also,
+
+00:14:53.240 --> 00:14:55.180
+we want them to write good quality code.
+
+00:14:56.039 --> 00:14:59.200
+In the same way that humans have this
+constitution that
+
+00:14:59.200 --> 00:14:59.700
+is
+
+00:15:00.200 --> 00:15:03.859
+very simple. It's not very
+complicated, but it's very
+
+00:15:03.860 --> 00:15:07.500
+widely applicable. Is there a
+software engineering constitution that we
+
+00:15:07.500 --> 00:15:11.560
+should be using to RL the models such
+that the code that comes out is
+
+00:15:13.240 --> 00:15:16.579
+good quality, stands the test of
+time? I think a lot of people generally
+
+00:15:16.580 --> 00:15:19.740
+are worried about slop that the models
+produce. We kinda wanna train them to not
+
+00:15:19.740 --> 00:15:22.480
+produce slop. What's the constitution
+that doesn't produce slop?
+
+00:15:22.480 --> 00:15:26.400
+When I talk to the models about designing
+software, it feels like they wanna design
+
+00:15:26.400 --> 00:15:27.140
+software like
+
+00:15:27.900 --> 00:15:31.840
+an eager undergrad who's
+read way too much Hacker News.
+
+00:15:32.460 --> 00:15:37.560
+I would ask you how you would RL a model
+to encode principles like that of just
+
+00:15:37.560 --> 00:15:41.320
+simplicity over everything, because it's a
+certain set of trade-offs, right? Like
+
+00:15:41.320 --> 00:15:44.560
+in TurboPuffer it's just we
+keep everything on object stores. There's
+
+00:15:44.560 --> 00:15:48.280
+no state anywhere else, and it's like,
+yeah, if you want low latency for
+
+00:15:48.280 --> 00:15:50.460
+writes, you gotta look somewhere
+else, 'cause we're not gonna give you
+
+00:15:50.460 --> 00:15:52.100
+that, 'cause I'm not willing to accept the
+trade-offs.
+
+00:15:52.800 --> 00:15:56.240
+I don't know how good the models are at
+navigating trade-offs like that. It feels
+
+00:15:56.240 --> 00:16:00.400
+like they're very eager to design
+a very perfect system, and not
+
+00:16:00.400 --> 00:16:04.160
+that eager to try to design something
+that's very simple and will age
+
+00:16:04.160 --> 00:16:07.440
+well under those kinds of pressures. But
+how can you RL that?
+
+00:16:07.440 --> 00:16:10.880
+I think one can come up with various
+ideas, right? By default you're
+
+00:16:10.880 --> 00:16:13.060
+trying to even just the thing as,
+
+00:16:14.360 --> 00:16:17.950
+write something as simple as possible,
+and when you're judging between two
+
+00:16:17.950 --> 00:16:20.670
+correct solutions, prefer the solution
+that's really simple and,
+
+00:16:21.300 --> 00:16:24.240
+another one that you could try
+to encode for is make sure it's short.
+
+00:16:24.240 --> 00:16:25.260
+-Yeah.
+-If you
+
+00:16:25.900 --> 00:16:27.650
+enforce the model to produce short things,
+
+00:16:29.500 --> 00:16:33.680
+minus the code golfing aspect, it's
+actually shorter things are
+
+00:16:33.680 --> 00:16:34.420
+generally simpler.
+
+00:16:35.020 --> 00:16:37.760
+Don't write something in 100 lines
+that you can write in 10.
+
+00:16:37.760 --> 00:16:40.760
+But I don't think it's always about the
+lines of code, right? The lines of
+
+00:16:40.760 --> 00:16:44.299
+code sometimes... something like
+TurboPuffer might
+
+00:16:44.300 --> 00:16:47.260
+accept all of its writes into Kafka or
+something like that, but now you're
+
+00:16:47.260 --> 00:16:50.480
+operating this whole other system. That
+might be less lines of code, but the
+
+00:16:50.480 --> 00:16:53.960
+system complexity is a lot higher. Do you
+give the models a
+
+00:16:53.960 --> 00:16:56.220
+-constitution?
+-Yeah, we actually write down
+
+00:16:56.220 --> 00:16:59.859
+what we think of as great code, and that's
+
+00:16:59.860 --> 00:17:03.260
+important, because if you don't
+write such a thing, the models will
+
+00:17:03.260 --> 00:17:06.200
+write all sorts of crazy shit that is
+unbelievable.
+
+00:17:06.200 --> 00:17:10.740
+Yeah. I think also thinking
+about all the graceful failure modes,
+
+00:17:10.740 --> 00:17:14.760
+right, and the recovery of the
+software is also something that we've
+
+00:17:14.760 --> 00:17:17.840
+always tried to preserve the
+property that you can shut down every
+
+00:17:17.840 --> 00:17:18.440
+single server
+
+00:17:19.280 --> 00:17:22.740
+and you lose nothing. There's no
+lost data, and it's a surprisingly
+
+00:17:22.740 --> 00:17:25.860
+difficult invariant to uphold. And so I
+think the other thing I think about with
+
+00:17:25.860 --> 00:17:28.560
+software aging are just what are the
+invariants in the system that I care
+
+00:17:28.560 --> 00:17:31.740
+about, right? We've both done
+competitive programming, right? And you're
+
+00:17:31.740 --> 00:17:34.640
+always thinking about what are the
+invariants in the system it has to hold
+
+00:17:34.640 --> 00:17:38.180
+under every condition, 'cause otherwise
+you know that it's gonna fail some test at
+
+00:17:38.180 --> 00:17:41.420
+-some point.
+-You write a famous blog. Famous-ish
+
+00:17:41.420 --> 00:17:43.820
+-blog.
+-A stalled famous-ish blog maybe.
+
+00:17:43.820 --> 00:17:45.940
+-[laughs]
+-What's the story of starting the blog?
+
+00:17:45.940 --> 00:17:49.440
+It was very inspirational
+for me when I read it back in the day,
+
+00:17:49.440 --> 00:17:54.000
+where for people who don't
+know, the blog basically walked through,
+
+00:17:54.000 --> 00:17:58.180
+for seemingly complex
+engineering problems, how can you break it
+
+00:17:58.180 --> 00:18:03.520
+down into Fermi estimates and
+actually get a fairly
+
+00:18:03.520 --> 00:18:07.460
+reliable and good estimate of what
+the system will perform under weird
+
+00:18:07.460 --> 00:18:07.960
+conditions,
+
+00:18:08.320 --> 00:18:09.000
+that is
+
+00:18:10.040 --> 00:18:12.780
+-otherwise really hard to estimate.
+-I had no idea that you read it.
+
+00:18:12.780 --> 00:18:14.500
+-I did.
+-Did you read it before we got to know each
+
+00:18:14.500 --> 00:18:15.159
+-other?
+-Mm-hmm.
+
+00:18:16.020 --> 00:18:17.280
+So what you're talking about is Napkin
+Math.
+
+00:18:17.280 --> 00:18:22.380
+-Yeah, Napkin Math.
+-Napkin Math came out of my role at
+
+00:18:22.380 --> 00:18:24.210
+Shopify. I was a principal engineer,
+
+00:18:24.840 --> 00:18:27.500
+and one of the things you do as a
+principal engineer is you're
+
+00:18:27.500 --> 00:18:31.260
+reviewing a lot of designs. So you're
+reviewing designs of, "I wanna build this
+
+00:18:31.260 --> 00:18:33.140
+product. It's gonna use the database in
+this way."
+
+00:18:33.860 --> 00:18:37.140
+And something that I found myself
+repeating a lot were just
+
+00:18:38.360 --> 00:18:42.140
+people would come to me with a benchmark
+and say, "This is how I expect this
+
+00:18:42.140 --> 00:18:42.990
+database to perform."
+
+00:18:44.120 --> 00:18:48.744
+And then they would make
+decisions based on these benchmarks. And I
+
+00:18:48.744 --> 00:18:52.504
+started to just completely distrust
+benchmarks. I still really don't
+
+00:18:52.504 --> 00:18:55.523
+like benchmarks very much, especially not
+when you're trying to make a technical
+
+00:18:55.524 --> 00:18:59.204
+argument, because benchmarks are like a
+point in time. They don't tell me anything
+
+00:18:59.204 --> 00:19:01.054
+about what the fundamental properties of
+the system are.
+
+00:19:01.784 --> 00:19:04.874
+And so the lesson that I felt like I was
+preaching
+
+00:19:04.874 --> 00:19:08.544
+in so many of these reviews, talking
+about, "Okay, this might be the
+
+00:19:08.544 --> 00:19:09.044
+benchmark,
+
+00:19:09.824 --> 00:19:10.324
+but
+
+00:19:11.024 --> 00:19:13.904
+the fundamental properties of the system
+are that,
+
+00:19:14.704 --> 00:19:17.704
+if you're trying to do a search query, for
+example, you can just do a little
+
+00:19:17.704 --> 00:19:21.384
+bit of math and figure out how many
+gigabytes of data that you have to move
+
+00:19:21.384 --> 00:19:23.204
+to serve the query, and see, okay,
+
+00:19:23.844 --> 00:19:28.224
+to serve this query, I have
+to move around a gigabyte of memory
+
+00:19:28.224 --> 00:19:28.724
+around.
+
+00:19:29.464 --> 00:19:33.024
+The DRAM can maybe do about 10 to 100
+gigabytes per second, so this should take
+
+00:19:33.024 --> 00:19:35.504
+somewhere between 1 and 10
+milliseconds."
+
+00:19:36.304 --> 00:19:38.464
+And you would come back with a benchmark
+and they were like, "Well, it takes five
+
+00:19:38.464 --> 00:19:39.864
+seconds, so we can't use this database."
+
+00:19:40.644 --> 00:19:43.564
+And it's just an unacceptable
+explanation to me because
+
+00:19:43.564 --> 00:19:46.604
+there's a gap
+between my first principle
+
+00:19:46.604 --> 00:19:50.844
+understanding of the system and my
+dumb high school math, multiplication
+
+00:19:50.844 --> 00:19:56.324
+math, and how the system is performing. So
+that gap between the first principle
+
+00:19:56.324 --> 00:20:00.464
+understanding of the system and how the
+system is actually
+
+00:20:00.464 --> 00:20:01.494
+performing in the benchmark,
+
+00:20:02.364 --> 00:20:05.684
+we have to close that gap before we can
+conclude anything, and that gap is either
+
+00:20:05.684 --> 00:20:10.003
+my stupidity, like this math is
+wrong, or it's that this system is not
+
+00:20:10.004 --> 00:20:12.384
+performing. But one of us is wrong.
+[laughs]
+
+00:20:13.024 --> 00:20:15.924
+And unless someone could close that gap,
+it was just, you're not making
+
+00:20:15.924 --> 00:20:19.423
+a compelling argument. The
+benchmark is not persuasive
+
+00:20:19.424 --> 00:20:22.524
+unless you can explain that. The benchmark
+only tells you how close you are to the
+
+00:20:22.524 --> 00:20:26.964
+theoretical floor. And so I just started a
+blog to try to explain this and to give
+
+00:20:26.964 --> 00:20:31.164
+myself a bit of a cadence of, okay, you're
+trying to do this join,
+
+00:20:31.164 --> 00:20:34.504
+how long might that take? And then just
+doing a bunch of math, running
+
+00:20:34.504 --> 00:20:37.834
+the actual test and seeing what the
+difference is, and then
+
+00:20:37.834 --> 00:20:40.444
+trying to reconcile that gap,
+right?
+
+00:20:40.444 --> 00:20:43.144
+What's your favorite blog post in the
+series of blog posts you wrote?
+
+00:20:44.024 --> 00:20:48.424
+I really like the one about TCP
+windows. Have you read that one?
+
+00:20:48.424 --> 00:20:49.124
+-Yes.
+-This one-
+
+00:20:49.124 --> 00:20:52.324
+It eats away at every single
+scaling system.
+
+00:20:52.324 --> 00:20:52.824
+Yes,
+
+00:20:53.284 --> 00:20:57.013
+it does. And it became very
+important to winning a very important deal
+
+00:20:57.013 --> 00:21:00.124
+at TurboPuffer actually [laughs] at some
+point, this blog post. So
+
+00:21:00.764 --> 00:21:03.924
+this blog post is basically, this was
+a problem that came to me at Shopify where
+
+00:21:03.924 --> 00:21:05.024
+someone was like, "Okay,
+
+00:21:05.704 --> 00:21:10.084
+why does it take three seconds to
+load a page in Australia?" Right? So
+
+00:21:10.084 --> 00:21:11.944
+you're going from Australia to US East.
+
+00:21:12.904 --> 00:21:16.224
+I'm guessing that round trip is probably
+250 milliseconds, right? There's
+
+00:21:16.224 --> 00:21:19.114
+pretty good undersea cable probably
+over the Pacific, and then you're running
+
+00:21:19.114 --> 00:21:23.324
+the 60 milliseconds cross-continent,
+probably around 250 to 200 milliseconds,
+
+00:21:23.324 --> 00:21:23.824
+right?
+
+00:21:24.364 --> 00:21:28.524
+But the page load was taking three
+seconds on a vanilla Shopify store.
+
+00:21:28.524 --> 00:21:30.904
+You just spin it up and I
+know that the Ruby and stuff is taking
+
+00:21:30.904 --> 00:21:32.614
+10 milliseconds. Makes no sense.
+
+00:21:33.784 --> 00:21:37.204
+And this just haunted me. Then I went to
+visit the site, and I would
+
+00:21:37.204 --> 00:21:40.543
+refresh, and it would take less time, but
+it was not a cache hit. I would skip the
+
+00:21:40.544 --> 00:21:43.904
+caches, and then it would take 260 mils.
+I'm just like, "Oh, what is going on
+
+00:21:43.904 --> 00:21:47.554
+here?" Right? There's three seconds
+versus 260 milliseconds in my
+
+00:21:47.554 --> 00:21:50.774
+understanding. Where is this
+gap? Is it my stupidity or is
+
+00:21:50.774 --> 00:21:51.793
+something not working here?
+
+00:21:52.624 --> 00:21:55.744
+And so I dug into it and spent a bunch of
+time in Wireshark looking at it.
+
+00:21:55.744 --> 00:21:59.044
+"Why is it going back and forth
+over the Pacific so many times?"
+
+00:21:59.784 --> 00:22:05.204
+And it turns out that in TCP what you
+do is that when you open a connection,
+
+00:22:05.204 --> 00:22:07.004
+Sydney dials to US East,
+
+00:22:08.184 --> 00:22:12.004
+US East will only the first time send 10
+packets back because they're trying to
+
+00:22:12.004 --> 00:22:15.524
+negotiate how big the link is between the
+two, and it has a very conservative
+
+00:22:15.524 --> 00:22:19.324
+default. So it'll send 10 packets. The
+packets are about 1,500 bytes each. And
+
+00:22:19.324 --> 00:22:23.104
+so a website that's 15 kilobytes is
+gonna load faster on most machines than
+
+00:22:23.104 --> 00:22:24.704
+one that's 16 kilobytes.
+
+00:22:25.584 --> 00:22:29.744
+And I just deduced this from
+Wireshark. So this website is
+
+00:22:29.744 --> 00:22:33.944
+in the hundreds of kilobytes. So it
+does 15 kilobytes and then TCP says, "Oh,
+
+00:22:33.944 --> 00:22:37.844
+okay, I guess the link is big enough for
+15 kilobytes. Let's try 30 kilobytes the
+
+00:22:37.844 --> 00:22:41.644
+next time." So now you transfer 45
+and it keeps doubling, but now you're
+
+00:22:41.644 --> 00:22:44.664
+doing a lot of round trips back and forth
+to negotiate the size of that link.
+
+00:22:45.304 --> 00:22:48.344
+And so what I realized is, okay,
+well, if you just tune the Linux kernel's
+
+00:22:48.344 --> 00:22:52.024
+TCP settings on both ends to send
+100 packets in the first round trip,
+
+00:22:53.084 --> 00:22:56.624
+this will go a lot faster. The
+downside is if you have a very bad
+
+00:22:56.624 --> 00:22:59.544
+uplink, you're gonna lose a lot of packets,
+but in general, it's probably a
+
+00:22:59.544 --> 00:23:00.044
+better setting.
+
+00:23:00.664 --> 00:23:05.464
+And this became applicable even
+at TurboPuffer at some point,
+
+00:23:05.464 --> 00:23:08.823
+-yeah.
+-So that brings us to one of my other
+
+00:23:08.823 --> 00:23:13.894
+favorite questions. So there's a
+two-part database question. Number
+
+00:23:13.894 --> 00:23:17.524
+one, what are the great databases of the
+past? What are the systems you
+
+00:23:17.524 --> 00:23:20.964
+found very inspirational? What have you
+learned from them?
+
+00:23:21.984 --> 00:23:24.844
+Walk me through your understanding of the
+evolution of databases.
+
+00:23:25.504 --> 00:23:29.264
+So I think
+there's a couple of angles to this. The
+
+00:23:29.264 --> 00:23:31.224
+way that I think about it is that
+
+00:23:32.824 --> 00:23:34.304
+about every 15 years,
+
+00:23:35.104 --> 00:23:38.804
+the ingredients are in the air to build a
+new database. A lot of databases come
+
+00:23:38.804 --> 00:23:41.204
+around, right? I'm sure there's
+thousands of databases in production
+
+00:23:41.204 --> 00:23:45.284
+out there. But in terms of big
+databases, it sort of begs for a new
+
+00:23:45.284 --> 00:23:48.834
+platform, right? Oracle, for example,
+and MySQL, and Postgres are built in the
+
+00:23:48.834 --> 00:23:52.614
+'90s. We have the web. We have a lot of
+all these
+
+00:23:52.614 --> 00:23:55.624
+SaaS companies being built and lots of
+data going into databases. That was the
+
+00:23:55.624 --> 00:24:00.064
+first, I would say, wave of big production
+databases. There were some in the '80s,
+
+00:24:00.064 --> 00:24:03.824
+but the '80s and '70s is so
+far before I'm born, so I don't have a
+
+00:24:03.824 --> 00:24:07.104
+great understanding of that. But
+obviously, there are databases there,
+
+00:24:07.104 --> 00:24:11.164
+often on mainframes and so on. But
+the '90s was when the first
+
+00:24:11.164 --> 00:24:15.044
+big database companies were
+built. Then about 15 years later, you have
+
+00:24:15.044 --> 00:24:19.094
+a new workload, not just websites
+and so on trying to store data
+
+00:24:19.094 --> 00:24:23.264
+and applications trying to store
+data, but you had these large-scale OLAP
+
+00:24:23.264 --> 00:24:26.804
+workloads. And so then you have
+Snowflake and Databricks and a bunch of
+
+00:24:26.804 --> 00:24:30.904
+other companies being built around
+this new workload. And I think big
+
+00:24:30.904 --> 00:24:35.644
+database companies are basically companies
+where every single company on Earth has
+
+00:24:35.644 --> 00:24:41.524
+data in that database, either directly or
+indirectly. And so while the
+
+00:24:41.524 --> 00:24:47.224
+proverbial textile
+manufacturer in Bavaria, Germany
+
+00:24:47.224 --> 00:24:52.663
+is not gonna go out and buy
+Snowflake directly, almost certainly
+
+00:24:52.664 --> 00:24:56.044
+they're using some product that's using
+Snowflake or Databricks, right? Or tens of
+
+00:24:56.044 --> 00:24:59.804
+times. So their data is probably in that
+database tens of times.
+
+00:25:00.684 --> 00:25:02.924
+And those are how the biggest database
+companies are built. The biggest
+
+00:25:02.924 --> 00:25:07.024
+database companies. I think now there's a
+moment where that's happening
+
+00:25:07.024 --> 00:25:09.624
+again, where there's all these AI
+workloads that are trying to be
+
+00:25:09.624 --> 00:25:13.204
+connected to data, but that's one way
+to see it in the past. In terms of
+
+00:25:13.204 --> 00:25:17.054
+inspirational databases, SQLite is the
+first one that comes to mind for me.
+
+00:25:18.293 --> 00:25:20.144
+What I really like about SQLite
+
+00:25:21.684 --> 00:25:26.824
+is they just have this hardcore minimalist
+philosophy in everything that they do. I
+
+00:25:26.824 --> 00:25:31.934
+think the best example is, and this would
+go in my software agent's MD constitution,
+
+00:25:32.604 --> 00:25:37.764
+is to try to get as much pressure on every
+code path as possible rather than having
+
+00:25:37.764 --> 00:25:42.094
+separate ones. In SQLite, they have a
+phenomenal example of this, and it's that
+
+00:25:42.094 --> 00:25:47.284
+normally when you do a
+join ad hoc, you'll do some version of
+
+00:25:47.284 --> 00:25:50.444
+a nested for loop or a hash join or
+something like that, and you will
+
+00:25:50.444 --> 00:25:52.624
+implement that as a particular path.
+
+00:25:53.324 --> 00:25:59.124
+SQLite will basically construct an ad
+hoc B-tree in memory to perform the join,
+
+00:25:59.124 --> 00:26:03.364
+which is the same code path, as far as I
+understand, of the B-tree index they build
+
+00:26:03.364 --> 00:26:07.004
+when you actually build the index on
+disk. So they're putting more
+
+00:26:07.004 --> 00:26:11.524
+pressure through that single code path,
+more optimization yielding to more
+
+00:26:11.524 --> 00:26:13.944
+and more query plans. I think that's
+brilliant.
+
+00:26:14.664 --> 00:26:17.404
+Obviously, another database that I admire
+is
+
+00:26:18.214 --> 00:26:23.324
+Google Cloud Storage and S3 and
+these blob stores, where they have very
+
+00:26:23.324 --> 00:26:29.644
+few APIs, but those APIs have a very
+consistent histogram of latency,
+
+00:26:29.644 --> 00:26:35.464
+almost infinite scale, and they work, and
+they're extremely reliable. I really like
+
+00:26:35.464 --> 00:26:39.304
+systems that have very few primitives, and
+you just know they work, and you know
+
+00:26:39.304 --> 00:26:43.344
+that they will honor their histogram
+bounds even when subjected to a lot of
+
+00:26:43.344 --> 00:26:48.213
+time, reliability, but also a
+lot of scale. So I've certainly taken
+
+00:26:48.213 --> 00:26:52.223
+a lot of inspiration from that as well.
+For me, there's also a bit of nostalgia,
+
+00:26:52.224 --> 00:26:57.084
+even just the old days of
+ripping it with FTP and phpMyAdmin
+
+00:26:57.084 --> 00:26:59.824
+and a MySQL box. I really
+[chuckles] like that
+
+00:27:00.524 --> 00:27:04.264
+and there's a sense of that that I would
+love to bring into the
+
+00:27:04.264 --> 00:27:08.374
+-database that we're building today.
+-So next, there's part two of my two-part
+
+00:27:08.374 --> 00:27:09.054
+database question,
+
+00:27:10.084 --> 00:27:14.204
+one of the things I don't understand
+very well about the database industry.
+
+00:27:14.204 --> 00:27:15.204
+This might sound naive,
+
+00:27:15.824 --> 00:27:18.464
+but most systems that you see in the
+world
+
+00:27:19.524 --> 00:27:21.264
+have this property that
+
+00:27:22.684 --> 00:27:23.184
+as
+
+00:27:23.684 --> 00:27:28.794
+the industry matures, there's one
+winner, and that one winner just stays the
+
+00:27:28.794 --> 00:27:29.404
+winner forever.
+
+00:27:30.054 --> 00:27:33.574
+So just to walk through a few examples,
+operating systems, there's a lot
+
+00:27:33.574 --> 00:27:37.044
+of competition. Then Linux wins
+in some ways,
+
+00:27:37.864 --> 00:27:41.844
+or for consumers, macOS wins, and
+then that just stays the way
+
+00:27:41.844 --> 00:27:42.344
+forever.
+
+00:27:42.804 --> 00:27:47.783
+And for virtualization,
+there's one winner, and that
+
+00:27:47.784 --> 00:27:52.564
+winner stays the winning company
+forever. And almost all systems
+
+00:27:52.564 --> 00:27:56.454
+have this property. It's true for OSs.
+It's true for
+
+00:27:57.664 --> 00:28:01.844
+anything you use in terms of APIs
+in the real world. Even in clouds,
+
+00:28:01.844 --> 00:28:05.964
+there's basically AWS plus two
+copies, and those are the
+
+00:28:05.964 --> 00:28:07.364
+standards forever. There's no
+
+00:28:07.984 --> 00:28:13.054
+real new contender propping up every
+15 years disrupting
+
+00:28:13.054 --> 00:28:13.584
+the standard.
+
+00:28:14.384 --> 00:28:19.924
+Databases are the only example where
+every 10 years there's new companies.
+
+00:28:19.924 --> 00:28:23.784
+Every year, someone starts a new
+database in the hopes of
+
+00:28:23.784 --> 00:28:27.544
+becoming the next big database that
+everyone will use, and there
+
+00:28:27.544 --> 00:28:32.244
+seems to be this consistent innovation
+over a period of half a
+
+00:28:32.244 --> 00:28:36.304
+century, which it doesn't feel like
+anything else has. There
+
+00:28:36.304 --> 00:28:39.484
+are no great infrastructure companies
+where once the infrastructure company
+
+00:28:39.484 --> 00:28:43.464
+starts, wins and stays stable. There's
+a new one in the category every
+
+00:28:43.464 --> 00:28:47.313
+five years. People joke that the only
+other answer to this is
+
+00:28:47.313 --> 00:28:50.964
+JavaScript frameworks. But outside of
+JavaScript frameworks and databases, why
+
+00:28:50.964 --> 00:28:55.004
+-do databases have such a property?
+-So the mental model I
+
+00:28:55.004 --> 00:28:58.684
+have of this is that to deserve new
+infrastructure software,
+
+00:28:59.384 --> 00:29:03.324
+there needs to be a new workload. And so
+the workload
+
+00:29:03.324 --> 00:29:05.024
+that we expect of an operating system
+
+00:29:05.644 --> 00:29:07.444
+hasn't changed enough for us to
+
+00:29:08.164 --> 00:29:12.104
+require a rewrite, right? We
+expect now virtualization
+
+00:29:12.744 --> 00:29:16.244
+and really good isolation primitives
+from the operating system.
+
+00:29:17.004 --> 00:29:21.104
+Solaris was a lot sooner to that than
+Linux, right? Linux only really got
+
+00:29:21.104 --> 00:29:24.484
+good at that even just a few years ago,
+right? And they were working on that
+
+00:29:24.484 --> 00:29:25.324
+through the 2010s,
+
+00:29:26.204 --> 00:29:30.164
+but it wasn't enough to disrupt the whole
+thing. And so I think with databases,
+
+00:29:30.164 --> 00:29:35.044
+we do see new workloads every 10 to 15
+years, but there's
+
+00:29:35.044 --> 00:29:36.544
+not as many new workloads as I think
+
+00:29:37.604 --> 00:29:40.183
+people think that really matter. Now,
+there's a lot of niche workloads, right?
+
+00:29:40.184 --> 00:29:44.504
+There's a niche workload in graphs.
+It's a fairly niche workload, but the big
+
+00:29:44.504 --> 00:29:48.064
+database companies are built when you
+start with some ostensibly niche workload
+
+00:29:48.064 --> 00:29:51.704
+and then expand from there. I think
+MongoDB is a great example of that, right?
+
+00:29:51.704 --> 00:29:55.084
+They started with very web-like get
+up and running very quickly, and then
+
+00:29:55.084 --> 00:29:58.344
+they've just expanded. They do time
+series, they do graph, they do everything.
+
+00:29:58.344 --> 00:30:02.084
+So I think that's one property,
+workload, but workload is not enough.
+
+00:30:02.084 --> 00:30:05.484
+Why can't the incumbent also get really
+good at that workload?
+
+00:30:05.484 --> 00:30:07.664
+-Yeah. So-
+-Why can't Oracle just keep getting
+
+00:30:07.664 --> 00:30:11.484
+better and there's never a new database
+company but Oracle, or it's Oracle V1, V2,
+
+00:30:11.484 --> 00:30:14.884
+V3, V4? Seems like they get disrupted
+again and again and again.
+
+00:30:14.884 --> 00:30:18.064
+It brings me to point number two. You
+need a new workload because there needs to
+
+00:30:18.064 --> 00:30:21.444
+be some reason for every company on Earth
+to have some data in this new database,
+
+00:30:21.444 --> 00:30:24.664
+otherwise it's not gonna get that big. The
+second thing that you need is that you
+
+00:30:24.664 --> 00:30:29.414
+need a fundamentally new storage
+architecture that is advantageous for that
+
+00:30:29.414 --> 00:30:35.024
+workload that the incumbent can't get to.
+So example of that, right,
+
+00:30:35.944 --> 00:30:39.904
+Snowflake and Databricks are
+architected with commodity HDDs, either
+
+00:30:39.904 --> 00:30:42.544
+directly on object storage,
+
+00:30:43.164 --> 00:30:47.722
+and Oracle can't do that, right? It does
+not have a separation of compute and
+
+00:30:47.722 --> 00:30:51.692
+storage, so it can't do these massive
+OLAP workloads even though you
+
+00:30:51.692 --> 00:30:54.622
+could ostensibly do that as an
+extension of the design.
+
+00:30:55.232 --> 00:31:00.211
+Oracle has, at that point,
+30 years of heritage of assuming a
+
+00:31:00.212 --> 00:31:04.892
+tight coupling of compute
+and storage. Now, right, we can build
+
+00:31:04.892 --> 00:31:08.872
+databases that take advantage of NVMe
+and storage. Now we can build
+databases that take advantage of NVMe
+
+00:31:08.872 --> 00:31:12.712
+SSDs, and Snowflake and Databricks didn't
+do that because NVMe SSDs weren't even in
+
+00:31:12.712 --> 00:31:17.712
+the cloud until about eight years ago.
+And NVMe SSDs require you to architect a
+
+00:31:17.712 --> 00:31:21.432
+database fundamentally differently to take
+advantage of it. You need a lot of
+
+00:31:21.432 --> 00:31:23.342
+outstanding IOPS and very few round trips,
+
+00:31:24.052 --> 00:31:28.132
+and that's also what you need to do
+very low latency on object storage.
+
+00:31:28.132 --> 00:31:32.962
+The other thing is metadata. So the
+first generation of databases built on
+
+00:31:32.962 --> 00:31:37.021
+object storage would have had to put all
+the metadata in a separate database, which
+
+00:31:37.021 --> 00:31:40.512
+has all kinds of other problems like
+running in other people's clouds and
+
+00:31:40.512 --> 00:31:44.352
+operating in many regions. And you
+can build databases only as of about a
+
+00:31:44.352 --> 00:31:48.832
+year and a half ago that can have the
+metadata also in object storage. So when
+
+00:31:48.832 --> 00:31:51.532
+you have those two conditions of a new
+workload,
+
+00:31:53.172 --> 00:31:54.772
+in the '90s it was
+
+00:31:55.392 --> 00:32:00.132
+computers [laughs], internet, and 15
+years ago it was OLAP with
+
+00:32:00.132 --> 00:32:04.352
+analytics, and today it's connecting very
+large amounts of especially unstructured
+
+00:32:04.352 --> 00:32:06.532
+data to AI. That's the new workload. You
+need that.
+
+00:32:07.492 --> 00:32:10.432
+The second thing you need is a new
+storage architecture. It can't be copied,
+
+00:32:10.432 --> 00:32:13.512
+right? The search engines before
+TurboPuffer can't copy it 'cause they
+
+00:32:13.512 --> 00:32:18.172
+tightly coupled compute and storage,
+and Oracle couldn't easily copy what
+
+00:32:18.172 --> 00:32:20.672
+Snowflake and Databricks did, which was
+separate compute and storage.
+
+00:32:21.912 --> 00:32:23.432
+What's the story of
+
+00:32:24.372 --> 00:32:28.692
+Simon becoming a fan of databases? You're
+clearly very passionate about databases.
+
+00:32:28.692 --> 00:32:32.292
+Love databases. I think competitive
+programming has a lot of
+
+00:32:32.292 --> 00:32:37.432
+database adjacent topics, and so you just
+start thinking in asymptotic notation and
+
+00:32:37.432 --> 00:32:43.472
+how things are executed. And when I
+got to Shopify, the people... I
+
+00:32:43.472 --> 00:32:45.822
+was just so drawn to the people who were
+working on databases,
+
+00:32:46.512 --> 00:32:50.012
+and the thing that breaks when you scale a
+website
+
+00:32:50.772 --> 00:32:53.631
+is generally the database [laughs]. So it
+was just always the thing that was
+
+00:32:53.631 --> 00:32:57.872
+breaking, and so we had to stay ahead of
+it not breaking tonight at the flash sale
+
+00:32:57.872 --> 00:33:00.872
+and not breaking a year from now
+when the flash sale would be 10 times
+
+00:33:00.872 --> 00:33:05.752
+larger. So it just becomes the fundamental
+bottleneck for scaling, and that just
+
+00:33:05.752 --> 00:33:08.852
+drew me to it. "Why are these
+things so hard to scale?" And so we
+
+00:33:08.852 --> 00:33:11.952
+just have to keep working on it and
+working on it and working on it. And at
+
+00:33:11.952 --> 00:33:15.852
+some point, my model just started shifting
+from thinking about it as a thing
+
+00:33:15.852 --> 00:33:19.252
+that executes SQL to just thinking about
+how the bits and bytes are laid out on
+
+00:33:19.252 --> 00:33:23.132
+disk. They have so many fascinating
+trade-offs, right? We just talked
+
+00:33:23.132 --> 00:33:26.832
+about storage architecture being different
+for different query workloads. There are
+
+00:33:26.832 --> 00:33:29.992
+so many trade-offs in databases, and I
+love thinking in trade-offs. I love
+
+00:33:29.992 --> 00:33:32.972
+thinking in, "Okay, well, if we do this,
+it's gonna be better at this but
+
+00:33:32.972 --> 00:33:37.812
+worse at that." There is just, especially
+in search, applying so many
+
+00:33:37.812 --> 00:33:41.492
+parts of computer science and computer
+engineering into one particular domain
+
+00:33:41.492 --> 00:33:45.272
+that there's just an infinite
+amount of fascinating problems.
+
+00:33:45.272 --> 00:33:49.452
+I remember the first time we met. We were
+running into some Postgres
+
+00:33:49.452 --> 00:33:49.952
+bottlenecks,
+
+00:33:50.592 --> 00:33:54.672
+and one of the most fascinating things at
+the time was you laid out, "Okay, here's
+
+00:33:54.672 --> 00:33:56.412
+how Postgres is architected." I can
+
+00:33:57.412 --> 00:34:01.472
+make a simple mental model of
+things in Postgres happening this way and
+
+00:34:01.472 --> 00:34:05.472
+things in MySQL happening this other way,
+and at the time, even though I had
+
+00:34:05.472 --> 00:34:08.372
+read about Postgres and understood
+some of the architecture,
+
+00:34:08.372 --> 00:34:09.912
+I hadn't mapped it down to
+
+00:34:10.672 --> 00:34:13.972
+all the little blocks, how they interact
+with each other. How'd you learn that?
+
+00:34:13.972 --> 00:34:15.852
+-I-
+-How does one learn about the weird
+
+00:34:15.852 --> 00:34:20.352
+intricacies of how Postgres
+is designed in all of its little bits and
+
+00:34:20.352 --> 00:34:24.592
+components and all the query
+parameters that one could tune for
+
+00:34:24.592 --> 00:34:26.752
+-those things?
+-I think the short answer is that I can't
+
+00:34:26.752 --> 00:34:27.332
+help myself.
+
+00:34:27.992 --> 00:34:30.712
+I don't think I'm
+particularly smart, so I just spend a lot
+
+00:34:30.712 --> 00:34:33.132
+of time trying to dumb it down to
+something that I can understand and
+
+00:34:33.132 --> 00:34:34.032
+explain to other people,
+
+00:34:34.712 --> 00:34:38.012
+and I spend a lot of time with a little
+notebook just trying to
+
+00:34:38.012 --> 00:34:41.992
+draw out exactly how do the blocks
+move around. And so I think it took me
+
+00:34:41.992 --> 00:34:46.292
+about 10 years to get a very good
+understanding of how MySQL works.
+
+00:34:46.952 --> 00:34:51.072
+And then when I left Shopify, I was
+helping some of my friends' companies
+
+00:34:51.072 --> 00:34:51.852
+scale,
+
+00:34:52.512 --> 00:34:55.672
+and I kept running into Postgres.
+And I was like, "Okay, this is cool.
+
+00:34:55.672 --> 00:34:58.732
+I don't know anything
+about Postgres." So I just sat down one
+
+00:34:58.732 --> 00:35:00.982
+day, and I spent eight hours reading
+the entire manual,
+
+00:35:01.792 --> 00:35:06.552
+with the lens of how is it similar and
+how is it different from MySQL, and just
+
+00:35:06.552 --> 00:35:09.952
+always comparing and contrasting. So it
+was easier because I
+
+00:35:09.952 --> 00:35:13.632
+already had a trunk to land
+the knowledge on. And so the
+
+00:35:13.632 --> 00:35:18.952
+compromises became very apparent,
+right? The way that the indexes work in
+
+00:35:18.952 --> 00:35:23.932
+Postgres is very different from how
+they work in MySQL, right? In MySQL,
+
+00:35:23.932 --> 00:35:28.232
+the way that the data is laid out on disk
+is dictated by the primary index. So at
+
+00:35:28.232 --> 00:35:31.472
+Shopify we took advantage of that by
+having all of the data for a shop
+
+00:35:31.472 --> 00:35:35.892
+colocated together. That's very complicated
+in Postgres. Postgres handles writes in a
+
+00:35:35.892 --> 00:35:38.992
+very different way
+
+00:35:39.652 --> 00:35:43.591
+that requires a lot of tuning for the user
+that MySQL doesn't. And I mean, that was
+
+00:35:43.592 --> 00:35:45.712
+the problem you were running into when we
+met.
+
+00:35:45.712 --> 00:35:49.262
+How do you code with AI? Or in general,
+how do you use AI?
+
+00:35:49.262 --> 00:35:50.492
+Is there any way where
+
+00:35:51.412 --> 00:35:53.832
+agents and models are helping you outside
+of coding?
+
+00:35:53.832 --> 00:36:00.202
+For sure. On coding in particular,
+I just have a Cursor window with
+
+00:36:00.202 --> 00:36:04.462
+a website open. A lot of what I do is
+docs or smaller
+
+00:36:04.462 --> 00:36:07.732
+changes, and I just have
+Cursor running. I use a
+
+00:36:07.732 --> 00:36:11.612
+synchronized agent, and then I choose
+a model based on what I need to do.
+
+00:36:11.612 --> 00:36:14.572
+If I just need to answer a question about
+the code base, I use the Composer model
+
+00:36:14.572 --> 00:36:19.632
+'cause it's very fast and searches a lot.
+And then I use different
+
+00:36:19.632 --> 00:36:23.132
+models depending on the kind
+of task that I'm doing. But generally,
+
+00:36:23.132 --> 00:36:25.602
+I'm managing a few agents inside
+of Cursor,
+
+00:36:26.232 --> 00:36:29.212
+and it's especially inside of Cursor
+because it makes it very easy
+
+00:36:29.212 --> 00:36:33.812
+for me to review the code. I think my
+contrarian view is that we're still
+
+00:36:33.812 --> 00:36:37.452
+gonna be reviewing every single line of
+code that goes into the database by the
+
+00:36:37.452 --> 00:36:41.992
+end of this year because that
+seems paramount still for the database.
+
+00:36:41.992 --> 00:36:45.872
+We have a couple of individuals at
+TurboPuffer whose job it is to just have
+
+00:36:45.872 --> 00:36:51.368
+the entire context of the code base in
+their wetware neural network. And it
+
+00:36:51.368 --> 00:36:56.168
+still works really well, because they
+have their manifesto and agents.md also
+
+00:36:56.168 --> 00:36:59.907
+embedded in that wetware, and they make
+good local optimum decisions, and
+
+00:36:59.908 --> 00:37:00.608
+the agents help them.
+
+00:37:01.288 --> 00:37:05.298
+One of the things I've been excited
+about over the last many months is getting
+
+00:37:05.298 --> 00:37:07.648
+Claude agents to be better and better and
+better.
+
+00:37:08.468 --> 00:37:12.508
+What would it take for 50% of
+TurboPuffer's code to be written by Claude
+
+00:37:12.508 --> 00:37:17.328
+agents? And I imagine one of the
+bottlenecks of writing 50% of your code is
+
+00:37:17.328 --> 00:37:21.728
+you really wanna be sure that it's
+verified the thing in extremely,
+
+00:37:22.548 --> 00:37:24.508
+all sorts of queasy conditions.
+
+00:37:25.148 --> 00:37:28.048
+How do you think about testing
+in the
+
+00:37:28.108 --> 00:37:31.128
+age of models operating for 12, 24,
+48 hours?
+
+00:37:31.808 --> 00:37:33.108
+And in general,
+
+00:37:34.128 --> 00:37:38.268
+at what point does 50% of TurboPuffer's
+code get entirely written by Claude
+
+00:37:38.288 --> 00:37:38.788
+agents?
+
+00:37:39.628 --> 00:37:43.288
+I think we probably should have agents
+running all the time trying to
+
+00:37:43.288 --> 00:37:45.848
+[laughs] break the product before we do
+or before the
+
+00:37:45.848 --> 00:37:46.448
+customers do,
+
+00:37:47.068 --> 00:37:50.368
+and use Claude agents. I'm sure some of
+the engineers are already doing that.
+
+00:37:50.368 --> 00:37:54.948
+Generally, when I use the
+model still on core
+
+00:37:54.948 --> 00:37:57.818
+Rust and database things, it's still
+
+00:37:58.788 --> 00:38:04.488
+not making globally optimal decisions.
+So I feel like the level of... When
+
+00:38:04.488 --> 00:38:06.688
+I'm doing something in the dashboard or on
+the website,
+
+00:38:07.328 --> 00:38:12.587
+it can get such tasks done and do
+incredibly well. But in the database,
+
+00:38:12.588 --> 00:38:16.148
+there are just so many other properties of
+how is this API gonna age, right?
+
+00:38:16.148 --> 00:38:19.698
+How is the data gonna be laid
+out? And there's all of these war lessons
+
+00:38:19.698 --> 00:38:23.198
+that the model has
+not learned [laughs] about how to operate
+
+00:38:23.198 --> 00:38:23.698
+this.
+
+00:38:24.188 --> 00:38:28.828
+What has to be true? I think the model
+just has to get better. I
+
+00:38:28.828 --> 00:38:33.788
+don't think I have any more wisdom
+on that, and I think
+
+00:38:33.788 --> 00:38:38.308
+I want the model to talk more about
+how something is gonna age, how the
+
+00:38:38.308 --> 00:38:41.768
+storage, how this is gonna make, what
+irreversible decisions this makes on the
+
+00:38:41.768 --> 00:38:44.348
+storage architecture, ostensibly
+irreversible decisions.
+
+00:38:45.008 --> 00:38:46.988
+-So three TurboPuffer questions.
+-Yeah.
+
+00:38:46.988 --> 00:38:50.808
+First one, what would it take for
+TurboPuffer to become Google scale?
+
+00:38:50.808 --> 00:38:52.928
+-To index the entire web?
+-Yes.
+
+00:38:52.928 --> 00:38:56.568
+-It can already do that.
+-Index the entire web and serve the QPS
+
+00:38:56.568 --> 00:38:59.628
+that Google would serve.
+Actually be usable by Google.
+
+00:39:00.268 --> 00:39:04.168
+So I don't really know. Google,
+I'm sure, is a web of 1,000
+
+00:39:04.168 --> 00:39:06.948
+services to do it, but we have customers
+that have indexed the entire web into
+
+00:39:06.988 --> 00:39:07.488
+TurboPuffer.
+
+00:39:08.158 --> 00:39:12.408
+And it works, and it can do thousands
+of QPS. Now, I'm sure Google has their
+
+00:39:12.408 --> 00:39:16.488
+hands on more than the 100 billion or so
+documents that we procured in the
+
+00:39:16.488 --> 00:39:19.488
+data sets that have been indexed into
+TurboPuffer, maybe in the trillions, but
+
+00:39:19.488 --> 00:39:22.948
+it can certainly be done. There's no
+reason why that wouldn't continue to
+
+00:39:22.948 --> 00:39:27.428
+scale, and we've done the 100 billion with
+a P99 of 200 milliseconds, P50 of
+
+00:39:27.428 --> 00:39:32.288
+40 milliseconds. So that's quite possible.
+Now, to get the relevance to where
+
+00:39:32.288 --> 00:39:36.888
+something like Google is, you might have
+to do a lot more, and that would be
+
+00:39:36.888 --> 00:39:40.628
+quite a few iteration cycles. But you
+can index the entire web with
+
+00:39:40.628 --> 00:39:44.048
+not that many servers with the
+TurboPuffer architecture.
+
+00:39:44.048 --> 00:39:49.368
+Could it ever be built without S3? Is S3
+being super strongly consistent
+
+00:39:49.368 --> 00:39:52.728
+just one of the great engineering
+feats of the last decade?
+
+00:39:53.508 --> 00:39:58.108
+Yes, I think so. Back to the original
+question, the question
+
+00:39:58.108 --> 00:40:00.948
+about why there's new database
+companies coming up every 10 years, it's
+
+00:40:00.948 --> 00:40:05.168
+that we needed NVMe SSDs, which were not
+available in the clouds until the
+
+00:40:05.168 --> 00:40:09.918
+late 2010s. We needed S3 to be consistent,
+which did not happen until December 2020,
+
+00:40:09.918 --> 00:40:13.708
+which is mind-blowingly late. And
+then we needed compare-and-swap.
+
+00:40:13.708 --> 00:40:16.268
+Why is it so hard for S3 to be strongly
+consistent?
+
+00:40:16.268 --> 00:40:18.308
+I don't know. [laughs]
+
+00:40:19.008 --> 00:40:22.028
+I know in Google Cloud Storage, I think
+it's probably Spanner or something sitting
+
+00:40:22.028 --> 00:40:25.208
+in front. And so that's a little bit
+easier for me to understand.
+
+00:40:26.038 --> 00:40:30.828
+There are more or less no details on
+the S3 metadata layer. That metadata layer
+
+00:40:30.828 --> 00:40:35.668
+is presumably very difficult to operate.
+And I know that S3,
+
+00:40:35.668 --> 00:40:40.088
+their API surface is small, but I know
+they invest a lot in formal verification
+
+00:40:40.088 --> 00:40:43.618
+and all these different things, presumably
+because they have little bugs that people
+
+00:40:43.618 --> 00:40:47.248
+rely on, and they have to make sure that
+even when they change the tiniest thing,
+
+00:40:47.248 --> 00:40:48.748
+that it doesn't break for a lot of other
+people.
+
+00:40:49.388 --> 00:40:53.668
+And so I don't know what makes it so
+difficult. I think probably the thing that
+
+00:40:53.668 --> 00:40:58.328
+makes it most difficult is that the
+system existed for 15, maybe 20 years
+
+00:40:58.328 --> 00:40:59.208
+without having that.
+
+00:40:59.848 --> 00:41:03.547
+And from the systems that I've seen, it's
+just a very fundamental assumption in the
+
+00:41:03.548 --> 00:41:07.108
+system, and you're gonna be engineering
+for 15 years assuming that this is not
+
+00:41:07.108 --> 00:41:07.608
+true.
+
+00:41:08.207 --> 00:41:10.628
+Yeah, that would probably take... I'm sure
+that took them like five years to do.
+
+00:41:11.268 --> 00:41:15.227
+I'm guessing Google Cloud Storage, because
+they were fronted by Spanner, might have
+
+00:41:15.228 --> 00:41:19.308
+been consistent much earlier, if not from
+day one. But I also know that they
+
+00:41:19.308 --> 00:41:22.488
+consider that one of the greatest mistakes
+of S3, that they weren't consistent from
+
+00:41:22.488 --> 00:41:25.508
+-day one.
+-What else do you like about S3? When I
+
+00:41:25.508 --> 00:41:29.908
+-say S3, I guess I mean-
+-Object storage. Yeah. I think just the
+
+00:41:29.908 --> 00:41:32.028
+simplicity, right? It's
+
+00:41:32.988 --> 00:41:37.008
+tight latency bounds on very few
+things. I think it's very
+
+00:41:37.008 --> 00:41:41.648
+predictable systems. It automatically
+shards, and it's infinite. TurboPuffer
+
+00:41:41.648 --> 00:41:45.388
+would not exist without it, right? If
+this was 15 years ago, we would
+
+00:41:45.388 --> 00:41:49.808
+have people full-time just racking HDDs
+and trying to strike deals to get
+
+00:41:49.808 --> 00:41:53.008
+as many HDDs as possible, and we would
+have the problem that you probably have
+
+00:41:53.008 --> 00:41:55.528
+with GPUs but just [laughs] with HDDs.
+
+00:41:56.288 --> 00:41:59.608
+I'm very happy to not have that problem.
+[laughs] TurboPuffer would not
+
+00:41:59.608 --> 00:42:02.428
+exist, and I probably wouldn't have
+started the company because I would not
+
+00:42:02.428 --> 00:42:06.988
+have wanted to be on call for a product
+that required racking HDDs and flying to
+
+00:42:06.988 --> 00:42:10.908
+Ashburn every week to rack more HDDs.
+[laughs]
+
+00:42:10.908 --> 00:42:15.048
+One of the really weird things I've had
+recently is it's getting harder and harder
+
+00:42:15.048 --> 00:42:19.768
+to interview people. One of the
+great interviewing tricks of the last
+
+00:42:19.768 --> 00:42:22.868
+decade was instead of interviewing them on
+the blackboard,
+
+00:42:23.548 --> 00:42:27.288
+give them a really complicated code
+base and let them try to do something in a
+
+00:42:27.288 --> 00:42:28.188
+complicated code base.
+
+00:42:28.828 --> 00:42:32.968
+Because naturally, doing things
+in complicated code bases requires an
+
+00:42:32.968 --> 00:42:36.428
+incredible amount of RAM. You need
+to be able to hold a lot of things in your
+
+00:42:36.428 --> 00:42:40.708
+head while still being able to produce
+net new stuff, other than just getting
+
+00:42:40.708 --> 00:42:44.888
+stuck or being asked to deliver
+day to day. If you
+
+00:42:44.888 --> 00:42:49.148
+need to deliver in two days something
+that is required of you, can you
+
+00:42:49.148 --> 00:42:51.828
+just shut everything else off and actually
+focus on the thing?
+
+00:42:52.648 --> 00:42:54.532
+Sadly,
+
+00:42:55.332 --> 00:42:58.992
+language models have just gotten so good
+that you can't use that interviewing
+
+00:42:58.992 --> 00:43:02.631
+trick anymore. How do you think we go back
+to first principles and interview great
+
+00:43:02.632 --> 00:43:06.791
+engineers? Because there's
+obviously drawbacks of doing things like
+
+00:43:06.792 --> 00:43:09.042
+whiteboard interviews, because whiteboard
+interviews are
+
+00:43:10.112 --> 00:43:13.032
+not the thing you're doing on a
+day-to-day basis. It isn't
+
+00:43:13.032 --> 00:43:15.012
+exactly the skill that you're
+testing.
+
+00:43:15.732 --> 00:43:19.052
+This is something I spend a lot of time
+thinking about. I have a document
+
+00:43:19.052 --> 00:43:20.852
+called Traits of the P99.
+
+00:43:23.272 --> 00:43:25.732
+I don't know if I've ever shared an early
+draft of this, 'cause you and I have spent
+
+00:43:25.732 --> 00:43:27.752
+a lot of time talking about
+interviewing over the years.
+
+00:43:28.472 --> 00:43:31.552
+It's just a list of traits of the P99,
+
+00:43:32.412 --> 00:43:36.832
+and it's a long list, and I can't
+share all of them 'cause that would
+
+00:43:36.832 --> 00:43:40.652
+[laughs] be too easy. But I think that the
+P99
+
+00:43:42.092 --> 00:43:44.472
+is someone that you would describe as
+fast.
+
+00:43:45.472 --> 00:43:49.032
+It comes out in very different ways
+in a lot of people, right? You and I
+
+00:43:49.032 --> 00:43:53.552
+can talk very fast, and so that can be
+interpreted as fast, but some people are
+
+00:43:53.552 --> 00:43:58.332
+fast because they move very deliberately
+and there are not bugs in their code, and
+
+00:43:58.332 --> 00:44:01.891
+they just keep moving forward, and it's
+just one step forward, one step forward,
+
+00:44:01.892 --> 00:44:06.532
+and it's never two steps backwards. It
+comes out differently, but I've never met
+
+00:44:06.532 --> 00:44:10.052
+a P99 that I could not in some way
+describe as fast.
+
+00:44:10.772 --> 00:44:15.792
+Another trait of the P99, I think, is that
+they have,
+
+00:44:17.192 --> 00:44:18.792
+they have bent something to their will.
+
+00:44:19.632 --> 00:44:22.932
+Whether it's software or their
+trajectory or something like that, they
+
+00:44:22.932 --> 00:44:26.152
+have just made the machine or
+something do
+
+00:44:26.772 --> 00:44:30.172
+what... In Silicon Valley, we call
+this agency, [laughs] right? But it's
+
+00:44:30.172 --> 00:44:34.332
+also agency or facility with the machine
+itself to get it to do what you need to
+
+00:44:34.332 --> 00:44:38.872
+do. I think P99s try to the best of
+their abilities to surround themselves
+
+00:44:38.872 --> 00:44:43.552
+with P99s, and they probably have multiple
+moments in their life where they discover
+
+00:44:43.552 --> 00:44:47.172
+that there was another level, and they
+could not help themselves but to try to
+
+00:44:47.172 --> 00:44:50.512
+get there, right? You're an immigrant to
+the new world, like myself, right? And so
+
+00:44:50.512 --> 00:44:54.092
+you probably at some point tapped out of
+the P99s in your local community, and you
+
+00:44:54.092 --> 00:44:55.332
+went looking somewhere else, right?
+
+00:44:55.952 --> 00:44:59.772
+And I think one of the interviews that
+we do is an interview that we call the
+
+00:44:59.772 --> 00:45:04.692
+life story, and our recruiter, Jen,
+spends an hour and a half with people
+
+00:45:04.692 --> 00:45:07.932
+just going through their life, all
+the way from when they first were
+
+00:45:07.932 --> 00:45:11.972
+introduced to something that they were
+excited about. And I think the P99
+
+00:45:11.972 --> 00:45:15.872
+got very excited about something very
+early, and they continued to seek out the
+
+00:45:15.872 --> 00:45:21.112
+next level, P99 to P999, right? And
+for you, I'm sure it was
+
+00:45:21.112 --> 00:45:24.912
+going to MIT. You discovered another
+level, right? Being at IMO, you discovered
+
+00:45:24.912 --> 00:45:29.412
+another level. And I think that's
+another trait that we look for. And so I
+
+00:45:29.412 --> 00:45:32.812
+just have a list of this. They're
+obsessive. They can't help
+
+00:45:32.812 --> 00:45:37.052
+themselves but get in the weeds on
+some detail they find particularly
+
+00:45:37.052 --> 00:45:40.452
+interesting about something. They just
+can't help themselves. They don't remain
+
+00:45:40.452 --> 00:45:45.132
+at one level. It's not a
+monotonous abstraction level.
+
+00:45:45.132 --> 00:45:48.622
+They can't help themselves but go up and
+down. And so I have a list of these, and I
+
+00:45:48.622 --> 00:45:52.492
+just look at them after I've interviewed
+someone, after I
+
+00:45:52.492 --> 00:45:55.812
+talk to someone. I have a particular
+interview that I do where I look for that.
+
+00:45:55.812 --> 00:45:57.532
+What do you do? What do you look for now?
+
+00:45:57.532 --> 00:46:01.092
+Actually, I've been thinking about this a
+lot. I don't have a great
+
+00:46:01.092 --> 00:46:05.112
+answer. I do think probably we should go
+back to logic puzzles,
+
+00:46:05.912 --> 00:46:10.432
+where I think there's something that
+comes out when you go into something like
+
+00:46:10.432 --> 00:46:14.912
+these weird probability questions, where
+probability questions require something
+
+00:46:14.912 --> 00:46:15.992
+like clarity of thought.
+
+00:46:16.772 --> 00:46:18.132
+In periods of stress,
+
+00:46:18.972 --> 00:46:23.292
+having clarity of thought is more
+important than one realizes. And of
+
+00:46:23.292 --> 00:46:24.832
+course, a probability question itself,
+
+00:46:25.932 --> 00:46:29.252
+can be easily solved if you're very well
+versed in
+
+00:46:29.252 --> 00:46:34.672
+probability. But also, just being
+able to stay calm and then say, "We'll
+
+00:46:34.672 --> 00:46:35.642
+reason through this together."
+
+00:46:36.332 --> 00:46:39.872
+So for most people, it's actually a bonus.
+Where the
+
+00:46:39.872 --> 00:46:43.552
+whole reason to pick a
+probability question is to select for people
+
+00:46:43.552 --> 00:46:46.452
+who don't have probability
+experience. It doesn't have to be
+
+00:46:46.452 --> 00:46:48.092
+probability in general. It could be any
+
+00:46:48.792 --> 00:46:52.752
+anything where you come up with
+scenarios, and the scenario is
+
+00:46:52.752 --> 00:46:56.272
+something that's rather tough, and the
+problem gets tougher and tougher
+
+00:46:56.272 --> 00:46:59.232
+over time. And it's just really
+interesting because if it's
+
+00:46:59.232 --> 00:47:03.752
+very easy to produce code, probably
+the thing that matters is,
+
+00:47:09.272 --> 00:47:12.532
+can you clearly think through the
+system, and then can you clearly
+
+00:47:12.532 --> 00:47:13.212
+articulate
+
+00:47:13.912 --> 00:47:17.112
+what you want out of the system and
+what do you not want out of the system?
+
+00:47:18.152 --> 00:47:22.432
+What are the invariants you care about? So
+ask those things. Back in the day,
+
+00:47:22.432 --> 00:47:26.742
+if you had to trade off between a
+philosopher and someone who's a
+
+00:47:26.742 --> 00:47:30.732
+workhorse coder, you could probably pick
+the workhorse coder because they had
+
+00:47:30.732 --> 00:47:35.672
+refined their skill at
+Next.js or something. But actually,
+
+00:47:35.672 --> 00:47:39.332
+that's become less valuable over time, so
+you probably want people who are just
+
+00:47:39.332 --> 00:47:42.052
+incredibly thoughtful. I think one of the
+things you mentioned that
+
+00:47:42.052 --> 00:47:45.812
+people really underappreciate is
+just always having the person
+
+00:47:45.812 --> 00:47:50.792
+who's one step forward and never
+two steps backward is vastly
+
+00:47:50.792 --> 00:47:54.252
+underrated in the world. I think those
+people are just very
+
+00:47:54.252 --> 00:47:58.172
+calibrated, and you will always
+trust them on the hardest problems in the
+
+00:47:58.172 --> 00:48:01.172
+company. And that kind of skill is, even
+though it's hard to interview for,
+
+00:48:01.172 --> 00:48:01.832
+pretty important.
+
+00:48:02.692 --> 00:48:07.591
+I think one thing that is
+probably the best way that we try
+
+00:48:07.592 --> 00:48:11.752
+to figure out if people have clarity of
+thought is to ask them how they'd design
+
+00:48:11.752 --> 00:48:15.432
+a system and then see how they ratchet up
+complexity and navigate the trade-offs,
+
+00:48:15.432 --> 00:48:17.992
+right? That clarity of thought of you're
+gonna start with the simplest
+
+00:48:17.992 --> 00:48:20.972
+thing, and then you're gonna attack it
+with some scale or whatever, and then
+
+00:48:20.972 --> 00:48:24.132
+you're gonna... We talked about the
+serving complexity earlier, right? The
+
+00:48:24.132 --> 00:48:24.632
+system...
+
+00:48:25.332 --> 00:48:28.732
+Sometimes engineers gravitate
+towards just designing the perfect system
+
+00:48:28.732 --> 00:48:32.252
+that doesn't really have any trade-offs,
+but that's not one step
+
+00:48:32.252 --> 00:48:34.872
+forward, one step forward. That's
+trying to take 10 steps forward in the
+
+00:48:34.872 --> 00:48:36.202
+first step, and you're almost
+
+00:48:36.872 --> 00:48:38.992
+gonna fail 'cause you're gonna
+make an assumption that's wrong.
+
+00:48:39.672 --> 00:48:45.052
+I think the P99 navigates that
+ladder of complexity extremely elegantly.
+
+00:48:45.892 --> 00:48:47.432
+What is the next frontier of databases?
+
+00:48:48.392 --> 00:48:51.332
+15 years from now, what's the next
+frontier?
+
+00:48:52.112 --> 00:48:55.932
+-Do you think we have the last database?
+-Definitely not. There's gonna be hardware
+
+00:48:55.932 --> 00:48:58.412
+advances, right, in the next 10 to
+15 years.
+
+00:48:58.412 --> 00:48:59.312
+GPU databases?
+
+00:49:00.008 --> 00:49:02.988
+People have tried
+that, but I don't think it's quite ready,
+
+00:49:02.988 --> 00:49:06.758
+right? But it would make sense to me that
+the GPU becomes more
+
+00:49:06.758 --> 00:49:10.438
+and more general purpose, could do more
+and more instructions, and can move more
+
+00:49:10.438 --> 00:49:14.767
+and more bandwidth. So that might be the
+next platform, right? Does it take 10
+
+00:49:14.768 --> 00:49:18.828
+years again? I don't know. The GPUs
+[laughs] are evolving very fast. So I
+
+00:49:18.828 --> 00:49:23.108
+think that's one go at it. I think it's
+been a pretty
+
+00:49:23.108 --> 00:49:26.828
+consistent pattern that machines,
+this has happened in CPUs, it's
+
+00:49:26.828 --> 00:49:30.368
+happened in disk, and now it's happened on
+object storage, where a lot of
+
+00:49:30.368 --> 00:49:34.388
+speculation, so basically having a
+very large amount of outstanding requests
+
+00:49:34.388 --> 00:49:38.328
+at once and few round trips, that's been a
+good bet, and that's also how GPUs work,
+
+00:49:38.328 --> 00:49:41.408
+right? You try to give them a lot of
+things to chew on at once, get it back,
+
+00:49:41.408 --> 00:49:44.628
+and then do something else conditioned on
+that. So making everything good
+
+00:49:44.628 --> 00:49:47.988
+for speculation and predictability has
+worked out really well.
+
+00:49:47.988 --> 00:49:51.948
+Would you be surprised if we just have the
+last database, we won't need
+
+00:49:51.948 --> 00:49:54.588
+more databases in the future? And I
+actually think there's a
+
+00:49:54.588 --> 00:49:59.968
+controversial opinion here. I think
+TurboPuffer and
+
+00:49:59.968 --> 00:50:04.028
+OLAP plus Postgres is probably combined,
+or the levels of scale that
+
+00:50:04.028 --> 00:50:07.508
+we've found to hit them. Maybe not
+Postgres, but something like Vitess
+
+00:50:07.508 --> 00:50:08.528
+-plus managed scale.
+-Yeah.
+
+00:50:08.528 --> 00:50:11.388
+I think we've hit everything we
+need. I don't think we'll need another
+
+00:50:11.388 --> 00:50:13.788
+-one.
+-I would hesitate to say never. I would
+
+00:50:13.788 --> 00:50:16.808
+love for TurboPuffer to be the last
+database. [laughs]
+
+00:50:16.808 --> 00:50:18.928
+-We'll call it a day.
+-Yeah.
+
+00:50:18.928 --> 00:50:23.408
+Thank you so much for
+coming by the office. I feel like I've
+
+00:50:23.408 --> 00:50:27.268
+learned a lot from you over time, both in
+architecting great systems, but
+
+00:50:27.268 --> 00:50:30.748
+also building high-performance
+engineering teams. And thank you for
+
+00:50:30.748 --> 00:50:33.748
+being a great partner to Cursor also.
+I think there's so many
+
+00:50:33.748 --> 00:50:36.608
+points of Cursor where life would've been
+very hard if we
+
+00:50:36.608 --> 00:50:40.548
+didn't have Simon to rely on. And yeah,
+thank you so much for coming down here.
+
+00:50:40.548 --> 00:50:44.228
+I really appreciate that. I mean,
+we've had many conversations on the
+
+00:50:44.228 --> 00:50:47.408
+phone about infrastructure, and you have a
+good enough team now that you don't call
+
+00:50:47.408 --> 00:50:51.768
+me anymore. But I do kinda miss it, and
+it meant a lot to me,
+
+00:50:51.768 --> 00:50:55.208
+and it means a lot for you to say that,
+'cause you built a great company. To
+
+00:50:55.208 --> 00:50:57.848
+have been a very small part of
+that, it really means a lot.
+
+00:50:57.848 --> 00:51:03.848
+Thank you so much. [outro music]
+
